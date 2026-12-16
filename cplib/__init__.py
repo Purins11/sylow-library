@@ -1,0 +1,8 @@
+"""cplib：競技プログラミング用の Python ライブラリ
+
+Dürr & Vie『Competitive Programming in Python』の章立て（題材）を参考に、
+アルゴリズムを分野別のモジュールにまとめたもの。コードは独自に書いたもの。
+"""
+__all__ = ["basics", "strings", "sequences", "arrays", "intervals", "graphs", "cycles",
+           "shortest_paths", "flows", "trees", "knapsack", "geometry", "rectangles",
+           "numbers", "search"]
