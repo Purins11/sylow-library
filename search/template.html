@@ -125,6 +125,22 @@ pre.code{background:var(--code);border:1px solid var(--line);border-radius:12px;
 .memo .row{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-top:6px;font-size:12.5px;color:var(--mute)}
 .memo .row button{border:0;background:transparent;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:12.5px;padding:6px 0;min-height:32px}
 .memo .row .st{margin-right:auto}
+#notes{margin:16px 0 4px;border:1px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--card)}
+#notes .nh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#notes-toggle{flex:1;text-align:left;border:0;background:transparent;color:var(--ink);font-weight:600;font-size:15px;min-height:44px;cursor:pointer;padding:0}
+#notes-toggle::before{content:"▸ ";color:var(--mute)}
+#notes-toggle[aria-expanded=true]::before{content:"▾ "}
+#notes .btn{min-height:40px;padding:8px 12px;font-size:14px}
+#notes-body{display:grid;gap:10px;padding:4px 0 8px}
+#notes-body[hidden]{display:none}
+@media(min-width:900px){#notes-body{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.note{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 10px}
+.note textarea{display:block;width:100%;min-height:96px;resize:vertical;border:0;background:transparent;color:var(--ink);font:15px/1.6 Inter,"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;padding:2px}
+.note textarea:focus{outline:2px solid var(--coral);outline-offset:2px;border-radius:6px}
+.note .row{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--mute);margin-top:4px}
+.note .row .st{margin-right:auto}
+.note .row button{border:0;background:transparent;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:12.5px;min-height:32px}
+#notes .nmsg{font-size:13.5px;color:var(--mute);padding:6px 2px}
 .it .mm{display:inline-block;margin-left:6px;font-size:12px;font-weight:600;color:var(--coral)}
 .rel button{border:0;background:transparent;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);cursor:pointer;font-family:"JetBrains Mono",monospace;font-size:14px;padding:4px 2px;min-height:32px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--green);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -133,6 +149,13 @@ pre.code{background:var(--code);border:1px solid var(--line);border-radius:12px;
 </style>
 <main id="main" class="band">
   <div class="wrap">
+    <section id="notes" aria-label="ノート">
+      <div class="nh">
+        <button type="button" id="notes-toggle" aria-expanded="false"><span id="notes-title">ノート</span></button>
+        <button type="button" class="btn sec" id="note-new">＋ 新しいノート</button>
+      </div>
+      <div id="notes-body" hidden></div>
+    </section>
     <div class="status" id="status"></div>
     <div class="grid">
       <div><ul id="list" role="listbox" aria-label="検索結果"></ul></div>
@@ -202,6 +225,12 @@ try { const m = JSON.parse(localStorage.getItem('cplib-memo') || '{}'); if (m &&
 function memoOf(x) { const v = MEMO[x.n]; return typeof v === 'string' ? v : ''; }
 function indexMemo(x) { x.mN = norm(memoOf(x)); }
 D.forEach(indexMemo);
+// ノート：関数に結びつかない自由なメモ [{id, text, t}]
+let NOTES = [];
+try { const a = JSON.parse(localStorage.getItem('cplib-notes') || '[]'); if (Array.isArray(a)) NOTES = a.filter(x => x && typeof x.id === 'string' && typeof x.text === 'string'); } catch (e) {}
+let notesOpen = false;
+function saveNotes() { try { localStorage.setItem('cplib-notes', JSON.stringify(NOTES)); return true; } catch (e) { return false; } }
+function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 function saveMemo() { try { localStorage.setItem('cplib-memo', JSON.stringify(MEMO)); return true; } catch (e) { return false; } }
 let RECENT = [];
 try { RECENT = JSON.parse(localStorage.getItem('cplib-recent') || '[]').filter(n => D.some(x => x.n === n)); } catch (e) {}
@@ -319,6 +348,22 @@ function codeFor(x) {
   return ($('withimp').checked && x.imp.length ? x.imp.join('\n') + '\n\n\n' : '') + x.src;
 }
 
+// 検索語があるときは、言葉を含むノートだけを開いて見せる
+function renderNotes() {
+  const terms = state.q.trim().normalize('NFKC').split(/\s+/).map(norm).filter(Boolean);
+  const hit = terms.length ? NOTES.filter(n => { const t = norm(n.text); return terms.every(w => t.includes(w)); }) : NOTES;
+  const show = terms.length ? hit.length > 0 : notesOpen;
+  $('notes-title').textContent = terms.length ? (hit.length ? `ノートで見つかった ${hit.length} 件` : 'ノート（見つからなかった）') : `ノート（${NOTES.length}）`;
+  $('notes-toggle').setAttribute('aria-expanded', String(show));
+  $('notes-body').hidden = !show;
+  if (!show) { $('notes-body').innerHTML = ''; return; }
+  const list = [...hit].sort((a, b) => (b.t || 0) - (a.t || 0));
+  $('notes-body').innerHTML = list.length ? list.map(n =>
+    `<div class="note" data-id="${esc(n.id)}"><textarea aria-label="ノート" placeholder="1行目がタイトルのかわり。競プロのことなら何でも">${esc(n.text)}</textarea>` +
+    `<div class="row"><span class="st">${n.t ? new Date(n.t).toLocaleDateString('ja-JP') : ''}</span><button type="button" data-note-del="${esc(n.id)}">消す</button></div></div>`).join('')
+    : '<p class="nmsg">まだノートはない。「＋ 新しいノート」で書き始められる。</p>';
+}
+
 function renderDetail() {
   const x = D.find(y => y.n === state.sel);
   const el = $('detail');
@@ -387,15 +432,41 @@ async function copySel() {
 function setQuery(q) {
   state.q = q; $('q').value = q;
   try { localStorage.setItem('cplib-q', q); } catch (e) {}
-  renderChips(); renderList();
+  renderChips(); renderList(); renderNotes();
 }
 
 // イベント
-$('q').addEventListener('input', e => { state.q = e.target.value; try { localStorage.setItem('cplib-q', state.q); } catch (er) {} renderChips(); renderList(); });
+$('q').addEventListener('input', e => { state.q = e.target.value; try { localStorage.setItem('cplib-q', state.q); } catch (er) {} renderChips(); renderList(); renderNotes(); });
 $('clear').addEventListener('click', () => { setQuery(''); $('q').focus(); });
 $('incode').addEventListener('change', renderList);
 $('withimp').addEventListener('change', renderDetail);
 $('onlymemo').addEventListener('change', renderList);
+$('notes-toggle').addEventListener('click', () => {
+  if (state.q.trim()) return;                    // 検索中は見つかったノートを出す
+  notesOpen = !notesOpen; renderNotes();
+});
+$('note-new').addEventListener('click', () => {
+  if (state.q.trim()) setQuery('');
+  const n = {id: newId(), text: '', t: Date.now()};
+  NOTES.push(n); notesOpen = true; renderNotes();
+  const ta = document.querySelector(`.note[data-id="${n.id}"] textarea`); if (ta) ta.focus();
+});
+let noteTimer;
+document.addEventListener('input', e => {
+  const box = e.target.closest && e.target.closest('.note'); if (!box) return;
+  const n = NOTES.find(x => x.id === box.dataset.id); if (!n) return;
+  n.text = e.target.value; n.t = Date.now();
+  const st = box.querySelector('.st'); st.textContent = '保存中…';
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => { st.textContent = saveNotes() ? 'このブラウザに保存ずみ' : '保存できなかった'; }, 400);
+});
+// 空のまま離れたノートは消す
+document.addEventListener('focusout', e => {
+  const box = e.target.closest && e.target.closest('.note'); if (!box) return;
+  const n = NOTES.find(x => x.id === box.dataset.id);
+  if (n && !n.text.trim()) { NOTES = NOTES.filter(x => x !== n); saveNotes(); setTimeout(renderNotes, 0); }
+  else if (n) { clearTimeout(noteTimer); saveNotes(); }
+});
 let memoTimer;
 document.addEventListener('input', e => {
   if (e.target.id !== 'memo') return;
@@ -412,29 +483,37 @@ document.addEventListener('input', e => {
   }, 400);
 });
 function exportMemo() {
-  const n = Object.keys(MEMO).length;
+  const keep = NOTES.filter(x => x.text.trim());
+  const n = Object.keys(MEMO).length + keep.length;
   if (!n) { toast('メモはまだない'); return; }
-  const blob = new Blob([JSON.stringify({app: 'cplib-search', memo: MEMO}, null, 2)], {type: 'application/json'});
+  const blob = new Blob([JSON.stringify({app: 'cplib-search', memo: MEMO, notes: keep}, null, 2)], {type: 'application/json'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
   a.download = 'cplib-memo-' + new Date().toISOString().slice(0, 10) + '.json';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  toast(n + ' 件のメモを書き出した');
+  toast(`関数のメモ ${Object.keys(MEMO).length} 件、ノート ${keep.length} 件を書き出した`);
 }
 function importMemo() {
   const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
   inp.onchange = () => {
     const f = inp.files[0]; if (!f) return;
     f.text().then(t => {
-      const data = JSON.parse(t), m = data && data.memo;
-      if (!m || typeof m !== 'object') throw new Error();
+      const data = JSON.parse(t), m = (data && data.memo) || {}, ns = (data && Array.isArray(data.notes)) ? data.notes : [];
+      if (!data || data.app !== 'cplib-search' || typeof m !== 'object') throw new Error();
       let add = 0, keep = 0;
       for (const [k, v] of Object.entries(m)) {
         if (typeof v !== 'string' || !v.trim()) continue;
         if (!MEMO[k]) { MEMO[k] = v; add++; }
         else if (MEMO[k] !== v) { MEMO[k] = MEMO[k] + '\n\n' + v; keep++; }   // 両方とも残す
       }
-      D.forEach(indexMemo); saveMemo(); renderList(); renderDetail();
-      toast(`${add} 件を足した` + (keep ? `、${keep} 件はつなげた` : ''));
+      let nadd = 0;
+      for (const x of ns) {
+        if (!x || typeof x.text !== 'string' || !x.text.trim()) continue;
+        if (NOTES.some(y => y.text === x.text)) continue;          // 同じ中身はもうある
+        NOTES.push({id: NOTES.some(y => y.id === x.id) || typeof x.id !== 'string' ? newId() : x.id, text: x.text, t: Number(x.t) || Date.now()});
+        nadd++;
+      }
+      D.forEach(indexMemo); saveMemo(); saveNotes(); renderList(); renderDetail(); renderNotes();
+      toast(`関数のメモ ${add} 件、ノート ${nadd} 件を足した` + (keep ? `（${keep} 件はつなげた）` : ''));
     }).catch(() => toast('読み込めなかった（書き出したファイルを選んで）'));
   };
   inp.click();
@@ -446,6 +525,11 @@ document.addEventListener('click', e => {
   if (b.dataset.pick) { if (!state.list.some(x => x.n === b.dataset.pick)) { state.mod = null; setQuery(''); } select(b.dataset.pick, true); return; }
   if (b.dataset.n) { select(b.dataset.n, false); return; }
   if (b.id === 'copy') { copySel(); return; }
+  if (b.dataset.noteDel) {
+    const n = NOTES.find(x => x.id === b.dataset.noteDel);
+    if (n && (!n.text.trim() || confirm('このノートを消す？（元に戻せない）'))) { NOTES = NOTES.filter(x => x !== n); saveNotes(); renderNotes(); toast('ノートを消した'); }
+    return;
+  }
   if (b.id === 'memo-export') { exportMemo(); return; }
   if (b.id === 'memo-import') { importMemo(); return; }
   if (b.id === 'copycmd') { copyText('python -m cplib.show ' + state.sel, '表示コマンド'); }
@@ -475,6 +559,7 @@ $('q').value = state.q;
 $('total').textContent = D.length;
 renderChips();
 renderList();
+renderNotes();
 fromHash();
 }
 </script>
