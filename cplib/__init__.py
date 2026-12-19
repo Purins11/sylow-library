@@ -5,4 +5,6 @@ Dürr & Vie『Competitive Programming in Python』の章立て（題材）を参
 """
 __all__ = ["basics", "strings", "sequences", "arrays", "intervals", "graphs", "cycles",
            "shortest_paths", "flows", "trees", "knapsack", "geometry", "rectangles",
-           "numbers", "search"]
+           "numbers", "search",
+           # ここから下は本にない追加分
+           "run_length", "sparse_table"]

@@ -1,0 +1,727 @@
+{
+ "modules": {
+  "basics": {
+   "c": 1,
+   "l": "基本",
+   "book": true
+  },
+  "strings": {
+   "c": 2,
+   "l": "文字列",
+   "book": true
+  },
+  "sequences": {
+   "c": 3,
+   "l": "系列・DP",
+   "book": true
+  },
+  "arrays": {
+   "c": 4,
+   "l": "配列",
+   "book": true
+  },
+  "intervals": {
+   "c": 5,
+   "l": "区間",
+   "book": true
+  },
+  "graphs": {
+   "c": 6,
+   "l": "グラフ",
+   "book": true
+  },
+  "cycles": {
+   "c": 7,
+   "l": "閉路",
+   "book": true
+  },
+  "shortest_paths": {
+   "c": 8,
+   "l": "最短路",
+   "book": true
+  },
+  "flows": {
+   "c": 9,
+   "l": "マッチング・フロー",
+   "book": true
+  },
+  "trees": {
+   "c": 10,
+   "l": "木",
+   "book": true
+  },
+  "knapsack": {
+   "c": 11,
+   "l": "ナップサック",
+   "book": true
+  },
+  "geometry": {
+   "c": 12,
+   "l": "幾何",
+   "book": true
+  },
+  "rectangles": {
+   "c": 13,
+   "l": "長方形",
+   "book": true
+  },
+  "numbers": {
+   "c": 14,
+   "l": "数・行列",
+   "book": true
+  },
+  "search": {
+   "c": 15,
+   "l": "全探索",
+   "book": true
+  },
+  "run_length": {
+   "c": 2,
+   "l": "ランレングス",
+   "book": false
+  },
+  "sparse_table": {
+   "c": 4,
+   "l": "スパーステーブル",
+   "book": false
+  }
+ },
+ "items": {
+  "read_ints": {
+   "s": "read_ints()",
+   "k": "入力 高速 fast input stdin 整数 読み込み 一括",
+   "o": "O(入力)",
+   "d": "標準入力の整数を一括で読んでリストにする"
+  },
+  "UnionFind": {
+   "s": "UnionFind(n)",
+   "k": "ユニオンファインド DSU disjoint set 素集合 連結判定 グループ 併合 union find",
+   "o": "ほぼ O(1)",
+   "d": "Union-Find：経路圧縮とサイズ併合で1回あたりほぼ定数"
+  },
+  "first_true": {
+   "s": "first_true(lo, hi, ok)",
+   "k": "二分探索 にぶたん binary search 境界 めぐる式 lower bound 答えで二分探索 単調",
+   "o": "O(log n)",
+   "d": "ok が単調（False…False True…True）なとき、最初の True の位置。なければ hi"
+  },
+  "subsets": {
+   "s": "subsets(mask)",
+   "k": "部分集合 列挙 bit全探索 ビット マスク submask 部分集合の部分集合",
+   "o": "O(2^k)",
+   "d": "mask の部分集合をすべて列挙（空集合も含む）"
+  },
+  "input_tokens": {
+   "s": "input_tokens()",
+   "k": "入力 高速 fast input stdin トークン 読み込み",
+   "o": "O(入力)",
+   "d": "入力をトークンの列として1回で読み、next() で1つずつ取り出すイテレータを返す 例: it = input_tokens(); n = int(next(it))"
+  },
+  "float_bisect": {
+   "s": "float_bisect(lo, hi, ok, iters=100)",
+   "k": "実数二分探索 小数 binary search 浮動小数点 精度 平方根",
+   "o": "O(反復回数)",
+   "d": "実数の二分探索。ok(x) が lo 側 False、hi 側 True になる境界を返す"
+  },
+  "borders": {
+   "s": "borders(s)",
+   "k": "境界 border 失敗関数 prefix function KMP MP 接頭辞と接尾辞",
+   "o": "O(n)",
+   "d": "r[i] = s[:i+1] の真の境界（接頭辞かつ接尾辞）の最大長"
+  },
+  "kmp_find_all": {
+   "s": "kmp_find_all(t, s)",
+   "k": "KMP クヌースモリスプラット 文字列検索 パターンマッチ 部分文字列 出現位置 find",
+   "o": "O(n+m)",
+   "d": "t の中の s の出現開始位置をすべて返す"
+  },
+  "min_period": {
+   "s": "min_period(s)",
+   "k": "周期 period 繰り返し 最小周期 power string",
+   "o": "O(n)",
+   "d": "s を同じ塊の繰り返しで書くときの塊の最小の長さ"
+  },
+  "rabin_karp": {
+   "s": "rabin_karp(t, s, base=257, mod=2305843009213693951)",
+   "k": "ラビンカープ rabin karp ローリングハッシュ rolling hash 文字列検索",
+   "o": "期待 O(n+m)",
+   "d": "t の中の s の出現位置（ローリングハッシュ、期待 O(n+m)）"
+  },
+  "manacher": {
+   "s": "manacher(s)",
+   "k": "回文 palindrome マナカー manacher 最長回文",
+   "o": "O(n)",
+   "d": "最長回文部分文字列を返す"
+  },
+  "Trie": {
+   "s": "Trie()",
+   "k": "トライ木 trie 辞書木 prefix tree 接頭辞 文字列集合",
+   "o": "O(文字数)",
+   "d": "トライ木（辞書の木）。add と contains"
+  },
+  "group_anagrams": {
+   "s": "group_anagrams(words)",
+   "k": "アナグラム anagram 並び替え 同じ文字",
+   "o": "O(nk log k)",
+   "d": "互いにアナグラムな単語のグループ（2語以上のもの）"
+  },
+  "is_rotation": {
+   "s": "is_rotation(s, t)",
+   "k": "回転 rotation 巡回シフト 文字列 cyclic",
+   "o": "O(n)",
+   "d": "t が s の回転（s を途中で切って前後を入れ替えたもの）か"
+  },
+  "longest_common_substring": {
+   "s": "longest_common_substring(s, t)",
+   "k": "最長共通部分文字列 longest common substring 連続 ローリングハッシュ 二分探索",
+   "o": "期待 O(n log n)",
+   "d": "最長共通部分文字列の長さ：長さを二分探索し、各長さはハッシュの集合で判定 O(n log n) 期待"
+  },
+  "edit_distance": {
+   "s": "edit_distance(x, y)",
+   "k": "編集距離 レーベンシュタイン levenshtein edit distance 文字列の距離 DP",
+   "o": "O(nm)",
+   "d": "編集距離（挿入・削除・置換の最少回数）O(nm)"
+  },
+  "lcs": {
+   "s": "lcs(x, y)",
+   "k": "最長共通部分列 LCS longest common subsequence 復元 DP",
+   "o": "O(nm)",
+   "d": "最長共通部分列そのもの（リスト）O(nm)"
+  },
+  "lis_length": {
+   "s": "lis_length(a, strict=True)",
+   "k": "最長増加部分列 LIS longest increasing subsequence 単調増加 二分探索",
+   "o": "O(n log n)",
+   "d": "最長増加部分列の長さ O(n log n)。strict=False で広義増加"
+  },
+  "first_player_wins": {
+   "s": "first_player_wins(n, moves)",
+   "k": "ゲーム 必勝 石取り 先手 後手 勝ち負け nim 二人ゲーム game",
+   "o": "O(n·手の数)",
+   "d": "石が n 個、1手で moves のどれかの個数を取る。取れなくなった方の負け"
+  },
+  "lis_sequence": {
+   "s": "lis_sequence(a)",
+   "k": "最長増加部分列 LIS 復元 列そのもの",
+   "o": "O(n log n)",
+   "d": "狭義の最長増加部分列そのものを返す O(n log n)"
+  },
+  "grid_max_path": {
+   "s": "grid_max_path(grid)",
+   "k": "グリッドDP 右下 経路 最大和 格子 dp",
+   "o": "O(HW)",
+   "d": "右か下にだけ動いて左上から右下へ行くときの重み和の最大"
+  },
+  "merge_k": {
+   "s": "merge_k(lists)",
+   "k": "マージ merge ソート済み 併合 k-way heap",
+   "o": "O(n log k)",
+   "d": "k 本のソート済み列を1本にまとめる O(n log k)"
+  },
+  "prefix_sums": {
+   "s": "prefix_sums(a)",
+   "k": "累積和 prefix sum 区間和 imos 部分和 cumulative",
+   "o": "前処理 O(n)・質問 O(1)",
+   "d": "累積和。[i, j) の和は s[j] - s[i]"
+  },
+  "max_subarray": {
+   "s": "max_subarray(a)",
+   "k": "最大部分配列和 kadane カダネ 連続部分列 maximum subarray 区間和の最大",
+   "o": "O(n)",
+   "d": "和が最大の連続部分配列の和 O(n)（Kadane）"
+  },
+  "Fenwick": {
+   "s": "Fenwick(n)",
+   "k": "BIT バイナリインデックスツリー binary indexed tree フェニック 区間和 点加算 累積和 更新あり 転倒数 inversion",
+   "o": "O(log n)",
+   "d": "Fenwick 木（BIT）：1点加算と区間和を O(log n)。添字は1始まり"
+  },
+  "SegTreeMin": {
+   "s": "SegTreeMin(a)",
+   "k": "セグ木 セグメントツリー segment tree RMQ 区間最小 range minimum query 点更新",
+   "o": "O(log n)",
+   "d": "セグメント木：1点更新と区間最小を O(log n)"
+  },
+  "windows_k_distinct": {
+   "s": "windows_k_distinct(x, k)",
+   "k": "尺取り法 しゃくとり two pointers sliding window スライド窓 種類数 k種類 distinct",
+   "o": "O(n)",
+   "d": "ちょうど k 種類を含む極大な区間 [i, j) をすべて返す"
+  },
+  "LazySegTreeAddMin": {
+   "s": "LazySegTreeAddMin(a)",
+   "k": "遅延セグ木 遅延評価 lazy segment tree 区間加算 区間更新 range add range min 区間最小",
+   "o": "O(log n)",
+   "d": "区間に一様に加算、区間の最小値を取得。どちらも O(log n)"
+  },
+  "has_duplicate_queries": {
+   "s": "has_duplicate_queries(t, queries)",
+   "k": "重複 区間 同じ値 distinct 異なる 全部違う クエリ",
+   "o": "前処理 O(n)・質問 O(1)",
+   "d": "各質問 [i, j) に同じ値が2回以上あるか。前処理 O(n)、質問 O(1)"
+  },
+  "union_intervals": {
+   "s": "union_intervals(intervals)",
+   "k": "区間の和集合 区間マージ merge intervals 重なり 統合",
+   "o": "O(n log n)",
+   "d": "半開区間 [l, r) のリストを、重ならない区間の和集合にまとめる"
+  },
+  "point_cover": {
+   "s": "point_cover(intervals)",
+   "k": "点被覆 区間を刺す 最小の点 アンテナ 貪欲 stabbing",
+   "o": "O(n log n)",
+   "d": "閉区間 [l, r] すべてに1点以上入る最小の点集合（右端ソートの貪欲）"
+  },
+  "IntervalTree": {
+   "s": "IntervalTree(intervals)",
+   "k": "区間木 interval tree 点を含む区間 区間検索 stabbing",
+   "o": "O(log n + 答え)",
+   "d": "半開区間 [l, h) を保存し、点 p を含む区間をすべて返す。 構築 O(n log n)、質問 O(log n + 答えの数)"
+  },
+  "max_disjoint_intervals": {
+   "s": "max_disjoint_intervals(intervals)",
+   "k": "区間スケジューリング interval scheduling 重ならない 最大個数 貪欲 終了時刻",
+   "o": "O(n log n)",
+   "d": "重ならない（半開）区間を最大個数選ぶ：右端の早い順の貪欲"
+  },
+  "dfs_order": {
+   "s": "dfs_order(graph, start)",
+   "k": "深さ優先探索 depth first search 非再帰 スタック 訪問順",
+   "o": "O(V+E)",
+   "d": "明示的なスタックで書いた DFS（再帰上限を気にしなくてよい）"
+  },
+  "bfs": {
+   "s": "bfs(graph, s)",
+   "k": "幅優先探索 breadth first search 最短距離 重みなし 経路復元 キュー",
+   "o": "O(V+E)",
+   "d": "辺数最小の距離と親（経路復元用）。届かない頂点は -1"
+  },
+  "is_bipartite": {
+   "s": "is_bipartite(graph)",
+   "k": "二部グラフ判定 bipartite 2彩色 二色 塗り分け",
+   "o": "O(V+E)",
+   "d": "二部グラフ（2色で塗り分けられる）か"
+  },
+  "bridges_and_cut_vertices": {
+   "s": "bridges_and_cut_vertices(graph)",
+   "k": "橋 関節点 lowlink 二重連結 articulation bridge cut vertex 切断点 二辺連結",
+   "o": "O(V+E)",
+   "d": "無向単純グラフの橋と関節点（low-link を非再帰 DFS で計算）"
+  },
+  "topological_sort": {
+   "s": "topological_sort(graph)",
+   "k": "トポロジカルソート topological sort トポソ 依存関係 順序 DAG kahn 入次数",
+   "o": "O(V+E)",
+   "d": "Kahn の方法。閉路があれば None"
+  },
+  "scc": {
+   "s": "scc(graph)",
+   "k": "強連結成分分解 SCC strongly connected kosaraju tarjan 縮約",
+   "o": "O(V+E)",
+   "d": "Kosaraju。comp[v] = 成分番号（番号はトポロジカル順）"
+  },
+  "two_sat": {
+   "s": "two_sat(n, clauses)",
+   "k": "2-SAT 2SAT 充足可能性 論理式 二択 implication 含意グラフ",
+   "o": "O(n+m)",
+   "d": "変数 0..n-1。リテラルは (変数, 真偽)。clauses = [((a, va), (b, vb)), ...] は (a==va or b==vb)"
+  },
+  "connected_components": {
+   "s": "connected_components(n, edges)",
+   "k": "連結成分 connected components グループ 島 島の数",
+   "o": "ほぼ O(V+E)",
+   "d": "無向グラフの連結成分番号 comp[v] と成分数"
+  },
+  "grid_bfs": {
+   "s": "grid_bfs(grid, start, wall='#')",
+   "k": "グリッド 迷路 maze 格子 BFS 盤面 マス 上下左右 最短手数",
+   "o": "O(HW)",
+   "d": "文字の格子で start=(r, c) から上下左右に動く最短距離（壁は wall）。届かなければ -1"
+  },
+  "euler_circuit": {
+   "s": "euler_circuit(n, edges)",
+   "k": "オイラー閉路 一筆書き euler path circuit hierholzer 全辺を通る",
+   "o": "O(V+E)",
+   "d": "有向グラフのオイラー閉路（存在を仮定）。Hierholzer"
+  },
+  "tsp": {
+   "s": "tsp(dist)",
+   "k": "巡回セールスマン traveling salesman bitDP ビットDP 全頂点 ハミルトン 巡回",
+   "o": "O(V^2 2^V)",
+   "d": "頂点 0 から出て全頂点を回って戻る最短距離（bit DP）"
+  },
+  "min_mean_cycle": {
+   "s": "min_mean_cycle(n, edges)",
+   "k": "最小平均閉路 karp カープ mean cycle 平均 比 閉路",
+   "o": "O(VE)",
+   "d": "Karp：有向グラフの閉路のうち (重み和 / 辺数) の最小値。閉路がなければ None。O(VE)"
+  },
+  "has_cycle_directed": {
+   "s": "has_cycle_directed(graph)",
+   "k": "閉路検出 cycle detection 有向グラフ ループ DAG判定 循環",
+   "o": "O(V+E)",
+   "d": "有向グラフに閉路があるか（色付き DFS、非再帰）"
+  },
+  "bfs01": {
+   "s": "bfs01(graph, s)",
+   "k": "01BFS 0-1BFS deque 重み0と1 最短路",
+   "o": "O(V+E)",
+   "d": "graph[u] = [(v, w)]、w は 0 か 1"
+  },
+  "dijkstra": {
+   "s": "dijkstra(graph, s)",
+   "k": "ダイクストラ dijkstra 最短路 最短経路 shortest path 非負 heap 優先度付きキュー",
+   "o": "O(E log V)",
+   "d": "graph[u] = [(v, w)]、w >= 0"
+  },
+  "bellman_ford": {
+   "s": "bellman_ford(n, edges, s)",
+   "k": "ベルマンフォード bellman ford 負の辺 負閉路 最短路",
+   "o": "O(VE)",
+   "d": "edges = [(u, v, w)]。負閉路に到達できるなら None"
+  },
+  "floyd_warshall": {
+   "s": "floyd_warshall(w)",
+   "k": "ワーシャルフロイド floyd warshall 全点対最短路 all pairs 距離行列",
+   "o": "O(V^3)",
+   "d": "w[i][j] = 辺の重み（なければ inf、w[i][i] = 0）。その場で更新"
+  },
+  "dijkstra_with_path": {
+   "s": "dijkstra_with_path(graph, s, t)",
+   "k": "ダイクストラ 経路復元 最短路 path restore 親",
+   "o": "O(E log V)",
+   "d": "Dijkstra で s から t への最短距離と経路。届かなければ (inf, [])"
+  },
+  "dag_shortest": {
+   "s": "dag_shortest(n, edges, s)",
+   "k": "DAG 最短路 トポロジカル順 負の重み 有向非巡回 最長路",
+   "o": "O(V+E)",
+   "d": "DAG の最短距離（負の重みも可）：トポロジカル順に緩和 O(V+E)"
+  },
+  "bottleneck_path": {
+   "s": "bottleneck_path(graph, s)",
+   "k": "ボトルネック ミニマックス 最大辺最小 minimax path 最短路の変種",
+   "o": "O(E log V)",
+   "d": "経路上の最大の辺重みを最小にしたときの値（ミニマックス経路）。max を使う Dijkstra"
+  },
+  "bipartite_matching": {
+   "s": "bipartite_matching(adj, n_right)",
+   "k": "二部マッチング bipartite matching 最大マッチング 割り当て 増加路 ペア 結婚",
+   "o": "O(VE)",
+   "d": "adj[u] = 左頂点 u から行ける右頂点のリスト。最大マッチングの大きさと相手"
+  },
+  "hungarian": {
+   "s": "hungarian(cost)",
+   "k": "ハンガリー法 割当問題 assignment problem 最小重みマッチング kuhn munkres 重み付き二部マッチング コスト最小",
+   "o": "O(n^3)",
+   "d": "n×n のコスト行列で、総コスト最小の割り当て（ポテンシャル法 O(n^3)）"
+  },
+  "gale_shapley": {
+   "s": "gale_shapley(men_pref, women_pref)",
+   "k": "安定結婚 stable marriage ゲールシャプレー 安定マッチング 選好",
+   "o": "O(n^2)",
+   "d": "pref[i] = 好きな順の相手のリスト。男性側から申し込む。wife[m] を返す"
+  },
+  "Dinic": {
+   "s": "Dinic(n)",
+   "k": "最大流 max flow ディニック フロー 最小カット min cut 容量 ネットワークフロー",
+   "o": "O(V^2 E)",
+   "d": "最大流（Dinic）O(V^2 E)。add_edge で辺を足し max_flow(s, t)"
+  },
+  "min_chain_cover": {
+   "s": "min_chain_cover(n, less)",
+   "k": "dilworth ディルワース 最小鎖分解 最大反鎖 半順序 パス被覆 path cover chain antichain",
+   "o": "O(VE)",
+   "d": "Dilworth：半順序（less = (a, b) で a < b、推移的閉包を含む）を覆う最小の鎖の数 = 最大反鎖の大きさ = n - 二部グラフの最大マッチング"
+  },
+  "edge_disjoint_paths": {
+   "s": "edge_disjoint_paths(n, edges, s, t)",
+   "k": "辺素パス 辺素な経路 disjoint paths 経路の本数 menger",
+   "o": "O(V^2 E)",
+   "d": "有向グラフで s から t への辺素な経路の最大本数（容量1の最大流）"
+  },
+  "huffman_cost": {
+   "s": "huffman_cost(freq)",
+   "k": "ハフマン huffman 合体 最小コスト スライム 併合コスト",
+   "o": "O(n log n)",
+   "d": "Huffman 符号の総ビット数 Σ freq × 符号長"
+  },
+  "LCA": {
+   "s": "LCA(tree, root=0)",
+   "k": "最小共通祖先 LCA lowest common ancestor ダブリング doubling 木の2点間距離",
+   "o": "前処理 O(n log n)・質問 O(log n)",
+   "d": "最小共通祖先（ダブリング）。query(a, b) と dist(a, b)"
+  },
+  "tree_diameter": {
+   "s": "tree_diameter(tree)",
+   "k": "木の直径 diameter 最遠点 2回BFS",
+   "o": "O(n)",
+   "d": "重みなし木の直径：(長さ, 端点a, 端点b)"
+  },
+  "kruskal": {
+   "s": "kruskal(n, edges)",
+   "k": "最小全域木 MST minimum spanning tree クラスカル kruskal 全域木",
+   "o": "O(E log E)",
+   "d": "edges = [(w, u, v)]。最小全域木の重みと辺"
+  },
+  "huffman_codes": {
+   "s": "huffman_codes(freq)",
+   "k": "ハフマン符号 huffman 圧縮 符号化 prefix code",
+   "o": "O(n log n)",
+   "d": "{記号: 頻度} から {記号: 符号のビット列}"
+  },
+  "weighted_tree_diameter": {
+   "s": "weighted_tree_diameter(tree)",
+   "k": "木の直径 重み付き weighted diameter 最遠点",
+   "o": "O(n)",
+   "d": "重み付き木 tree[u] = [(v, w)]（w >= 0）の直径"
+  },
+  "knapsack01": {
+   "s": "knapsack01(items, C)",
+   "k": "ナップサック knapsack 0-1 01 容量 価値 重さ DP",
+   "o": "O(nC)",
+   "d": "items = [(重さ, 価値)]。容量 C 以内の最大価値"
+  },
+  "min_coins": {
+   "s": "min_coins(coins, R)",
+   "k": "両替 最少枚数 coin change コイン 硬貨 個数制限なし",
+   "o": "O(nR)",
+   "d": "金額 R を作る最少枚数（各硬貨は何枚でも）。作れなければ -1"
+  },
+  "subset_sum": {
+   "s": "subset_sum(a, R)",
+   "k": "部分和問題 subset sum ビットセット bitset 作れるか",
+   "o": "O(nR/64)",
+   "d": "部分集合の和をちょうど R にできるか（整数をビット列として使う）"
+  },
+  "subset_sum_mitm": {
+   "s": "subset_sum_mitm(a, R)",
+   "k": "半分全列挙 meet in the middle 部分和 n=40",
+   "o": "O(2^(n/2) n)",
+   "d": "半分全列挙。n ≤ 40 程度、値が大きくても使える"
+  },
+  "three_sum_zero": {
+   "s": "three_sum_zero(a)",
+   "k": "3-sum 3つの和 two pointers 和が0 三つ組",
+   "o": "O(n^2)",
+   "d": "和が 0 になる3要素を1組返す（なければ None）O(n^2)"
+  },
+  "count_change": {
+   "s": "count_change(coins, R, mod=None)",
+   "k": "両替 組み合わせの数 coin change ways 硬貨 何通り",
+   "o": "O(nR)",
+   "d": "金額 R を作る硬貨の組み合わせの数（順番は区別しない）"
+  },
+  "four_sum_zero_count": {
+   "s": "four_sum_zero_count(a, b, c, d)",
+   "k": "4-sum 4つの和 半分全列挙 meet in the middle 和が0",
+   "o": "O(n^2)",
+   "d": "a, b, c, d から1つずつ選んで和が0になる組の数 O(n^2)（半分ずつの和を突き合わせる）"
+  },
+  "cross": {
+   "s": "cross(o, a, b)",
+   "k": "外積 cross product ccw 向き 左回り 右回り 時計回り",
+   "o": "O(1)",
+   "d": "> 0 なら o→a→b は左回り、< 0 なら右回り、0 なら一直線"
+  },
+  "convex_hull": {
+   "s": "convex_hull(points)",
+   "k": "凸包 convex hull andrew モノトーンチェーン graham 外周",
+   "o": "O(n log n)",
+   "d": "Andrew のモノトーンチェーン。反時計回り、一直線上の点は除く"
+  },
+  "polygon_area2": {
+   "s": "polygon_area2(poly)",
+   "k": "面積 多角形 靴ひも公式 shoelace 座標 符号付き面積",
+   "o": "O(n)",
+   "d": "面積の2倍（靴ひも公式）。反時計回りなら正"
+  },
+  "lattice_points": {
+   "s": "lattice_points(poly)",
+   "k": "格子点 pick ピックの定理 lattice 内部 境界",
+   "o": "O(n)",
+   "d": "Pick の定理：(内部の格子点数, 境界の格子点数)"
+  },
+  "closest_pair": {
+   "s": "closest_pair(points)",
+   "k": "最近点対 closest pair 最小距離 2点間距離 分割統治",
+   "o": "O(n log n)",
+   "d": "分割統治 O(n log n)。最小距離の2乗を返す"
+  },
+  "point_in_polygon": {
+   "s": "point_in_polygon(p, poly)",
+   "k": "内外判定 点 多角形 point in polygon 内部 含まれる 交差数",
+   "o": "O(n)",
+   "d": "点 p が多角形の 1 = 内部、0 = 境界上、-1 = 外部（整数座標、交差数による判定）"
+  },
+  "segments_intersect": {
+   "s": "segments_intersect(p1, p2, q1, q2)",
+   "k": "線分交差 交差判定 segment intersection 交わる 線分",
+   "o": "O(1)",
+   "d": "線分 p1p2 と q1q2 が交わるか（端点の接触も含む）"
+  },
+  "largest_square": {
+   "s": "largest_square(grid)",
+   "k": "最大正方形 largest square グリッド DP 白マス",
+   "o": "O(HW)",
+   "d": "grid[i][j] = 1 が白。白だけの最大正方形の一辺"
+  },
+  "largest_rect_histogram": {
+   "s": "largest_rect_histogram(h)",
+   "k": "ヒストグラム最大長方形 largest rectangle histogram 単調スタック monotonic stack",
+   "o": "O(n)",
+   "d": "ヒストグラムに収まる最大の長方形の面積 O(n)（単調スタック）"
+  },
+  "largest_rect_grid": {
+   "s": "largest_rect_grid(grid)",
+   "k": "最大長方形 グリッド 白マス maximal rectangle ヒストグラム",
+   "o": "O(HW)",
+   "d": "1 のマスだけでできる最大の長方形の面積 O(nm)"
+  },
+  "union_area": {
+   "s": "union_area(rects)",
+   "k": "長方形の和集合 面積 union of rectangles 座標圧縮 スイープ 走査線 セグ木",
+   "o": "O(n log n)",
+   "d": "長方形 (x1, y1, x2, y2) の和集合の面積：x でスイープ＋y を座標圧縮したセグメント木"
+  },
+  "count_rectangles": {
+   "s": "count_rectangles(points)",
+   "k": "長方形 数え上げ 4点 対角線 中点 rectangle 傾いた",
+   "o": "O(n^2 + 答え)",
+   "d": "点集合から4隅を選んでできる長方形（傾いていてもよい）の数 O(n^2 + 答え) 対角線の2点組を「中点（の2倍）と長さの2乗」で分類する"
+  },
+  "ext_gcd": {
+   "s": "ext_gcd(a, b)",
+   "k": "拡張ユークリッド extended euclid ベズー bezout 一次不定方程式 ax+by",
+   "o": "O(log)",
+   "d": "(g, x, y) で a*x + b*y = g = gcd(a, b)"
+  },
+  "mod_inverse": {
+   "s": "mod_inverse(a, m)",
+   "k": "逆元 modular inverse mod 割り算 modinv",
+   "o": "O(log m)",
+   "d": "a の mod m での逆元（gcd(a, m) = 1 のとき）"
+  },
+  "make_comb": {
+   "s": "make_comb(N, p)",
+   "k": "二項係数 mod nCk 組み合わせ 階乗 逆元 combination 998244353 1000000007",
+   "o": "前処理 O(N)・質問 O(1)",
+   "d": "n ≤ N の C(n, k) mod p（p は素数）を O(1) で返す関数を作る"
+  },
+  "mat_mul": {
+   "s": "mat_mul(A, B, mod)",
+   "k": "行列積 matrix multiplication 行列 掛け算",
+   "o": "O(n^3)",
+   "d": "行列の積 mod mod"
+  },
+  "mat_pow": {
+   "s": "mat_pow(A, e, mod)",
+   "k": "行列累乗 matrix power 漸化式 線形漸化式 高速化",
+   "o": "O(n^3 log e)",
+   "d": "行列の e 乗 mod mod（二乗の繰り返し）"
+  },
+  "fib": {
+   "s": "fib(n, mod=1000000007)",
+   "k": "フィボナッチ fibonacci 行列累乗 漸化式",
+   "o": "O(log n)",
+   "d": "フィボナッチ数 F(n) mod mod（行列累乗で O(log n)）"
+  },
+  "sieve": {
+   "s": "sieve(n)",
+   "k": "エラトステネスの篩 ふるい sieve 素数列挙 素数表",
+   "o": "O(n log log n)",
+   "d": "n 未満の素数"
+  },
+  "evaluate": {
+   "s": "evaluate(expr)",
+   "k": "式の評価 構文解析 四則演算 括弧 parser 計算機 操車場 shunting yard",
+   "o": "O(式の長さ)",
+   "d": "+ - * / と括弧の整数式（/ は切り捨て）を 2 本のスタックで評価"
+  },
+  "gauss_jordan": {
+   "s": "gauss_jordan(A, b, eps=1e-09)",
+   "k": "ガウスの消去法 掃き出し法 連立一次方程式 gauss jordan 線形代数 行列",
+   "o": "O(n^2 m)",
+   "d": "Ax = b を解く。解なしは None、不定なら一つの解"
+  },
+  "matrix_chain": {
+   "s": "matrix_chain(dims)",
+   "k": "行列連鎖積 matrix chain 区間DP 掛ける順番 括弧付け",
+   "o": "O(n^3)",
+   "d": "行列 i のサイズ dims[i] × dims[i+1]。最小の掛け算回数（区間 DP）"
+  },
+  "is_prime": {
+   "s": "is_prime(n)",
+   "k": "素数判定 primality miller rabin ミラーラビン 大きい素数",
+   "o": "O(log n)",
+   "d": "Miller–Rabin（2^64 未満で決定的）"
+  },
+  "factorize": {
+   "s": "factorize(n)",
+   "k": "素因数分解 factorization 試し割り 約数 素因数",
+   "o": "O(√n)",
+   "d": "試し割りによる素因数分解 {素数: 指数}。n ≤ 10^12 程度まで"
+  },
+  "crt": {
+   "s": "crt(r1, m1, r2, m2)",
+   "k": "中国剰余定理 chinese remainder theorem 連立合同式 CRT 合同",
+   "o": "O(log m)",
+   "d": "x ≡ r1 (mod m1)、x ≡ r2 (mod m2) を満たす (x, lcm)。解なしは None"
+  },
+  "binomial_small": {
+   "s": "binomial_small(n, k)",
+   "k": "二項係数 組み合わせ nCk パスカル comb 多倍長",
+   "o": "O(k)",
+   "d": "mod なしの二項係数（パスカルの三角形の1行分）"
+  },
+  "exact_cover": {
+   "s": "exact_cover(universe, sets)",
+   "k": "完全被覆 exact cover dancing links DLX algorithm x knuth バックトラック",
+   "o": "指数（実用的に高速）",
+   "d": "Knuth の Algorithm X（Dancing Links の代わりに辞書と集合で表現） sets = {名前: 要素の集合}。解を1つずつ yield する"
+  },
+  "solve_sudoku": {
+   "s": "solve_sudoku(grid)",
+   "k": "数独 sudoku ナンプレ パズル 完全被覆",
+   "o": "指数（実用的に高速）",
+   "d": "grid は 9×9、空欄は 0。完全被覆に変換して解く"
+  },
+  "next_permutation": {
+   "s": "next_permutation(a)",
+   "k": "次の順列 next permutation 辞書順 順列全探索 並び替え",
+   "o": "O(n)",
+   "d": "a を辞書順で次の順列にその場で変える。最後の順列なら False"
+  },
+  "n_queens_count": {
+   "s": "n_queens_count(n)",
+   "k": "Nクイーン n queens 8クイーン バックトラック ビット演算",
+   "o": "指数",
+   "d": "N クイーンの解の個数（ビット演算のバックトラック）"
+  },
+  "reachable_values": {
+   "s": "reachable_values(nums)",
+   "k": "四則演算 作れる数 テンパズル make10 le compte est bon 数当て",
+   "o": "指数（数は6個程度）",
+   "d": "与えられた数を全部 or 一部使って + - * /（割り切れるときのみ）で作れる値の集合 途中の値は正の整数に限る（引き算は大きい方から）。部分集合ごとに作れる値を DP で求める （Le Compte est Bon 型）。数は6個程度まで"
+  },
+  "run_length_encode": {
+   "s": "run_length_encode(s)",
+   "o": "O(n)",
+   "d": "連続する同じ文字（要素）を (文字, 個数) のリストにまとめる。文字列でもリストでもよい",
+   "k": "ランレングス 圧縮 ランレングス圧縮 run length encoding RLE 連続 同じ文字 連 塊 かたまり グループ groupby 連続する個数 長さ 個数を数える 圧縮表記 aaabb"
+  },
+  "run_length_decode": {
+   "s": "run_length_decode(pairs)",
+   "o": "O(答えの長さ)",
+   "d": "(文字, 個数) のリストを文字列に戻す",
+   "k": "ランレングス 復元 展開 ランレングス圧縮 run length decoding RLE 戻す"
+  },
+  "SparseTable": {
+   "s": "SparseTable(a).query(l, r)",
+   "o": "O(1)／構築 O(n log n)",
+   "d": "区間最小を O(1) で答える。値は変わらない（更新なし）ときに使う。半開区間 [l, r)。最大にするなら min を max に書き換える",
+   "k": "スパーステーブル sparse table スパテ 区間最小 区間最大 区間min 区間max RMQ range minimum query 静的 更新なし ダブリング 冪等 min max 最小値 クエリ 区間"
+  }
+ }
+}

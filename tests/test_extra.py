@@ -15,9 +15,26 @@ from cplib.geometry import *
 from cplib.rectangles import *
 from cplib.numbers import *
 from cplib.search import *
+from cplib.run_length import *
+from cplib.sparse_table import *
 from fractions import Fraction
 R = random.Random(1)
 
+# run_length（本にない追加分）
+assert run_length_encode("") == [] and run_length_decode([]) == ""
+assert run_length_encode("aaabccdd") == [("a", 3), ("b", 1), ("c", 2), ("d", 2)]
+assert run_length_encode([1, 1, 2]) == [(1, 2), (2, 1)]
+for _ in range(300):
+    s = "".join(R.choice("abc") for _ in range(R.randint(0, 15)))
+    enc = run_length_encode(s)
+    assert run_length_decode(enc) == s
+    assert all(c > 0 for _, c in enc) and all(x != y for (x, _), (y, _) in zip(enc, enc[1:]))
+# sparse_table（本にない追加分）
+for _ in range(200):
+    n = R.randint(1, 30); a = [R.randint(-50, 50) for _ in range(n)]; st = SparseTable(a)
+    for l in range(n):
+        for r in range(l + 1, n + 1):
+            assert st.query(l, r) == min(a[l:r])
 # basics
 assert abs(float_bisect(0, 2, lambda x: x * x >= 2) - math.sqrt(2)) < 1e-9
 # strings

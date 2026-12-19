@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cplib 検索</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#00463c">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="cplib">
+<meta name="claude:search" content="競技プログラミング用 Python ライブラリ cplib の関数を検索して、コードをそのままコピーできるリファレンスページ。日本語・英語・カタカナのどれでも探せて、分野や「問題の形」から絞り込める。深い緑の検索バーの下に結果の一覧とコード表示が並ぶ、API ドキュメントやチートシートのような見た目。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1614);--ink:light-dark(#0f1f1c,#e8f1ee);--mute:light-dark(#55665f,#9bb0a9);--line:light-dark(#dfe7e3,#1f322d);--card:light-dark(#f4f8f6,#11211e);--green:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--hl:light-dark(#e6f5c8,#2b4a20);--code:light-dark(#f6faf8,#0f1d1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.05;margin:0}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{background:var(--green);color:#fff;padding-top:clamp(20px,3vw,36px);padding-bottom:18px}
+#top h1{font-size:clamp(32px,5vw,48px);color:#fff}
+#top .sub{color:var(--lime);margin:8px 0 18px;max-width:70ch}
+.sbox{display:flex;gap:8px;align-items:center;background:#fff;color:#0f1f1c;border-radius:14px;padding:4px 6px 4px 16px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.sbox svg{flex:none}
+#q{flex:1;border:0;outline:0;background:transparent;font-size:20px;padding:12px 4px;color:#0f1f1c}
+#q::placeholder{color:#7a8a84}
+#q::-webkit-search-cancel-button{display:none}
+#clear{border:0;background:#eef3f0;border-radius:10px;min-width:44px;min-height:44px;cursor:pointer;color:#0f1f1c}
+.opts{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:12px 0 4px;font-size:14px;color:var(--lime)}
+.opts label{display:flex;gap:6px;align-items:center;min-height:32px;cursor:pointer}
+.opts input{width:18px;height:18px;accent-color:var(--coral)}
+.kbd{border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:0 6px;font-size:13px}
+.hint{margin-left:auto}
+@media(max-width:700px){.hint{display:none}}
+.rowlab{font-size:14px;color:var(--lime);margin:14px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:14px}
+.chip:hover{background:rgba(255,255,255,.18)}
+.chip[aria-pressed=true]{background:var(--lime);color:var(--green);border-color:var(--lime);font-weight:600}
+.chip small{opacity:.75;margin-left:4px}
+</style>
+<header id="top" class="band">
+  <div class="wrap">
+    <h1>cplib 検索</h1>
+    <p class="sub">競プロ用 Python ライブラリの 103 個の関数とクラス。名前・日本語・英語・カタカナ・計算量のどれでも探せて、見つけたらそのままコピーできる。</p>
+    <div class="sbox" role="search">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#00463c" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="#00463c" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="例：ダイクストラ / 区間和 / lca / 回文 / O(n log n)" aria-label="関数を検索">
+      <button id="clear" type="button" aria-label="検索語を消す">✕</button>
+    </div>
+    <div class="opts">
+      <label><input id="incode" type="checkbox"> コードの中身も検索</label>
+      <label><input id="withimp" type="checkbox" checked> コピーに import を含める</label>
+      <span class="hint"><span class="kbd">/</span> 検索　<span class="kbd">↑</span><span class="kbd">↓</span> 選択　<span class="kbd">Enter</span> コピー　<span class="kbd">Esc</span> 消去</span>
+    </div>
+    <div class="rowlab">問題の形から探す</div>
+    <div class="chips" id="shapes"></div>
+    <div class="rowlab">分野（本の章）</div>
+    <div class="chips scroll" id="mods"></div>
+  </div>
+</header>
+
+<style>
+#main{padding-top:18px;padding-bottom:48px}
+.status{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mute);font-size:14px;margin-bottom:10px;min-height:28px}
+.status b{color:var(--ink)}
+.sug{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;min-height:32px;cursor:pointer;font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}#detail{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+#list{list-style:none;margin:0;padding:0}
+#list h3{font-size:15px;color:var(--mute);margin:18px 0 6px;font-family:Inter,"Hiragino Sans","Noto Sans JP",sans-serif;font-weight:600}
+#list h3:first-child{margin-top:0}
+.it{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:10px 12px;cursor:pointer;border-radius:10px}
+.it:hover{background:var(--card)}
+.it[aria-selected=true]{background:var(--hl)}
+.it .nm{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:600;font-size:15px}
+.it .md{font-size:13px;color:var(--mute);margin-left:8px}
+.it .ds{display:block;font-size:14px;color:var(--mute);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .cx{float:right;font-size:13px;color:var(--green);font-family:"JetBrains Mono",monospace}
+:root[data-theme=dark] .it .cx{color:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .it .cx{color:var(--lime)}}
+mark{background:var(--coral);color:#fff;border-radius:3px;padding:0 1px}
+.empty{padding:28px 4px;color:var(--mute)}
+#detail{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg)}
+#detail h2{font-size:clamp(26px,3.4vw,36px);font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:600;overflow-wrap:anywhere}
+.sig{margin:10px 0 0;color:var(--mute);font-size:14px}
+.desc{font-size:17px;margin:12px 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.fact{background:var(--card);border-radius:12px;padding:10px 12px}
+.fact span{display:block;font-size:13px;color:var(--mute)}
+.fact b{font-size:16px;font-family:"JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tag{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 10px;min-height:32px;font-size:13px;cursor:pointer;color:var(--ink)}
+.tag:hover{border-color:var(--green)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 8px}
+.btn{border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.btn.pri{background:var(--green);color:#fff}
+.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.bar .lines{color:var(--mute);font-size:13px;margin-left:auto}
+pre.code{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13.5px;line-height:1.6;margin:0;tab-size:4}
+.k{color:light-dark(#b5341f,#ff8f7d);font-weight:600}.s{color:light-dark(#00675a,#9fe0c8)}.c{color:light-dark(#7a8a84,#7f948d);font-style:italic}.n{color:light-dark(#7a3fb0,#d1a8ff)}.f{color:light-dark(#0b4f8a,#8cc8ff);font-weight:600}.b{color:light-dark(#00463c,#c9e99a)}
+.rel{margin-top:16px;font-size:14px;color:var(--mute)}
+.rel button{border:0;background:transparent;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);cursor:pointer;font-family:"JetBrains Mono",monospace;font-size:14px;padding:4px 2px;min-height:32px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--green);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+#recent{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+</style>
+<main id="main" class="band">
+  <div class="wrap">
+    <div class="status" id="status"></div>
+    <div class="grid">
+      <div><ul id="list" role="listbox" aria-label="検索結果"></ul></div>
+      <section id="detail" aria-live="polite"></section>
+    </div>
+  </div>
+</main>
+<div id="toast" role="status"></div>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const MODS = [...new Map(D.map(x => [x.m, {m: x.m, c: x.c, l: x.l, b: x.b}])).values()];
+const SHAPES = [
+  ['最短路', '最短路'], ['区間の和・最小', '区間'], ['文字列検索', '文字列検索'], ['回文', '回文'],
+  ['二分探索', '二分探索'], ['DP', 'dp'], ['グリッド・迷路', 'グリッド'], ['木', '木'],
+  ['マッチング', 'マッチング'], ['フロー・カット', 'フロー'], ['mod・組み合わせ', 'mod'],
+  ['素数', '素数'], ['幾何', '幾何'], ['全探索', '全探索'], ['ゲーム', 'ゲーム'], ['連結・Union-Find', '連結'], ['連続する同じ文字', 'ランレングス']
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hid = n => n.replace(/_/g, '-');
+const kata2hira = s => s.replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+const norm = s => kata2hira(String(s).normalize('NFKC').toLowerCase()).replace(/[\s_\-・ー‐()（）]/g, '');
+
+const READ = {'回文':'かいぶん','最短路':'さいたんろ','最短経路':'さいたんけいろ','区間':'くかん','区間和':'くかんわ','累積和':'るいせきわ','二分探索':'にぶんたんさく','尺取り':'しゃくとり','連結':'れんけつ','連結成分':'れんけつせいぶん','直径':'ちょっけい','最小全域木':'さいしょうぜんいきぎ','素数':'そすう','素因数分解':'そいんすうぶんかい','逆元':'ぎゃくげん','二項係数':'にこうけいすう','組み合わせ':'くみあわせ','行列':'ぎょうれつ','凸包':'とつほう','面積':'めんせき','外積':'がいせき','交差':'こうさ','最近点対':'さいきんてんつい','長方形':'ちょうほうけい','正方形':'せいほうけい','部分和':'ぶぶんわ','両替':'りょうがえ','硬貨':'こうか','編集距離':'へんしゅうきょり','最長共通部分列':'さいちょうきょうつうぶぶんれつ','最長共通部分文字列':'さいちょうきょうつうぶぶんもじれつ','最長増加部分列':'さいちょうぞうかぶぶんれつ','二部マッチング':'にぶまっちんぐ','最大流':'さいだいりゅう','最小カット':'さいしょうかっと','安定結婚':'あんていけっこん','強連結成分':'きょうれんけつせいぶん','橋':'はし','関節点':'かんせつてん','閉路':'へいろ','巡回セールスマン':'じゅんかいせーるすまん','迷路':'めいろ','幅優先探索':'はばゆうせんたんさく','深さ優先探索':'ふかさゆうせんたんさく','二部グラフ':'にぶぐらふ','数独':'すうどく','順列':'じゅんれつ','全探索':'ぜんたんさく','完全被覆':'かんぜんひふく','文字列検索':'もじれつけんさく','周期':'しゅうき','境界':'きょうかい','中国剰余定理':'ちゅうごくじょうよていり','拡張ユークリッド':'かくちょうゆーくりっど','篩':'ふるい','半分全列挙':'はんぶんぜんれっきょ','区間スケジューリング':'くかんすけじゅーりんぐ','遅延セグ木':'ちえんせぐき','セグ木':'せぐき','セグメント木':'せぐめんとぎ','辞書木':'じしょぎ','トライ木':'とらいぎ','区間木':'くかんぎ','最小共通祖先':'さいしょうきょうつうそせん','負閉路':'ふへいろ','全点対最短路':'ぜんてんついさいたんろ','割当問題':'わりあてもんだい','必勝':'ひっしょう','和集合':'わしゅうごう','座標圧縮':'ざひょうあっしゅく','格子点':'こうしてん','内外判定':'ないがいはんてい','木の直径':'きのちょっけい','ナップサック':'なっぷざっく','dp':'どうてきけいかくほう','動的計画':'どうてきけいかく','漸化式':'ぜんかしき','階乗':'かいじょう','約数':'やくすう','構文解析':'こうぶんかいせき','連立一次方程式':'れんりついちじほうていしき','掃き出し法':'はきだしほう','符号':'ふごう','圧縮':'あっしゅく','重複':'ちょうふく','併合':'へいごう','貪欲':'どんよく','点被覆':'てんひふく','連続':'れんぞく','区間最小':'くかんさいしょう','区間最大':'くかんさいだい','静的':'せいてき','復元':'ふくげん','展開':'てんかい'};
+// 検索用の索引を作る
+for (const x of D) {
+  x.nN = norm(x.n);
+  x.kT = x.k.split(/\s+/).map(norm).filter(Boolean);
+  const all = norm(x.k + ' ' + x.d);
+  for (const [w, r] of Object.entries(READ)) if (all.includes(norm(w))) x.kT.push(r);
+  x.kN = x.kT.join(' ');
+  x.dN = norm(x.d);
+  x.lN = norm(x.l + ' ' + x.m + (x.b ? ' ' + x.c + '章' : ' 追加'));
+  x.oN = norm(x.o);
+  x.cN = norm(x.src);
+  x.ini = norm(x.n.split('_').map(w => w[0]).join(''));
+}
+function subseq(t, s) { let i = 0; for (const ch of s) if (ch === t[i]) i++; return i === t.length; }
+
+function scoreTerm(x, t, inCode) {
+  let s = 0;
+  if (x.nN === t) s = 100;
+  else if (x.nN.startsWith(t)) s = 70;
+  else if (x.nN.includes(t)) s = 50;
+  if (x.ini === t && t.length >= 2) s = Math.max(s, 45);
+  for (const k of x.kT) {
+    if (k === t) { s = Math.max(s, 40); break; }
+    if (k.startsWith(t)) s = Math.max(s, 32);
+    else if (k.includes(t)) s = Math.max(s, 26);
+  }
+  if (x.dN.includes(t)) s = Math.max(s, 20);
+  if (x.lN.includes(t)) s = Math.max(s, 18);
+  if (x.oN.includes(t)) s = Math.max(s, 16);
+  if (!s && t.length >= 3 && subseq(t, x.nN)) s = 8;
+  if (!s && inCode && x.cN.includes(t)) s = 5;
+  return s;
+}
+
+const state = {q: '', mod: null, sel: null, list: []};
+let RECENT = [];
+try { RECENT = JSON.parse(localStorage.getItem('cplib-recent') || '[]').filter(n => D.some(x => x.n === n)); } catch (e) {}
+try { state.q = localStorage.getItem('cplib-q') || ''; } catch (e) {}
+
+function search() {
+  const raw = state.q.trim();
+  const terms = raw.normalize('NFKC').split(/\s+/).map(norm).filter(Boolean);
+  const inCode = $('incode').checked;
+  let res = [];
+  for (const x of D) {
+    if (state.mod && x.m !== state.mod) continue;
+    if (!terms.length) { res.push({x, s: 0}); continue; }
+    let tot = 0, ok = true;
+    for (const t of terms) { const s = scoreTerm(x, t, inCode); if (!s) { ok = false; break; } tot += s; }
+    if (ok) res.push({x, s: tot});
+  }
+  if (terms.length) res.sort((a, b) => b.s - a.s || a.x.c - b.x.c || a.x.n.localeCompare(b.x.n));
+  return {res, terms, raw};
+}
+
+// 見つからないときの「もしかして」：名前とキーワードへの編集距離
+function lev(a, b) {
+  const m = b.length; let prev = Array.from({length: m + 1}, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= m; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] !== b[j - 1]));
+    prev = cur;
+  }
+  return prev[m];
+}
+function suggest(terms) {
+  const t = terms[terms.length - 1]; if (!t) return [];
+  const cand = new Map();
+  for (const x of D) for (const w of [x.nN, ...x.kT]) {
+    const d = lev(t, w.slice(0, t.length + 2));
+    const lim = Math.max(1, Math.floor(t.length / 3));
+    if (d <= lim && (!cand.has(w) || cand.get(w) > d)) cand.set(w, d);
+  }
+  return [...cand.entries()].sort((a, b) => a[1] - b[1] || a[0].length - b[0].length).slice(0, 4).map(e => e[0]);
+}
+
+function hl(text, raw) {
+  let h = esc(text);
+  const terms = raw.normalize('NFKC').split(/\s+/).filter(t => t.length >= 1).sort((a, b) => b.length - a.length);
+  for (const t of terms) {
+    const re = new RegExp('(' + esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![^<]*>)', 'gi');
+    h = h.replace(re, '<mark>$1</mark>');
+  }
+  return h;
+}
+
+function renderChips() {
+  $('shapes').innerHTML = SHAPES.map(([lab, q]) =>
+    `<button class="chip" type="button" data-q="${esc(q)}" aria-pressed="${norm(state.q) === norm(q)}">${esc(lab)}</button>`).join('');
+  const cnt = m => D.filter(x => x.m === m).length;
+  $('mods').innerHTML = `<button class="chip" type="button" data-m="" aria-pressed="${!state.mod}">すべて<small>${D.length}</small></button>` +
+    MODS.map(o => `<button class="chip" type="button" data-m="${o.m}" aria-pressed="${state.mod === o.m}">${o.b ? o.c + '. ' : '+ '}${esc(o.l)}<small>${cnt(o.m)}</small></button>`).join('');
+}
+
+function renderList() {
+  const {res, terms, raw} = search();
+  state.list = res.map(r => r.x);
+  let html = '', last = null;
+  for (const {x} of res) {
+    if (!terms.length && x.m !== last) { html += `<li><h3>${x.b ? x.c + '章' : '追加'}　${esc(x.l)}（${esc(x.m)}）</h3></li>`; last = x.m; }
+    html += `<li><button class="it" type="button" role="option" id="it-${hid(x.n)}" data-n="${esc(x.n)}" aria-selected="${state.sel === x.n}">` +
+      `<span class="cx">${esc(x.o)}</span><span class="nm">${hl(x.n, raw)}</span><span class="md">${esc(x.l)}</span>` +
+      `<span class="ds">${hl(x.d || x.k, raw)}</span></button></li>`;
+  }
+  const grid = document.querySelector('.grid'); if ($('detail').parentNode !== grid) grid.appendChild($('detail'));
+  $('list').innerHTML = html || '<li class="empty">見つからなかった。言い換えるか、「コードの中身も検索」を試してみて。' + (state.mod ? '<br><button class="sug" type="button" data-m="">すべての分野で探す</button>' : '') + '</li>';
+  let st = terms.length ? `<span><b>${res.length}</b> 件見つかった</span>` : `<span>全 <b>${res.length}</b> 件</span>`;
+  if (state.mod) st += `<span>（${esc(MODS.find(o => o.m === state.mod).l)} の中）</span>`;
+  if (!res.length && terms.length) {
+    const sg = suggest(terms);
+    if (sg.length) st += '<span>もしかして：</span>' + sg.map(w => `<button class="sug" type="button" data-q="${esc(w)}">${esc(w)}</button>`).join('');
+  }
+  if (!terms.length && RECENT.length) st += '<span id="recent"><span>最近コピー：</span>' + RECENT.map(n => `<button class="sug" type="button" data-pick="${esc(n)}">${esc(n)}</button>`).join('') + '</span>';
+  $('status').innerHTML = st;
+  if (!state.list.some(x => x.n === state.sel)) state.sel = state.list[0] ? state.list[0].n : null;
+  markSel();
+  renderDetail();
+}
+
+function markSel() {
+  for (const b of document.querySelectorAll('.it')) b.setAttribute('aria-selected', b.dataset.n === state.sel);
+}
+
+const KW = new Set('def class return if elif else for while in not and or is None True False import from as with yield lambda try except raise pass break continue global nonlocal del assert'.split(' '));
+const BI = new Set('len range min max sum sorted list dict set tuple int float str bool enumerate zip map filter abs pow print iter next reversed any all isinstance divmod super self'.split(' '));
+function pyhl(src) {
+  const re = /("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|#[^\n]*|\b\d+(?:\.\d+)?(?:e-?\d+)?\b|\b[A-Za-z_]\w*\b)/g;
+  let out = '', i = 0, m, prevDef = false;
+  while ((m = re.exec(src))) {
+    out += esc(src.slice(i, m.index));
+    const t = m[0];
+    let cls = '';
+    if (t[0] === '#') cls = 'c';
+    else if (t[0] === '"' || t[0] === "'") cls = 's';
+    else if (/^\d/.test(t)) cls = 'n';
+    else if (prevDef) cls = 'f';
+    else if (KW.has(t)) cls = 'k';
+    else if (BI.has(t)) cls = 'b';
+    out += cls ? `<span class="${cls}">${esc(t)}</span>` : esc(t);
+    if (!/^\s*$/.test(t)) prevDef = (t === 'def' || t === 'class');
+    i = re.lastIndex;
+  }
+  return out + esc(src.slice(i));
+}
+
+function codeFor(x) {
+  return ($('withimp').checked && x.imp.length ? x.imp.join('\n') + '\n\n\n' : '') + x.src;
+}
+
+function renderDetail() {
+  const x = D.find(y => y.n === state.sel);
+  const el = $('detail');
+  if (!x) { el.innerHTML = '<p class="empty">左の一覧から関数を選ぶと、ここにコードが出る。</p>'; return; }
+  const rel = D.filter(y => y.m === x.m && y.n !== x.n);
+  const tags = x.k.split(/\s+/).filter(Boolean);
+  el.innerHTML =
+    `<h2>${esc(x.n)}</h2>` +
+    `<p class="sig mono">${esc(x.s)}</p>` +
+    `<p class="desc">${esc(x.d || '')}</p>` +
+    `<div class="facts"><div class="fact"><span>計算量</span><b>${esc(x.o)}</b></div>` +
+    `<div class="fact"><span>モジュール</span><b>cplib.${esc(x.m)}</b></div>` +
+    `<div class="fact"><span>本の章</span><b>${x.b ? x.c + '章 ' + esc(x.l) : 'なし（本にない追加分）'}</b></div>` +
+    `<div class="fact"><span>必要な import</span><b>${x.imp.length ? esc(x.imp.join(' / ')) : 'なし'}</b></div></div>` +
+    `<div class="tags">${tags.map(t => `<button class="tag" type="button" data-q="${esc(t)}">${esc(t)}</button>`).join('')}</div>` +
+    `<div class="bar"><button class="btn pri" type="button" id="copy">コードをコピー</button>` +
+    `<button class="btn sec" type="button" id="copycmd">表示コマンドをコピー</button>` +
+    `<span class="lines">${x.src.split('\n').length - 1} 行</span></div>` +
+    `<pre class="code" id="code"><code>${pyhl(codeFor(x))}</code></pre>` +
+    (rel.length ? `<p class="rel">同じ分野：${rel.map(y => `<button type="button" data-pick="${esc(y.n)}">${esc(y.n)}</button>`).join(' ')}</p>` : '');
+  placeDetail();
+}
+
+const wide = matchMedia('(min-width:900px)');
+function placeDetail() {
+  const el = $('detail');
+  if (wide.matches) { if (el.parentNode !== document.querySelector('.grid')) document.querySelector('.grid').appendChild(el); return; }
+  const it = document.getElementById('it-' + hid(state.sel || ''));
+  if (it) { const li = it.parentNode; if (li.nextSibling !== el) li.after(el); el.setAttribute('role', 'region'); }
+  else document.querySelector('.grid').appendChild(el);
+}
+wide.addEventListener('change', placeDetail);
+
+function select(n, scroll) {
+  state.sel = n;
+  markSel();
+  renderDetail();
+  try { history.replaceState(null, '', '#' + hid(n)); } catch (e) {}
+  if (scroll) { const it = document.getElementById('it-' + hid(n)); if (it) it.scrollIntoView({block: 'nearest'}); }
+}
+
+let tt;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1600); }
+async function copyText(text, label) {
+  try { await navigator.clipboard.writeText(text); toast(label + 'をコピーした'); return true; }
+  catch (e) {
+    const code = $('code');
+    if (code) { const r = document.createRange(); r.selectNodeContents(code); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    toast('コピーできなかったので選択した。長押しでコピーしてね');
+    return false;
+  }
+}
+async function copySel() {
+  const x = D.find(y => y.n === state.sel); if (!x) return;
+  if (await copyText(codeFor(x), x.n + ' ')) {
+    RECENT = [x.n, ...RECENT.filter(n => n !== x.n)].slice(0, 8);
+    try { localStorage.setItem('cplib-recent', JSON.stringify(RECENT)); } catch (e) {}
+  }
+}
+
+function setQuery(q) {
+  state.q = q; $('q').value = q;
+  try { localStorage.setItem('cplib-q', q); } catch (e) {}
+  renderChips(); renderList();
+}
+
+// イベント
+$('q').addEventListener('input', e => { state.q = e.target.value; try { localStorage.setItem('cplib-q', state.q); } catch (er) {} renderChips(); renderList(); });
+$('clear').addEventListener('click', () => { setQuery(''); $('q').focus(); });
+$('incode').addEventListener('change', renderList);
+$('withimp').addEventListener('change', renderDetail);
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.m !== undefined) { state.mod = b.dataset.m || null; renderChips(); renderList(); return; }
+  if (b.dataset.q !== undefined) { setQuery(norm(state.q) === norm(b.dataset.q) && b.classList.contains('chip') ? '' : b.dataset.q); return; }
+  if (b.dataset.pick) { if (!state.list.some(x => x.n === b.dataset.pick)) { state.mod = null; setQuery(''); } select(b.dataset.pick, true); return; }
+  if (b.dataset.n) { select(b.dataset.n, false); return; }
+  if (b.id === 'copy') { copySel(); return; }
+  if (b.id === 'copycmd') { copyText('python -m cplib.show ' + state.sel, '表示コマンド'); }
+});
+document.addEventListener('keydown', e => {
+  const inQ = document.activeElement === $('q');
+  if (e.key === '/' && !inQ && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('q').focus(); $('q').select(); return; }
+  if (e.key === 'Escape' && inQ) { setQuery(''); return; }
+  if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && (inQ || document.activeElement.classList.contains('it'))) {
+    e.preventDefault();
+    const i = state.list.findIndex(x => x.n === state.sel);
+    const j = Math.max(0, Math.min(state.list.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)));
+    if (state.list[j]) select(state.list[j].n, true);
+    return;
+  }
+  if (e.key === 'Enter' && inQ) { e.preventDefault(); copySel(); }
+});
+function fromHash() {
+  const h = location.hash.slice(1);
+  const x = D.find(y => hid(y.n).toLowerCase() === h.toLowerCase());
+  if (x) { if (!state.list.some(y => y.n === x.n)) { state.mod = null; setQuery(''); } select(x.n, true); }
+}
+addEventListener('hashchange', fromHash);
+
+$('q').value = state.q;
+renderChips();
+renderList();
+fromHash();
+}
+</script>
+<script>
+if ("serviceWorker" in navigator && window.isSecureContext) {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+</script>
+</body>
+</html>
