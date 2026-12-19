@@ -141,7 +141,7 @@ pre.code{background:var(--code);border:1px solid var(--line);border-radius:12px;
 .note .row .st{margin-right:auto}
 .note .row button{border:0;background:transparent;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:12.5px;min-height:32px}
 #notes .nmsg{font-size:13.5px;color:var(--mute);padding:6px 2px}
-.it .mm{display:inline-block;margin-left:6px;font-size:12px;font-weight:600;color:var(--coral)}
+.it .mm{display:inline-block;margin-left:6px;font-size:12px;font-weight:400;color:var(--mute);opacity:.75;vertical-align:1px}
 .rel button{border:0;background:transparent;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);cursor:pointer;font-family:"JetBrains Mono",monospace;font-size:14px;padding:4px 2px;min-height:32px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--green);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
@@ -300,7 +300,7 @@ function renderList() {
     if (!terms.length && x.m !== last) { html += `<li><h3>${x.b ? x.c + '章' : x.memo ? 'メモ' : '追加'}　${esc(x.l)}（${esc(x.m)}）</h3></li>`; last = x.m; }
     html += `<li><button class="it" type="button" role="option" id="it-${hid(x.n)}" data-n="${esc(x.n)}" aria-selected="${state.sel === x.n}">` +
       `<span class="cx">${esc(x.o)}</span><span class="nm">${hl(x.n, raw)}</span><span class="md">${esc(x.l)}</span>` +
-      `<span class="mm"${x.mN ? '' : ' hidden'}>✎ メモ</span>` +
+      `<span class="mm" title="自分のメモあり" aria-label="自分のメモあり"${x.mN ? '' : ' hidden'}>✎</span>` +
       `<span class="ds">${hl(x.d || x.k, raw)}</span></button></li>`;
   }
   const grid = document.querySelector('.grid'); if ($('detail').parentNode !== grid) grid.appendChild($('detail'));
