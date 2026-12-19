@@ -63,3 +63,12 @@ AtCoder などのジャッジには自作パッケージを置けない。だか
 - グラフ探索（DFS、橋、強連結成分など）は、スタックを自分で持つ書き方にしてあるので再帰の上限を気にしなくてよい
 - 重い計算は AtCoder なら PyPy で提出すると速い
 - `gauss_jordan` は浮動小数点で計算する。整数のまま厳密に解きたいときは `fractions.Fraction` を渡すように書き換える
+
+## 検索ページをアプリとして入れる
+
+`index.html` は GitHub Pages で開くと、ホーム画面に追加してアプリのように使える（`manifest.webmanifest`・`sw.js`・`icons/`）。一度開いたあとはオフラインでも検索・コピーできる。
+
+- Android（Chrome）：メニュー →「ホーム画面に追加」または「アプリをインストール」
+- iPhone（Safari）：共有ボタン →「ホーム画面に追加」
+
+`index.html` を差し替えるときは、`<head>` の manifest・アイコンの行と、末尾の `sw.js` を登録する `<script>` を残すこと。

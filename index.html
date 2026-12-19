@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>cplib 検索</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#00463c">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="cplib">
 <meta name="claude:search" content="競技プログラミング用 Python ライブラリ cplib の関数を検索して、コードをそのままコピーできるリファレンスページ。日本語・英語・カタカナのどれでも探せて、分野や「問題の形」から絞り込める。深い緑の検索バーの下に結果の一覧とコード表示が並ぶ、API ドキュメントやチートシートのような見た目。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -397,6 +404,11 @@ $('q').value = state.q;
 renderChips();
 renderList();
 fromHash();
+}
+</script>
+<script>
+if ("serviceWorker" in navigator && window.isSecureContext) {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 }
 </script>
 </body>
