@@ -7,4 +7,5 @@ __all__ = ["basics", "strings", "sequences", "arrays", "intervals", "graphs", "c
            "shortest_paths", "flows", "trees", "knapsack", "geometry", "rectangles",
            "numbers", "search",
            # ここから下は本にない追加分
-           "run_length", "sparse_table"]
+           "run_length", "sparse_table", "compress", "cumulative",
+           "sliding_window", "divisors", "weighted_union_find", "rerooting"]

@@ -17,6 +17,13 @@ from cplib.numbers import *
 from cplib.search import *
 from cplib.run_length import *
 from cplib.sparse_table import *
+from cplib.compress import *
+from cplib.cumulative import *
+from cplib.sliding_window import *
+from cplib.divisors import *
+from cplib.weighted_union_find import *
+from cplib.rerooting import *
+from collections import deque as _dq
 from fractions import Fraction
 R = random.Random(1)
 
@@ -35,6 +42,87 @@ for _ in range(200):
     for l in range(n):
         for r in range(l + 1, n + 1):
             assert st.query(l, r) == min(a[l:r])
+# compress（本にない追加分）
+assert compress([]) == ([], []) and inversion_count([]) == 0
+assert compress([100, 5, 100, 7]) == ([2, 0, 2, 1], [5, 7, 100])
+for _ in range(300):
+    a = [R.randint(-10**9, 10**9) if R.random() < 0.3 else R.randint(0, 5) for _ in range(R.randint(1, 25))]
+    c, vals = compress(a)
+    assert [vals[i] for i in c] == a and vals == sorted(set(a))
+    assert all((c[i] < c[j]) == (a[i] < a[j]) for i in range(len(a)) for j in range(len(a)))
+    assert inversion_count(a) == sum(1 for i in range(len(a)) for j in range(i + 1, len(a)) if a[i] > a[j])
+# cumulative（本にない追加分）
+assert PrefixSum2D([]).sum(0, 0, 0, 0) == 0 and imos_1d(0, []) == [] and imos_2d(0, 0, []) == []
+for _ in range(100):
+    h, w = R.randint(1, 7), R.randint(1, 7)
+    g = [[R.randint(-9, 9) for _ in range(w)] for _ in range(h)]
+    ps = PrefixSum2D(g)
+    for r1 in range(h + 1):
+        for r2 in range(r1, h + 1):
+            for c1 in range(w + 1):
+                for c2 in range(c1, w + 1):
+                    assert ps.sum(r1, c1, r2, c2) == sum(g[i][j] for i in range(r1, r2) for j in range(c1, c2))
+    n = R.randint(1, 12); adds = []
+    for _ in range(R.randint(0, 8)):
+        l = R.randint(0, n); r = R.randint(l, n); adds.append((l, r, R.randint(-5, 5)))
+    assert imos_1d(n, adds) == [sum(v for l, r, v in adds if l <= i < r) for i in range(n)]
+    adds2 = []
+    for _ in range(R.randint(0, 8)):
+        r1 = R.randint(0, h); r2 = R.randint(r1, h); c1 = R.randint(0, w); c2 = R.randint(c1, w)
+        adds2.append((r1, c1, r2, c2, R.randint(-5, 5)))
+    assert imos_2d(h, w, adds2) == [[sum(v for r1, c1, r2, c2, v in adds2 if r1 <= i < r2 and c1 <= j < c2) for j in range(w)] for i in range(h)]
+# sliding_window（本にない追加分）
+for _ in range(300):
+    a = [R.randint(-9, 9) for _ in range(R.randint(1, 20))]; k = R.randint(1, len(a))
+    assert sliding_min(a, k) == [min(a[i:i + k]) for i in range(len(a) - k + 1)]
+    assert sliding_max(a, k) == [max(a[i:i + k]) for i in range(len(a) - k + 1)]
+# divisors（本にない追加分）
+assert divisors(1) == [1] and divisors(36) == [1, 2, 3, 4, 6, 9, 12, 18, 36] and divisors(97) == [1, 97]
+tbl = divisors_table(300)
+assert tbl[0] == []
+for x in range(1, 301):
+    assert divisors(x) == [d for d in range(1, x + 1) if x % d == 0] == tbl[x]
+assert len(divisors(735134400)) == 1344
+# weighted_union_find（本にない追加分）：中身を書き換えるだけの素朴な版と比べる
+for _ in range(200):
+    n = R.randint(1, 10); wu = WeightedUnionFind(n); comp = list(range(n)); pot = [0] * n
+    for _ in range(30):
+        x, y = R.randint(0, n - 1), R.randint(0, n - 1)
+        if R.random() < 0.6:
+            if comp[x] == comp[y]:
+                w = pot[y] - pot[x] + (0 if R.random() < 0.5 else R.choice([-1, 1]))
+                assert wu.merge(x, y, w) == (w == pot[y] - pot[x])
+            else:
+                w = R.randint(-5, 5); assert wu.merge(x, y, w)
+                cy, shift = comp[y], pot[x] + w - pot[y]
+                for z in range(n):
+                    if comp[z] == cy: comp[z] = comp[x]; pot[z] += shift
+        else:
+            assert wu.same(x, y) == (comp[x] == comp[y])
+            assert wu.diff(x, y) == (pot[y] - pot[x] if comp[x] == comp[y] else None)
+# rerooting（本にない追加分）：各頂点から BFS した結果と比べる
+assert rerooting([], max, -1, lambda x, v: x + 1) == []
+assert rerooting([[]], max, -1, lambda x, v: x + 1) == [0]
+for _ in range(200):
+    n = R.randint(1, 15); tree = [[] for _ in range(n)]
+    for v in range(1, n):
+        p = R.randint(0, v - 1); tree[p].append(v); tree[v].append(p)
+    perm = list(range(n)); R.shuffle(perm)                 # 頂点の番号を混ぜる
+    t2 = [[] for _ in range(n)]
+    for v in range(n):
+        for u in tree[v]: t2[perm[v]].append(perm[u])
+    def bfs_dist(s):
+        d = [-1] * n; d[s] = 0; q = _dq([s])
+        while q:
+            v = q.popleft()
+            for u in t2[v]:
+                if d[u] < 0: d[u] = d[v] + 1; q.append(u)
+        return d
+    far = rerooting(t2, max, -1, lambda x, v: x + 1)
+    tot = rerooting(t2, lambda a, b: (a[0] + b[0], a[1] + b[1]), (0, 0), lambda x, v: (x[0] + 1, x[1] + x[0]))
+    for s in range(n):
+        d = bfs_dist(s)
+        assert far[s] == max(d) and tot[s][1] == sum(d)
 # basics
 assert abs(float_bisect(0, 2, lambda x: x * x >= 2) - math.sqrt(2)) < 1e-9
 # strings

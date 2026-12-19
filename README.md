@@ -2,7 +2,7 @@
 
 Dürr & Vie『Competitive Programming in Python』（2020）の章立てを参考にして、競プロでよく使うアルゴリズムを分野ごとにまとめたライブラリ。コードは本のものを写したのではなく、すべて独自に書いた実装。本や公式の `tryalgo` パッケージとは関係ない。
 
-- 関数とクラスは全部で 106 個、モジュールは 17 個（本の章に沿った 15 個と、本にない追加分 2 個）
+- 関数とクラスは全部で 117 個、モジュールは 23 個（本の章に沿った 15 個と、本にない追加分 8 個）
 - どの関数も他のモジュールに依存しないので、コンテストでは必要な部分だけをコピーして提出できる
 - 全関数にテストがある。小さな例のほか、ランダムな入力で総当たりの結果と照らし合わせている
 
@@ -51,6 +51,12 @@ AtCoder などのジャッジには自作パッケージを置けない。だか
 | `search` | 15章 | Algorithm X（完全被覆）、数独、次の順列、N クイーン、四則演算で作れる値の集合 |
 | `run_length` | 追加 | ランレングス圧縮と復元 |
 | `sparse_table` | 追加 | スパーステーブル（区間最小、更新なし） |
+| `compress` | 追加 | 座標圧縮、転倒数 |
+| `cumulative` | 追加 | 2次元累積和、いもす法（1次元・2次元） |
+| `sliding_window` | 追加 | スライド最小値・最大値 |
+| `divisors` | 追加 | 約数の列挙、1〜n の約数の表 |
+| `weighted_union_find` | 追加 | 重み付き Union-Find（差の管理と矛盾の検出） |
+| `rerooting` | 追加 | 全方位木 DP |
 
 ## 書き方の約束
 
@@ -60,6 +66,8 @@ AtCoder などのジャッジには自作パッケージを置けない。だか
 - 届かない距離は `float("inf")`。BFS 系だけは `-1`
 
 ## 注意
+
+- AtCoder のジャッジには `sortedcontainers`（`SortedList` など）と `ac-library-python`（`from atcoder.segtree import SegTree` など）が最初から入っている。順序つき集合や汎用セグ木はそちらを使えばよいので、cplib には入れていない
 
 - 再帰を使っているのは `bipartite_matching`、`ext_gcd`、`union_area`、`exact_cover`、`n_queens_count`、`IntervalTree` の構築、`Dinic` の DFS。大きな入力では `sys.setrecursionlimit(10**6)` を入れること。PyPy では再帰が遅くなりやすいので、二部マッチングは `Dinic` に置き換えるのもよい
 - グラフ探索（DFS、橋、強連結成分など）は、スタックを自分で持つ書き方にしてあるので再帰の上限を気にしなくてよい

@@ -84,6 +84,36 @@
    "c": 4,
    "l": "スパーステーブル",
    "book": false
+  },
+  "compress": {
+   "c": 4,
+   "l": "座標圧縮・転倒数",
+   "book": false
+  },
+  "cumulative": {
+   "c": 4,
+   "l": "2次元累積和・いもす法",
+   "book": false
+  },
+  "sliding_window": {
+   "c": 4,
+   "l": "スライド最小値",
+   "book": false
+  },
+  "divisors": {
+   "c": 14,
+   "l": "約数",
+   "book": false
+  },
+  "weighted_union_find": {
+   "c": 1,
+   "l": "重み付きUnion-Find",
+   "book": false
+  },
+  "rerooting": {
+   "c": 10,
+   "l": "全方位木DP",
+   "book": false
   }
  },
  "items": {
@@ -722,6 +752,72 @@
    "o": "O(1)／構築 O(n log n)",
    "d": "区間最小を O(1) で答える。値は変わらない（更新なし）ときに使う。半開区間 [l, r)。最大にするなら min を max に書き換える",
    "k": "スパーステーブル sparse table スパテ 区間最小 区間最大 区間min 区間max RMQ range minimum query 静的 更新なし ダブリング 冪等 min max 最小値 クエリ 区間"
+  },
+  "compress": {
+   "s": "ranks, vals = compress(a)",
+   "o": "O(n log n)",
+   "d": "座標圧縮。値を 0 始まりの順位に置き換える。vals[順位] で元の値に戻せる",
+   "k": "座標圧縮 圧縮 compress coordinate compression 順位 ランク rank 大小関係 10^9 値が大きい 番号をつけかえる 離散化"
+  },
+  "inversion_count": {
+   "s": "inversion_count(a)",
+   "o": "O(n log n)",
+   "d": "転倒数（i < j かつ a[i] > a[j] の組の数）。値が大きくてもよい",
+   "k": "転倒数 inversion inversions 反転数 バブルソート 隣接交換 隣り合う入れ替え 最小回数 BIT Fenwick"
+  },
+  "PrefixSum2D": {
+   "s": "PrefixSum2D(grid).sum(r1, c1, r2, c2)",
+   "o": "O(1)／構築 O(HW)",
+   "d": "2次元累積和。長方形 [r1, r2) × [c1, c2) の和を O(1) で答える",
+   "k": "2次元累積和 二次元累積和 累積和 長方形 矩形 部分和 グリッド 盤面 領域の和 prefix sum 2d"
+  },
+  "imos_1d": {
+   "s": "imos_1d(n, [(l, r, v), ...])",
+   "o": "O(n + 加算の数)",
+   "d": "いもす法。区間 [l, r) に v を足す操作をまとめて行い、最後の配列を返す",
+   "k": "いもす法 いもす imos 区間加算 まとめて足す 差分 差分配列 重なり 同時に何人 時間帯 区間"
+  },
+  "imos_2d": {
+   "s": "imos_2d(h, w, [(r1, c1, r2, c2, v), ...])",
+   "o": "O(HW + 加算の数)",
+   "d": "2次元いもす法。長方形 [r1, r2) × [c1, c2) に v を足す操作をまとめて行い、最後の表を返す",
+   "k": "2次元いもす法 二次元いもす いもす法 いもす imos 長方形 矩形 重なり 何枚重なる グリッド 加算"
+  },
+  "sliding_min": {
+   "s": "sliding_min(a, k)",
+   "o": "O(n)",
+   "d": "スライド最小値。長さ k の窓の最小値を、左の窓から順に返す",
+   "k": "スライド最小値 スライド sliding window minimum 窓 幅k 連続するk個 最小 deque 両端キュー 区間最小"
+  },
+  "sliding_max": {
+   "s": "sliding_max(a, k)",
+   "o": "O(n)",
+   "d": "スライド最大値。長さ k の窓の最大値を、左の窓から順に返す",
+   "k": "スライド最大値 スライド sliding window maximum 窓 幅k 連続するk個 最大 deque 両端キュー 区間最大"
+  },
+  "divisors": {
+   "s": "divisors(n)",
+   "o": "O(√n)",
+   "d": "n の約数を小さい順にすべて返す",
+   "k": "約数 約数列挙 divisors 約数の個数 約数の和 割り切れる"
+  },
+  "divisors_table": {
+   "s": "d = divisors_table(n)",
+   "o": "O(n log n)",
+   "d": "1 から n までのすべての数の約数の表。d[x] が x の約数",
+   "k": "約数 約数の表 約数列挙 divisors 全部の数 まとめて 篩 エラトステネス"
+  },
+  "WeightedUnionFind": {
+   "s": "uf = WeightedUnionFind(n); uf.merge(x, y, w); uf.diff(x, y)",
+   "o": "ほぼ O(1)",
+   "d": "重み付き Union-Find。「値[y] - 値[x] = w」をつないでいき、差を答える。矛盾したら merge が False",
+   "k": "重み付きUnion-Find 重み付きUF ポテンシャル potential 差 差分制約 矛盾 整合性 weighted union find dsu 連結"
+  },
+  "rerooting": {
+   "s": "rerooting(tree, merge, e, add_root)",
+   "o": "O(n)",
+   "d": "全方位木 DP。すべての頂点について、そこを根にしたときの答えを返す。例：merge=max, e=-1, add_root=lambda x, v: x + 1 で各頂点からの最遠距離",
+   "k": "全方位木DP 全方位 rerooting 根を変える すべての頂点 各頂点 木DP 最遠距離 距離の和 木 方位"
   }
  }
 }
