@@ -4,13 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>cplib 検索</title>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#00463c">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="cplib">
 <meta name="claude:search" content="競技プログラミング用 Python ライブラリ cplib の関数を検索して、コードをそのままコピーできるリファレンスページ。日本語・英語・カタカナのどれでも探せて、分野や「問題の形」から絞り込める。深い緑の検索バーの下に結果の一覧とコード表示が並ぶ、API ドキュメントやチートシートのような見た目。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -137,7 +130,7 @@ pre.code{background:var(--code);border:1px solid var(--line);border-radius:12px;
 <script>
 {
 const D = JSON.parse(document.getElementById('data').textContent);
-const MODS = [...new Map(D.map(x => [x.m, {m: x.m, c: x.c, l: x.l}])).values()];
+const MODS = [...new Map(D.map(x => [x.m, {m: x.m, c: x.c, l: x.l},{"n": "run_length_encode", "m": "run_length", "c": 2, "l": "文字列", "d": "ランレングス圧縮。(文字, 個数) のリストにする", "s": "run_length_encode(s)", "k": "ランレングス 圧縮 run length encode RLE 連続", "o": "O(n)", "src": "def run_length_encode(s):\n    if not s:\n        return []\n    res = []\n    cur, cnt = s[0], 1\n    for ch in s[1:]:\n        if ch == cur:\n            cnt += 1\n        else:\n            res.append((cur, cnt))\n            cur, cnt = ch, 1\n    res.append((cur, cnt))\n    return res", "imp": [], "cls": false},{"n": "run_length_decode", "m": "run_length", "c": 2, "l": "文字列", "d": "ランレングス圧縮の復元", "s": "run_length_decode(pairs)", "k": "ランレングス 復元 run length decode RLE", "o": "O(n)", "src": "def run_length_decode(pairs):\n    return ''.join(ch * cnt for ch, cnt in pairs)", "imp": [], "cls": false}])).values()];
 const SHAPES = [
   ['最短路', '最短路'], ['区間の和・最小', '区間'], ['文字列検索', '文字列検索'], ['回文', '回文'],
   ['二分探索', '二分探索'], ['DP', 'dp'], ['グリッド・迷路', 'グリッド'], ['木', '木'],
@@ -404,11 +397,6 @@ $('q').value = state.q;
 renderChips();
 renderList();
 fromHash();
-}
-</script>
-<script>
-if ("serviceWorker" in navigator && window.isSecureContext) {
-  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 }
 </script>
 </body>
