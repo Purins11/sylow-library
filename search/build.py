@@ -6,6 +6,7 @@
 - コード（src）と必要な import（imp）は、cplib の実物から自動で取る。手で写さない
 - 名前・説明・キーワード・計算量は search/meta.json に書く
 - meta.json にまだ書いていない関数は、docstring の1行目を説明にして載せ、警告を出す
+- meta.json の notes は「書き方メモ」。cplib にない短い書き方（bit 全探索など）を、コードごと meta.json に書く
 - ページの見た目は search/template.html。__DATA__ の所にデータが入る
 """
 import importlib
@@ -37,11 +38,16 @@ def build():
     meta = json.loads((ROOT / "search/meta.json").read_text(encoding="utf-8"))
     cplib = importlib.import_module("cplib")
     mods = meta["modules"]
-    order = sorted(cplib.__all__, key=lambda m: (mods.get(m, {}).get("c", 99), not mods.get(m, {}).get("book", False), cplib.__all__.index(m)))
+    order = sorted(cplib.__all__ + ["memo"], key=lambda m: (mods.get(m, {}).get("c", 99), not mods.get(m, {}).get("book", False), (cplib.__all__ + ["memo"]).index(m)))
     data, seen, warn = [], set(), []
     for m in order:
         if m not in mods:
             raise SystemExit(f"search/meta.json の modules に {m} がない（c=近い章の番号, l=表示名, book=false を足す）")
+        if m == "memo":
+            for x in meta.get("notes", []):
+                data.append({"n": x["n"], "m": m, "c": mods[m]["c"], "l": mods[m]["l"], "b": False, "memo": True,
+                             "d": x["d"], "s": x["s"], "k": x["k"], "o": x["o"], "src": x["src"], "imp": x["imp"], "cls": False})
+            continue
         mod = importlib.import_module(f"cplib.{m}")
         imps = import_lines(mod)
         objs = sorted((inspect.getsourcelines(o)[1], k, o) for k, o in vars(mod).items()

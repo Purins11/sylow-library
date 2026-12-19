@@ -250,7 +250,7 @@ function renderList() {
   state.list = res.map(r => r.x);
   let html = '', last = null;
   for (const {x} of res) {
-    if (!terms.length && x.m !== last) { html += `<li><h3>${x.b ? x.c + '章' : '追加'}　${esc(x.l)}（${esc(x.m)}）</h3></li>`; last = x.m; }
+    if (!terms.length && x.m !== last) { html += `<li><h3>${x.b ? x.c + '章' : x.memo ? 'メモ' : '追加'}　${esc(x.l)}（${esc(x.m)}）</h3></li>`; last = x.m; }
     html += `<li><button class="it" type="button" role="option" id="it-${hid(x.n)}" data-n="${esc(x.n)}" aria-selected="${state.sel === x.n}">` +
       `<span class="cx">${esc(x.o)}</span><span class="nm">${hl(x.n, raw)}</span><span class="md">${esc(x.l)}</span>` +
       `<span class="ds">${hl(x.d || x.k, raw)}</span></button></li>`;
@@ -311,12 +311,13 @@ function renderDetail() {
     `<p class="sig mono">${esc(x.s)}</p>` +
     `<p class="desc">${esc(x.d || '')}</p>` +
     `<div class="facts"><div class="fact"><span>計算量</span><b>${esc(x.o)}</b></div>` +
+    (x.memo ? `<div class="fact"><span>種類</span><b>書き方メモ（cplib にはない）</b></div>` :
     `<div class="fact"><span>モジュール</span><b>cplib.${esc(x.m)}</b></div>` +
-    `<div class="fact"><span>本の章</span><b>${x.b ? x.c + '章 ' + esc(x.l) : 'なし（本にない追加分）'}</b></div>` +
+    `<div class="fact"><span>本の章</span><b>${x.b ? x.c + '章 ' + esc(x.l) : 'なし（本にない追加分）'}</b></div>`) +
     `<div class="fact"><span>必要な import</span><b>${x.imp.length ? esc(x.imp.join(' / ')) : 'なし'}</b></div></div>` +
     `<div class="tags">${tags.map(t => `<button class="tag" type="button" data-q="${esc(t)}">${esc(t)}</button>`).join('')}</div>` +
     `<div class="bar"><button class="btn pri" type="button" id="copy">コードをコピー</button>` +
-    `<button class="btn sec" type="button" id="copycmd">表示コマンドをコピー</button>` +
+    (x.memo ? '' : `<button class="btn sec" type="button" id="copycmd">表示コマンドをコピー</button>`) +
     `<span class="lines">${x.src.split('\n').length - 1} 行</span></div>` +
     `<pre class="code" id="code"><code>${pyhl(codeFor(x))}</code></pre>` +
     (rel.length ? `<p class="rel">同じ分野：${rel.map(y => `<button type="button" data-pick="${esc(y.n)}">${esc(y.n)}</button>`).join(' ')}</p>` : '');
@@ -394,7 +395,8 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && inQ) { e.preventDefault(); copySel(); }
 });
 function fromHash() {
-  const h = location.hash.slice(1);
+  let h = location.hash.slice(1);
+  try { h = decodeURIComponent(h); } catch (e) {}
   const x = D.find(y => hid(y.n).toLowerCase() === h.toLowerCase());
   if (x) { if (!state.list.some(y => y.n === x.n)) { state.mod = null; setQuery(''); } select(x.n, true); }
 }

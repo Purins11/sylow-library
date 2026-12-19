@@ -114,6 +114,11 @@
    "c": 10,
    "l": "全方位木DP",
    "book": false
+  },
+  "memo": {
+   "c": 1,
+   "l": "書き方メモ",
+   "book": false
   }
  },
  "items": {
@@ -819,5 +824,27 @@
    "d": "全方位木 DP。すべての頂点について、そこを根にしたときの答えを返す。例：merge=max, e=-1, add_root=lambda x, v: x + 1 で各頂点からの最遠距離",
    "k": "全方位木DP 全方位 rerooting 根を変える すべての頂点 各頂点 木DP 最遠距離 距離の和 木 方位"
   }
- }
+ },
+ "notes": [
+  {
+   "n": "bit全探索の書き方",
+   "s": "for mask in range(1 << n)",
+   "o": "O(2^n × n)",
+   "d": "普通の bit 全探索。mask の i ビット目が 1 なら a[i] を選ぶ。マスクの部分集合を回したいとき（bit DP など）は subsets を使う",
+   "k": "bit全探索 ビット全探索 bit 全探索 部分集合 選ぶ 選ばない 2^n マスク mask すべての選び方 n≤20",
+   "imp": [],
+   "src": "# 選ぶ／選ばないを全部試す（n ≤ 20 くらい）\nfor mask in range(1 << n):\n    chosen = [a[i] for i in range(n) if mask >> i & 1]\n    # chosen が条件を満たすか調べる\n"
+  },
+  {
+   "n": "itertoolsで全部試す",
+   "s": "product / combinations / permutations",
+   "o": "product 2^n、combinations nCk、permutations n!",
+   "d": "itertools で、選び方や並べ方を全部回す書き方。3通り以上の全探索や、ちょうど k 個選ぶときに便利",
+   "k": "itertools product combinations permutations 全探索 bit全探索 順列全探索 組み合わせ 順列 並べ方 選び方 3進数 3通り k個選ぶ",
+   "imp": [
+    "from itertools import product, combinations, permutations"
+   ],
+   "src": "for pattern in product([0, 1], repeat=n):    # 選ぶ／選ばない（bit 全探索と同じ）\n    ...\nfor pattern in product(range(3), repeat=n):  # 3通りずつ（3進数の全探索）\n    ...\nfor chosen in combinations(a, k):            # ちょうど k 個を選ぶ\n    ...\nfor order in permutations(a):                # 並べ方を全部（n ≤ 8 くらい）\n    ...\n"
+  }
+ ]
 }

@@ -90,6 +90,7 @@ python search/build.py          # index.html を作り直す
 python search/build.py --check  # index.html が最新か確かめる
 ```
 
+- cplib にない短い書き方（bit 全探索など）は、`search/meta.json` の `notes` にコードごと書くと「書き方メモ」として載る
 - 関数を足したら、`search/meta.json` の `items` に説明（`d`）・呼び方（`s`）・キーワード（`k`）・計算量（`o`）を足す。書き忘れても docstring から載るが、キーワードがないと探しにくい
 - モジュールを足したら、`cplib/__init__.py` の `__all__` と、`search/meta.json` の `modules` にも足す。本にないものは `"book": false` にする（一覧で「+」がつく）
 - 見た目を変えるときは `search/template.html` を直す。`__DATA__` の所にデータが入る。manifest・アイコンの行と、末尾の `sw.js` を登録する `<script>` は残すこと
