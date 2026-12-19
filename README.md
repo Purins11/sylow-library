@@ -67,7 +67,7 @@ AtCoder などのジャッジには自作パッケージを置けない。だか
 
 ## 注意
 
-- AtCoder のジャッジには `sortedcontainers`（`SortedList` など）と `ac-library-python`（`from atcoder.segtree import SegTree` など）が最初から入っている。順序つき集合や汎用セグ木はそちらを使えばよいので、cplib には入れていない
+- AtCoder のジャッジには `sortedcontainers`（`SortedList` など）と `ac-library-python`（`from atcoder.segtree import SegTree` など）が最初から入っている。順序つき集合や汎用セグ木はそちらを使えばよいので、cplib には入れていない。`SortedList`・`SortedSet` の使い方は検索ページの「書き方メモ」に載せてある
 
 - 再帰を使っているのは `bipartite_matching`、`ext_gcd`、`union_area`、`exact_cover`、`n_queens_count`、`IntervalTree` の構築、`Dinic` の DFS。大きな入力では `sys.setrecursionlimit(10**6)` を入れること。PyPy では再帰が遅くなりやすいので、二部マッチングは `Dinic` に置き換えるのもよい
 - グラフ探索（DFS、橋、強連結成分など）は、スタックを自分で持つ書き方にしてあるので再帰の上限を気にしなくてよい

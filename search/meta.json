@@ -845,6 +845,28 @@
     "from itertools import product, combinations, permutations"
    ],
    "src": "for pattern in product([0, 1], repeat=n):    # 選ぶ／選ばない（bit 全探索と同じ）\n    ...\nfor pattern in product(range(3), repeat=n):  # 3通りずつ（3進数の全探索）\n    ...\nfor chosen in combinations(a, k):            # ちょうど k 個を選ぶ\n    ...\nfor order in permutations(a):                # 並べ方を全部（n ≤ 8 くらい）\n    ...\n"
+  },
+  {
+   "n": "SortedList（順序つき多重集合）",
+   "s": "s = SortedList(); s.add(x)",
+   "o": "追加・削除・探索・k番目 ほぼ O(log n)",
+   "d": "値を小さい順に保ったまま、追加・削除・二分探索・k 番目ができる。同じ値をいくつでも入れられる（multiset）。AtCoder のジャッジに入っている sortedcontainers を使うので、コードを貼らなくてよい",
+   "k": "sortedcontainers SortedList SortedSet sortedset sortedlist 順序つき集合 順序付き集合 平衡二分木 二分探索木 k番目 小さい方から 以上で最小 以下で最大 lower_bound upper_bound std::set 挿入 削除 多重集合 multiset 重複あり 最小 最大 中央値",
+   "imp": [
+    "from sortedcontainers import SortedList"
+   ],
+   "src": "s = SortedList()           # 同じ値をいくつでも入れられる\ns.add(x)                   # 追加\ns.discard(x)               # 1個消す（なければ何もしない。remove はなければエラー）\ns[0], s[-1]                # 最小、最大\ns[k]                       # 小さい方から k 番目（0 始まり）\ni = s.bisect_left(x)       # x 以上で最小のものの位置。i < len(s) なら s[i]\nj = s.bisect_right(x) - 1  # x 以下で最大のものの位置。j >= 0 なら s[j]\ns.count(x)                 # x の個数\nx in s                     # 入っているか\ns.pop()                    # 最大を取り出す（s.pop(0) で最小）\n"
+  },
+  {
+   "n": "SortedSet（順序つき集合）",
+   "s": "t = SortedSet(); t.add(x)",
+   "o": "追加・削除・探索・k番目 ほぼ O(log n)",
+   "d": "SortedList の、同じ値を1つしか持たない版（C++ の std::set に近い）。使い方は SortedList とほぼ同じ。AtCoder のジャッジに入っている sortedcontainers を使う",
+   "k": "sortedcontainers SortedList SortedSet sortedset sortedlist 順序つき集合 順序付き集合 平衡二分木 二分探索木 k番目 小さい方から 以上で最小 以下で最大 lower_bound upper_bound std::set 挿入 削除 集合 set 重複なし",
+   "imp": [
+    "from sortedcontainers import SortedSet"
+   ],
+   "src": "t = SortedSet()            # 同じ値は1つだけ\nt.add(x)                   # 追加（すでにあれば何もしない）\nt.discard(x)               # 消す（なければ何もしない）\nt[0], t[-1]                # 最小、最大\nt[k]                       # 小さい方から k 番目（0 始まり）\ni = t.bisect_left(x)       # x 以上で最小のものの位置。i < len(t) なら t[i]\nx in t                     # 入っているか\n"
   }
  ]
 }
