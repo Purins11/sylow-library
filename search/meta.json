@@ -847,6 +847,26 @@
    "src": "for pattern in product([0, 1], repeat=n):    # 選ぶ／選ばない（bit 全探索と同じ）\n    ...\nfor pattern in product(range(3), repeat=n):  # 3通りずつ（3進数の全探索）\n    ...\nfor chosen in combinations(a, k):            # ちょうど k 個を選ぶ\n    ...\nfor order in permutations(a):                # 並べ方を全部（n ≤ 8 くらい）\n    ...\n"
   },
   {
+   "n": "尺取り法の書き方",
+   "s": "for r in range(n): 入れる → while 壊れてる: 出す",
+   "o": "O(n)",
+   "d": "右端を1つずつ伸ばし、条件が壊れたら左端を縮める。条件を満たす最長の区間や、区間の個数が O(n) で出る。使えるのは「OK な区間を縮めても OK」なとき（例：0 以上の数の和が K 以下）",
+   "k": "尺取り法 しゃくとり 尺取り two pointers 2ポインタ ツーポインタ sliding window スライド窓 連続部分列 部分列 区間 和がK以下 最長 区間の個数 数える",
+   "imp": [],
+   "src": "# 尺取り法：右端 r を1つずつ伸ばし、条件が壊れたら左端 l を縮める\n# 使えるのは「OK な区間を縮めても OK」なとき（ここでは a が 0 以上で、和が K 以下）\nl = 0\ns = 0       # 区間 [l, r] の状態（ここでは和）\nbest = 0    # 条件を満たす区間の最長の長さ\ncnt = 0     # 条件を満たす区間の個数\nfor r in range(n):\n    s += a[r]                    # a[r] を入れる\n    while l <= r and s > K:      # 条件が壊れている間\n        s -= a[l]                # a[l] を出す\n        l += 1\n    best = max(best, r - l + 1)  # [l, r] が r で終わる一番長い OK 区間\n    cnt += r - l + 1             # r で終わる OK 区間は r-l+1 個\n"
+  },
+  {
+   "n": "尺取り法の書き方（種類数が K 以下）",
+   "s": "defaultdict で個数を数えながら尺取り",
+   "o": "O(n)",
+   "d": "種類数が K 以下の区間の最長の長さと個数。「ちょうど K 種類」の個数は (K 以下) − (K−1 以下) で出る。極大な区間そのものが欲しいときは windows_k_distinct",
+   "k": "尺取り法 しゃくとり 尺取り two pointers 種類数 k種類 distinct 異なる値 ちょうどk種類 連続部分列 区間 最長 数える defaultdict",
+   "imp": [
+    "from collections import defaultdict"
+   ],
+   "src": "# 尺取り法：種類数が K 以下の区間（最長の長さ・個数）\nc = defaultdict(int)\nkinds = 0\nl = 0\nbest = 0\ncnt = 0\nfor r in range(n):\n    c[a[r]] += 1                 # a[r] を入れる\n    if c[a[r]] == 1:\n        kinds += 1\n    while kinds > K:             # 条件が壊れている間\n        c[a[l]] -= 1             # a[l] を出す\n        if c[a[l]] == 0:\n            kinds -= 1\n        l += 1\n    best = max(best, r - l + 1)\n    cnt += r - l + 1\n"
+  },
+  {
    "n": "SortedList（順序つき多重集合）",
    "s": "s = SortedList(); s.add(x)",
    "o": "追加・削除・探索・k番目 ほぼ O(log n)",
