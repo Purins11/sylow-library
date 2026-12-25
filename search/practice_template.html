@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>sylow-library | Python 練習道場 & NoviSteps 連携</title>
-<meta name="description" content="sylow-library (cplib) に合わせてブラウザ内で Python を書いてテスト実行できるプライベート練習道場。AtCoder NoviSteps との連携、継続ヒートマップ・復習キュー付き。">
+<title>sylow-library | Python 練習道場</title>
+<meta name="description" content="sylow-library (cplib) に合わせてブラウザ内で Python を書いてテスト実行できるプライベート練習道場。AtCoder NoviSteps 連携・継続記録付き。">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0d7a64">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
@@ -18,67 +18,56 @@
 <style>
 :root {
   color-scheme: light;
-  --bg: #f6faf8;
-  --bg-accent: radial-gradient(960px 360px at 14% -6%, #dff5ec 0%, rgba(223, 245, 236, 0) 68%),
-               radial-gradient(760px 320px at 88% -8%, #fef0e4 0%, rgba(254, 240, 228, 0) 64%);
+  --bg: #f8fbf9;
   --surface: #ffffff;
-  --surface-soft: #f0f6f3;
-  --surface-hover: #e8f2ed;
-  --nav-bg: rgba(255, 255, 255, 0.88);
-  --ink: #102420;
-  --ink-2: #355049;
-  --mute: #617871;
-  --line: #dce7e2;
-  --line-strong: #c2d6cd;
+  --surface-soft: #f2f6f4;
+  --surface-hover: #eaf2ee;
+  --nav-bg: rgba(248, 251, 249, 0.88);
+  --ink: #132521;
+  --ink-2: #3d564f;
+  --mute: #6c827b;
+  --line: #e4ece8;
+  --line-strong: #cddbd5;
   --brand: #0d7a64;
   --brand-hover: #09614f;
-  --brand-soft: #e4f5ee;
+  --brand-soft: #e6f5ef;
   --brand-ink: #085646;
-  --warm: #e45c3a;
-  --warm-soft: #fff0eb;
-  --code-bg: #f5faf8;
-  --code-gutter: #ebf3ef;
-  --shadow-sm: 0 1px 2px rgba(16, 36, 32, 0.04), 0 4px 14px -6px rgba(16, 36, 32, 0.07);
-  --shadow-md: 0 2px 6px rgba(16, 36, 32, 0.05), 0 14px 32px -16px rgba(16, 36, 32, 0.12);
+  --warm: #e05a39;
+  --warm-soft: #fff1ec;
+  --code-bg: #f5f9f7;
+  --code-gutter: #edf4f0;
   --st-ac-bg: #dcfce7; --st-ac-ink: #15803d;
   --st-ed-bg: #dbeafe; --st-ed-ink: #1d4ed8;
   --st-wa-bg: #fef3c7; --st-wa-ink: #b45309;
-  --st-ns-bg: #f1f5f9; --st-ns-ink: #475569;
+  --st-ns-bg: #f1f5f9; --st-ns-ink: #64748b;
   --st-re-bg: #fee2e2; --st-re-ink: #b91c1c;
   --hm-0: #e8f0ec; --hm-1: #b5e4cf; --hm-2: #5fc79d; --hm-3: #1fa377; --hm-4: #0b6e55;
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0c1513;
-  --bg-accent: radial-gradient(900px 360px at 14% -6%, rgba(18, 84, 69, 0.34) 0%, transparent 65%),
-               radial-gradient(700px 320px at 88% -8%, rgba(160, 74, 48, 0.16) 0%, transparent 62%);
-  --surface: #12201d;
-  --surface-soft: #172925;
-  --surface-hover: #1d332e;
-  --nav-bg: rgba(15, 27, 24, 0.88);
-  --ink: #e9f3ef;
-  --ink-2: #bfd2cb;
-  --mute: #8ba39b;
-  --line: #213731;
-  --line-strong: #2d4942;
+  --bg: #0d1513;
+  --surface: #131f1c;
+  --surface-soft: #182723;
+  --surface-hover: #1e312c;
+  --nav-bg: rgba(13, 21, 19, 0.88);
+  --ink: #eaf3ef;
+  --ink-2: #bfd1ca;
+  --mute: #849c94;
+  --line: #21342e;
+  --line-strong: #2e4840;
   --brand: #2bb596;
   --brand-hover: #3cc8a8;
-  --brand-soft: rgba(43, 181, 150, 0.16);
+  --brand-soft: rgba(43, 181, 150, 0.14);
   --brand-ink: #84ead0;
   --warm: #ff7e5f;
-  --warm-soft: rgba(255, 126, 95, 0.16);
-  --code-bg: #0d1916;
-  --code-gutter: #13231f;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 12px 30px -12px rgba(0, 0, 0, 0.45);
+  --warm-soft: rgba(255, 126, 95, 0.14);
+  --code-bg: #0f1a17;
+  --code-gutter: #14231f;
   --st-ac-bg: rgba(22, 163, 74, 0.2); --st-ac-ink: #86efac;
   --st-ed-bg: rgba(37, 99, 235, 0.22); --st-ed-ink: #93c5fd;
   --st-wa-bg: rgba(217, 119, 6, 0.22); --st-wa-ink: #fcd34d;
-  --st-ns-bg: rgba(148, 163, 184, 0.16); --st-ns-ink: #cbd5e1;
+  --st-ns-bg: rgba(148, 163, 184, 0.14); --st-ns-ink: #94a3b8;
   --st-re-bg: rgba(220, 38, 38, 0.22); --st-re-ink: #fca5a5;
   --hm-0: #1a2d28; --hm-1: #16493a; --hm-2: #1d7057; --hm-3: #28a07a; --hm-4: #4cd4a7;
 }
@@ -86,11 +75,9 @@
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 body {
   margin: 0;
-  background-color: var(--bg);
-  background-image: var(--bg-accent);
-  background-repeat: no-repeat;
+  background: var(--bg);
   color: var(--ink);
-  font: 15px/1.6 "Plus Jakarta Sans", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  font: 14.5px/1.6 "Plus Jakarta Sans", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -103,8 +90,8 @@ h1, h2, h3, h4 {
 code, pre, .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 button, input, textarea, select { font: inherit; color: inherit; }
 a { color: inherit; text-decoration: none; }
-:focus-visible { outline: 2.5px solid var(--warm); outline-offset: 2px; }
-.wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(14px, 3vw, 28px); }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(14px, 3vw, 28px); }
 
 /* Topbar */
 .topbar {
@@ -112,242 +99,192 @@ a { color: inherit; text-decoration: none; }
   top: 0;
   z-index: 40;
   background: var(--nav-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
-.topbar-in {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 60px;
-  flex-wrap: wrap;
-  padding-top: 6px;
-  padding-bottom: 6px;
-}
+.topbar-in { display: flex; align-items: center; gap: 14px; height: 54px; }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   font-weight: 800;
-  font-size: 17px;
+  font-size: 16px;
   letter-spacing: -0.025em;
   color: var(--ink);
-  margin-right: 4px;
 }
 .brand-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #0d7a64 0%, #19a385 100%);
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--brand);
   color: #fff;
   display: grid;
   place-items: center;
-  box-shadow: 0 4px 12px -4px rgba(13, 122, 100, 0.55);
   flex: none;
 }
 .nav-tabs {
   display: inline-flex;
   align-items: center;
+  gap: 2px;
   background: var(--surface-soft);
-  border: 1px solid var(--line);
   border-radius: 999px;
   padding: 3px;
-  gap: 2px;
 }
 .nav-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
+  padding: 5px 13px;
   border-radius: 999px;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--mute);
-  transition: background .15s, color .15s, box-shadow .15s;
+  transition: background .14s, color .14s;
 }
 .nav-tab:hover { color: var(--ink); }
 .nav-tab.active {
   background: var(--surface);
   color: var(--brand-ink);
-  box-shadow: 0 1px 4px rgba(16, 36, 32, 0.1);
+  box-shadow: 0 1px 3px rgba(16, 36, 32, 0.08);
 }
-.nav-right { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.nav-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink-2);
-  border-radius: 999px;
-  padding: 6px 12px;
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-  min-height: 34px;
-  transition: border-color .15s, background .15s, color .15s;
-}
-.nav-btn:hover { border-color: var(--brand); color: var(--brand-ink); background: var(--brand-soft); }
-.icon-btn { width: 34px; height: 34px; padding: 0; display: grid; place-items: center; }
-
+.nav-right { margin-left: auto; display: flex; align-items: center; gap: 6px; }
 .py-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   font-size: 12px;
   font-weight: 600;
-  padding: 5px 11px;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: var(--surface-soft);
-  border: 1px solid var(--line);
   color: var(--mute);
 }
-.py-dot { width: 8px; height: 8px; border-radius: 999px; background: #94a3b8; }
+.py-dot { width: 7px; height: 7px; border-radius: 999px; background: #94a3b8; }
 .py-pill.loading .py-dot { background: #f59e0b; animation: pulse 1.2s infinite; }
-.py-pill.ready { background: var(--st-ac-bg); border-color: transparent; color: var(--st-ac-ink); }
+.py-pill.ready { color: var(--st-ac-ink); }
 .py-pill.ready .py-dot { background: #16a34a; }
-.py-pill.err { background: var(--st-re-bg); border-color: transparent; color: var(--st-re-ink); }
+.py-pill.err { color: var(--st-re-ink); }
 .py-pill.err .py-dot { background: #dc2626; }
-@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
-/* Sub-header & Mode Switch */
-.subbar { padding: 16px 0 12px; }
-.subbar-card {
-  background: var(--surface);
+.icon-btn {
+  height: 32px;
+  min-width: 32px;
+  padding: 0 9px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: 16px 20px;
-  box-shadow: var(--shadow-sm);
+  background: var(--surface);
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--ink-2);
+}
+.icon-btn:hover { border-color: var(--brand); color: var(--brand-ink); }
+
+/* Single calm Mode + Habit bar */
+.subnav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
+  padding: 14px 0 10px;
 }
-.subbar-title h1 { font-size: clamp(20px, 2.4vw, 25px); font-weight: 800; }
-.subbar-title p { margin: 3px 0 0; font-size: 13.5px; color: var(--mute); }
-.mode-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  background: var(--surface-soft);
-  padding: 4px;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-}
+.mode-tabs { display: inline-flex; gap: 4px; }
 .mode-tab {
   border: 0;
   background: transparent;
   color: var(--mute);
-  padding: 8px 15px;
+  padding: 7px 13px;
   border-radius: 10px;
   font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
-  transition: background .15s, color .15s, box-shadow .15s;
+  transition: background .14s, color .14s;
 }
-.mode-tab:hover { color: var(--ink); }
-.mode-tab[aria-selected="true"] {
-  background: var(--surface);
-  color: var(--brand-ink);
-  box-shadow: 0 2px 6px rgba(16, 36, 32, 0.08);
-}
+.mode-tab:hover { color: var(--ink); background: var(--surface-soft); }
+.mode-tab[aria-selected="true"] { background: var(--brand-soft); color: var(--brand-ink); }
 
-/* Daily Companion / Habit Bar */
-.habit-bar {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: 14px 18px;
-  margin-bottom: 14px;
-  box-shadow: var(--shadow-sm);
-}
-.habit-top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.habit-kpis {
+.habit-inline {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-}
-.kpi-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: var(--surface-soft);
-  border: 1px solid var(--line);
   font-size: 12.5px;
-  font-weight: 700;
   color: var(--ink-2);
 }
-.kpi-chip.done { background: var(--st-ac-bg); border-color: transparent; color: var(--st-ac-ink); }
-.kpi-chip.fire { background: var(--warm-soft); border-color: transparent; color: var(--warm); }
-
-.mission-strip {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 10px;
-  margin-top: 12px;
+.sel-sm {
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
 }
-.mission-btn {
-  text-align: left;
+.kpi-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.kpi-dot.done { background: var(--st-ac-bg); border-color: transparent; color: var(--st-ac-ink); }
+
+/* Slim 1-line Mission Strip */
+.mission-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 12.5px;
+}
+.mission-label { color: var(--mute); font-weight: 700; margin-right: 2px; }
+.mission-pill {
   border: 1px solid var(--line);
   background: var(--surface-soft);
-  border-radius: 13px;
-  padding: 10px 13px;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 12.5px;
+  font-weight: 600;
   cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  transition: border-color .14s, background .14s, transform .1s;
+  transition: border-color .14s, background .14s, color .14s;
 }
-.mission-btn:hover { border-color: var(--brand); background: var(--surface); transform: translateY(-1px); }
-.mission-tag { font-size: 11.5px; font-weight: 700; color: var(--brand-ink); }
-.mission-name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
-.mission-meta { font-size: 12px; color: var(--mute); }
+.mission-pill:hover { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-ink); }
 
+/* Growth Drawer (hidden by default) */
 .growth-drawer {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
+  margin-bottom: 14px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 16px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 18px;
 }
 .growth-drawer[hidden] { display: none; }
-@media (max-width: 860px) { .growth-drawer { grid-template-columns: 1fr; } }
+@media (max-width: 820px) { .growth-drawer { grid-template-columns: 1fr; } }
 
 .heatmap-wrap { overflow-x: auto; padding-bottom: 4px; }
-.heatmap {
-  display: grid;
-  grid-template-rows: repeat(7, 13px);
-  grid-auto-flow: column;
-  grid-auto-columns: 13px;
-  gap: 3px;
-}
-.hm-cell {
-  width: 13px;
-  height: 13px;
-  border-radius: 3px;
-  background: var(--hm-0);
-}
-.hm-1 { background: var(--hm-1); }
-.hm-2 { background: var(--hm-2); }
-.hm-3 { background: var(--hm-3); }
-.hm-4 { background: var(--hm-4); }
+.heatmap { display: grid; grid-template-rows: repeat(7, 12px); grid-auto-flow: column; grid-auto-columns: 12px; gap: 3px; }
+.hm-cell { width: 12px; height: 12px; border-radius: 3px; background: var(--hm-0); }
+.hm-1 { background: var(--hm-1); } .hm-2 { background: var(--hm-2); } .hm-3 { background: var(--hm-3); } .hm-4 { background: var(--hm-4); }
 
 .grade-bars { display: grid; gap: 6px; }
-.gbar-row { display: grid; grid-template-columns: 38px 1fr 48px; gap: 8px; align-items: center; font-size: 12px; }
-.gbar-track { height: 7px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; border: 1px solid var(--line); }
-.gbar-fill { height: 100%; background: var(--brand); border-radius: 999px; transition: width .2s; }
+.gbar-row { display: grid; grid-template-columns: 34px 1fr 44px; gap: 8px; align-items: center; font-size: 12px; }
+.gbar-track { height: 6px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; }
+.gbar-fill { height: 100%; background: var(--brand); border-radius: 999px; }
 
 /* Buttons & Badges */
 .btn {
@@ -356,43 +293,41 @@ a { color: inherit; text-decoration: none; }
   justify-content: center;
   gap: 6px;
   border: 1px solid transparent;
-  border-radius: 10px;
-  padding: 8px 14px;
-  min-height: 38px;
+  border-radius: 9px;
+  padding: 7px 13px;
+  min-height: 34px;
   cursor: pointer;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
-  transition: background .15s, border-color .15s, color .15s, transform .1s;
+  transition: background .14s, border-color .14s, color .14s;
 }
-.btn:active { transform: translateY(1px); }
-.btn:disabled { opacity: 0.55; cursor: not-allowed; }
-.btn.pri { background: var(--brand); color: #fff; box-shadow: 0 4px 12px -4px rgba(13, 122, 100, 0.5); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn.pri { background: var(--brand); color: #fff; }
 .btn.pri:hover:not(:disabled) { background: var(--brand-hover); }
-.btn.warm { background: var(--warm-soft); color: var(--warm); border-color: rgba(228, 92, 58, 0.28); }
-.btn.warm:hover:not(:disabled) { background: var(--warm); color: #fff; }
 .btn.sec { background: var(--surface-soft); color: var(--ink-2); border-color: var(--line); }
 .btn.sec:hover:not(:disabled) { border-color: var(--brand); color: var(--brand-ink); background: var(--brand-soft); }
-.btn.sm { min-height: 32px; padding: 5px 11px; font-size: 12.5px; border-radius: 8px; }
+.btn.ghost { background: transparent; color: var(--mute); padding: 6px 8px; }
+.btn.ghost:hover { color: var(--ink); background: var(--surface-soft); }
+.btn.sm { min-height: 30px; padding: 4px 10px; font-size: 12px; }
 
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 2px 9px;
+  padding: 2px 8px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   white-space: nowrap;
 }
-.grade-badge { background: var(--surface-soft); color: var(--ink-2); border: 1px solid var(--line-strong); font-family: "JetBrains Mono", monospace; }
-.grade-6Q, .grade-5Q { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
-.grade-4Q, .grade-3Q { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
-.grade-2Q, .grade-1Q { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
-.grade-1D, .grade-2D { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
-:root[data-theme="dark"] .grade-6Q, :root[data-theme="dark"] .grade-5Q { background: rgba(34, 197, 94, 0.16); color: #86efac; border-color: rgba(34, 197, 94, 0.32); }
-:root[data-theme="dark"] .grade-4Q, :root[data-theme="dark"] .grade-3Q { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
-:root[data-theme="dark"] .grade-2Q, :root[data-theme="dark"] .grade-1Q { background: rgba(59, 130, 246, 0.18); color: #93c5fd; border-color: rgba(59, 130, 246, 0.35); }
-:root[data-theme="dark"] .grade-1D, :root[data-theme="dark"] .grade-2D { background: rgba(249, 115, 22, 0.18); color: #fdba74; border-color: rgba(249, 115, 22, 0.35); }
+.grade-badge { font-family: "JetBrains Mono", monospace; background: var(--surface-soft); color: var(--ink-2); }
+.grade-6Q, .grade-5Q { background: #ecfdf5; color: #15803d; }
+.grade-4Q, .grade-3Q { background: #e6f7f2; color: #047857; }
+.grade-2Q, .grade-1Q { background: #eff6ff; color: #1d4ed8; }
+.grade-1D, .grade-2D { background: #fff7ed; color: #c2410c; }
+:root[data-theme="dark"] .grade-6Q, :root[data-theme="dark"] .grade-5Q { background: rgba(34, 197, 94, 0.16); color: #86efac; }
+:root[data-theme="dark"] .grade-4Q, :root[data-theme="dark"] .grade-3Q { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+:root[data-theme="dark"] .grade-2Q, :root[data-theme="dark"] .grade-1Q { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
+:root[data-theme="dark"] .grade-1D, :root[data-theme="dark"] .grade-2D { background: rgba(249, 115, 22, 0.18); color: #fdba74; }
 
 .st-ac { background: var(--st-ac-bg); color: var(--st-ac-ink); }
 .st-ac_with_editorial { background: var(--st-ed-bg); color: var(--st-ed-ink); }
@@ -400,248 +335,138 @@ a { color: inherit; text-decoration: none; }
 .st-ns { background: var(--st-ns-bg); color: var(--st-ns-ink); }
 .st-re { background: var(--st-re-bg); color: var(--st-re-ink); }
 
-.panel { display: none; padding-bottom: 56px; }
+.panel { display: none; padding-bottom: 52px; }
 .panel.active { display: block; }
-
-/* Tab 1: Dojo Layout */
-.dojo-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
-  align-items: start;
-}
-@media (min-width: 1080px) {
-  .dojo-grid { grid-template-columns: 295px minmax(0, 1fr); }
-}
 
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: 16px;
   padding: 18px;
-  box-shadow: var(--shadow-sm);
 }
 
-.prog-bar-wrap { margin: 10px 0 12px; }
-.prog-meta { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--mute); margin-bottom: 5px; font-weight: 600; }
-.prog-bar { height: 8px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; border: 1px solid var(--line); }
-.prog-fill { height: 100%; background: linear-gradient(90deg, var(--brand), #22c55e); border-radius: 999px; transition: width .25s ease; }
+/* Tab 1: Dojo Layout */
+.dojo-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (min-width: 1080px) { .dojo-grid { grid-template-columns: 256px minmax(0, 1fr); } }
 
-.filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-.filter-sel {
-  flex: 1;
-  min-width: 104px;
-  padding: 6px 9px;
-  border-radius: 9px;
-  border: 1px solid var(--line);
-  background: var(--surface-soft);
-  font-size: 12.5px;
-  font-weight: 600;
-}
+.side-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 13px; }
+.filter-row { display: flex; gap: 6px; margin-bottom: 10px; }
+.filter-row select { flex: 1; min-width: 0; }
 
-.prob-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 4px;
-  max-height: 68vh;
-  overflow-y: auto;
-}
+.prob-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-height: 70vh; overflow-y: auto; }
 .prob-item {
   width: 100%;
   text-align: left;
-  border: 1px solid transparent;
-  background: transparent;
-  border-radius: 12px;
-  padding: 9px 10px;
-  cursor: pointer;
-  transition: background .12s, border-color .12s;
-}
-.prob-item:hover { background: var(--surface-soft); }
-.prob-item.active { background: var(--brand-soft); border-color: var(--brand); }
-.prob-item-top { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
-.prob-item-title { font-size: 13.5px; font-weight: 700; color: var(--ink); display: block; }
-.prob-item-fn { font-size: 11.5px; color: var(--mute); font-family: "JetBrains Mono", monospace; }
-
-/* Dojo Workspace */
-.workspace-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
-}
-@media (min-width: 900px) {
-  .workspace-split { grid-template-columns: minmax(0, 11fr) minmax(0, 13fr); }
-}
-
-.prob-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.prob-head h2 { font-size: 20px; font-weight: 800; }
-.status-select {
-  display: inline-flex;
-  gap: 4px;
-  background: var(--surface-soft);
-  border: 1px solid var(--line);
-  padding: 3px;
-  border-radius: 10px;
-  margin-top: 10px;
-  flex-wrap: wrap;
-}
-.st-btn {
   border: 0;
   background: transparent;
-  padding: 4px 10px;
-  border-radius: 7px;
-  font-size: 12px;
-  font-weight: 700;
+  border-radius: 10px;
+  padding: 7px 9px;
   cursor: pointer;
-  color: var(--mute);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background .1s;
 }
+.prob-item:hover { background: var(--surface-soft); }
+.prob-item.active { background: var(--brand-soft); }
+.prob-item-title { font-size: 13px; font-weight: 600; color: var(--ink); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-dot { width: 8px; height: 8px; border-radius: 999px; flex: none; background: var(--line-strong); }
+.st-dot.ac { background: #16a34a; }
+.st-dot.ac_with_editorial { background: #2563eb; }
+.st-dot.wa { background: #f59e0b; }
+
+/* Workspace Split */
+.workspace-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (min-width: 900px) { .workspace-split { grid-template-columns: minmax(0, 10.5fr) minmax(0, 13.5fr); } }
+
+.prob-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.prob-head h2 { font-size: 18px; font-weight: 800; margin-top: 4px; }
+.meta-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.status-select { display: inline-flex; gap: 2px; background: var(--surface-soft); padding: 2px; border-radius: 8px; }
+.st-btn { border: 0; background: transparent; padding: 3px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 700; cursor: pointer; color: var(--mute); }
 .st-btn.active.st-ac { background: var(--st-ac-bg); color: var(--st-ac-ink); }
 .st-btn.active.st-ac_with_editorial { background: var(--st-ed-bg); color: var(--st-ed-ink); }
 .st-btn.active.st-wa { background: var(--st-wa-bg); color: var(--st-wa-ink); }
-.st-btn.active.st-ns { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.st-btn.active.st-ns { background: var(--surface); color: var(--ink); }
 
-.fn-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
-.fn-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  border: 1px solid var(--line-strong);
+.fn-link {
+  border: 0;
   background: var(--brand-soft);
   color: var(--brand-ink);
-  border-radius: 999px;
-  padding: 4px 11px;
-  font-size: 12.5px;
+  border-radius: 7px;
+  padding: 3px 9px;
+  font-size: 12px;
   font-weight: 700;
-  cursor: pointer;
   font-family: "JetBrains Mono", monospace;
+  cursor: pointer;
 }
-.fn-chip:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+.fn-link:hover { background: var(--brand); color: #fff; }
 
-.stmt {
-  margin: 12px 0;
-  font-size: 14.5px;
-  line-height: 1.75;
-  white-space: pre-wrap;
-  color: var(--ink);
-}
-.stmt code {
-  background: var(--surface-soft);
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  padding: 1px 5px;
-  font-size: 13px;
-}
+.stmt { margin: 14px 0; font-size: 14px; line-height: 1.75; white-space: pre-wrap; color: var(--ink); }
+.stmt code { background: var(--surface-soft); border-radius: 5px; padding: 1px 5px; font-size: 12.5px; }
 
-.sample-box {
-  background: var(--surface-soft);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 10px 12px;
-  margin-top: 10px;
-}
-.sample-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+.sample-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
 @media (max-width: 560px) { .sample-grid { grid-template-columns: 1fr; } }
 .sample-pre {
   margin: 4px 0 0;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 8px 10px;
+  background: var(--surface-soft);
+  border-radius: 9px;
+  padding: 9px 11px;
   font-size: 12.5px;
   overflow-x: auto;
   white-space: pre;
 }
 
-details.fold {
-  margin-top: 10px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface-soft);
-  padding: 8px 12px;
-}
-details.fold summary { cursor: pointer; font-weight: 700; font-size: 13.5px; color: var(--ink-2); }
-details.fold .fold-body { margin-top: 8px; font-size: 13.5px; line-height: 1.65; }
-details.fold pre {
-  margin: 6px 0 0;
-  background: var(--code-bg);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 10px 12px;
-  font-size: 12.5px;
-  overflow-x: auto;
-}
-
-.reflect-box {
-  margin-top: 12px;
-  border: 1px dashed var(--line-strong);
-  border-radius: 12px;
-  padding: 10px 12px;
-  background: var(--surface-soft);
-}
-.reflect-box label { display: block; font-size: 12px; font-weight: 700; color: var(--ink-2); margin-bottom: 5px; }
-.reflect-box textarea {
+details.fold { border-top: 1px solid var(--line); padding: 9px 0; }
+details.fold summary { cursor: pointer; font-weight: 700; font-size: 13px; color: var(--ink-2); }
+details.fold .fold-body { margin-top: 8px; font-size: 13px; line-height: 1.65; color: var(--ink-2); }
+details.fold pre { margin: 6px 0 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 9px; padding: 10px; font-size: 12px; overflow-x: auto; }
+.reflect-ta {
   width: 100%;
-  min-height: 58px;
+  min-height: 64px;
   border: 1px solid var(--line);
   border-radius: 9px;
-  padding: 7px 9px;
-  background: var(--surface);
+  padding: 8px 10px;
+  background: var(--surface-soft);
   font-size: 13px;
   resize: vertical;
 }
+.reflect-ta:focus { background: var(--surface); border-color: var(--brand); outline: none; }
 
-/* Thinking Timer */
-.timer-bar {
-  display: flex;
+/* Editor & Tabbed Output */
+.editor-toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+.timer-pill {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  padding: 7px 11px;
-  margin-bottom: 10px;
-  border-radius: 12px;
+  gap: 5px;
+  margin-left: auto;
+  padding: 3px 9px;
+  border-radius: 8px;
   background: var(--surface-soft);
   border: 1px solid var(--line);
-  font-size: 12.5px;
+  font-size: 12px;
+  color: var(--ink-2);
 }
-.timer-clock {
-  font-family: "JetBrains Mono", monospace;
-  font-weight: 700;
-  font-size: 14px;
-  color: var(--ink);
-  min-width: 52px;
-}
-.timer-bar.alert { background: var(--warm-soft); border-color: rgba(228, 92, 58, 0.35); }
-.timer-bar.alert .timer-clock { color: var(--warm); }
+.timer-pill.alert { background: var(--warm-soft); border-color: transparent; color: var(--warm); }
+.timer-pill button { border: 0; background: transparent; cursor: pointer; font-weight: 700; padding: 2px 4px; border-radius: 5px; }
+.timer-pill button:hover { background: var(--surface-hover); }
 
-/* Code Editor */
-.editor-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  margin-bottom: 10px;
-}
 .editor-shell {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  border: 1.5px solid var(--line-strong);
-  border-radius: 14px;
+  grid-template-columns: 40px minmax(0, 1fr);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
   overflow: hidden;
   background: var(--code-bg);
-  transition: border-color .15s, box-shadow .15s;
 }
-.editor-shell:focus-within {
-  border-color: var(--brand);
-  box-shadow: 0 0 0 3px var(--brand-soft);
-}
+.editor-shell:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
 .gutter {
   background: var(--code-gutter);
   border-right: 1px solid var(--line);
-  padding: 12px 6px;
+  padding: 11px 6px;
   text-align: right;
   font-family: "JetBrains Mono", monospace;
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1.6;
   color: var(--mute);
   user-select: none;
@@ -650,236 +475,145 @@ details.fold pre {
 }
 .code-area {
   width: 100%;
-  min-height: 300px;
+  min-height: 310px;
   border: 0;
   outline: 0;
   resize: vertical;
   background: transparent;
   color: var(--ink);
-  padding: 12px 14px;
+  padding: 11px 13px;
   font-family: "JetBrains Mono", monospace;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.6;
   tab-size: 4;
   white-space: pre;
   overflow: auto;
 }
 
-.judge-box {
-  margin-top: 12px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface-soft);
-  padding: 12px 14px;
-}
-.judge-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
-.tc-list { display: grid; gap: 8px; }
-.tc-row {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 9px 11px;
-  font-size: 13px;
-}
-.tc-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.tc-diff { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin-top: 8px; }
-.tc-diff pre {
-  margin: 3px 0 0;
-  background: var(--code-bg);
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  padding: 6px 8px;
-  font-size: 12px;
-  overflow-x: auto;
-  white-space: pre-wrap;
-}
-
-.custom-io {
-  margin-top: 12px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-@media (max-width: 640px) { .custom-io { grid-template-columns: 1fr; } }
-.io-box label { display: block; font-size: 12px; font-weight: 700; color: var(--mute); margin-bottom: 4px; }
-.io-box textarea {
-  width: 100%;
-  min-height: 82px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 8px 10px;
-  background: var(--surface);
-  font-family: "JetBrains Mono", monospace;
-  font-size: 12.5px;
-  resize: vertical;
-}
-
-/* Tab 2: NoviSteps Hub & Sandbox */
-.novi-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
-@media (min-width: 980px) {
-  .novi-grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 18px; align-items: start; }
-}
-.roadmap-box {
-  margin-top: 14px;
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: var(--brand-soft);
-  border: 1px solid var(--line-strong);
+.out-tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
   align-items: center;
-  justify-content: space-between;
+  gap: 6px;
+  margin-top: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
 }
-.roadmap-steps { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-2); }
+.out-tab {
+  border: 0;
+  background: transparent;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--mute);
+  cursor: pointer;
+}
+.out-tab.active { background: var(--surface-soft); color: var(--ink); }
+.out-pane { margin-top: 10px; }
+.out-pane[hidden] { display: none; }
+
+.tc-list { display: grid; gap: 6px; }
+.tc-row { background: var(--surface-soft); border-radius: 9px; padding: 8px 10px; font-size: 12.5px; }
+.tc-top { display: flex; align-items: center; gap: 8px; }
+.tc-diff { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 7px; }
+.tc-diff pre { margin: 3px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 11.5px; overflow-x: auto; white-space: pre-wrap; }
+
+.custom-io { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 600px) { .custom-io { grid-template-columns: 1fr; } }
+.io-box label { display: block; font-size: 11.5px; font-weight: 700; color: var(--mute); margin-bottom: 4px; }
+.io-box textarea { width: 100%; min-height: 92px; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; background: var(--surface-soft); font-family: "JetBrains Mono", monospace; font-size: 12px; resize: vertical; }
+
+/* Tab 2: NoviSteps */
+.novi-stack { display: grid; gap: 16px; }
+@media (min-width: 960px) { .novi-2col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; align-items: start; } }
+.roadmap-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+.roadmap-steps { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); }
 .roadmap-steps li { margin: 2px 0; }
 
-.map-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 10px;
-  margin-top: 12px;
-}
+.map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; margin-top: 10px; }
 .map-card {
   border: 1px solid var(--line);
   background: var(--surface-soft);
-  border-radius: 14px;
-  padding: 12px 14px;
+  border-radius: 11px;
+  padding: 10px 12px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  transition: border-color .15s, transform .12s, background .15s;
+  gap: 3px;
+  transition: border-color .14s, background .14s;
 }
-.map-card:hover { border-color: var(--brand); background: var(--surface); transform: translateY(-1px); }
-.map-card h4 { font-size: 14px; font-weight: 700; color: var(--ink); }
-.map-mods { font-size: 12px; color: var(--mute); font-family: "JetBrains Mono", monospace; }
-.map-link { font-size: 12.5px; font-weight: 700; color: var(--brand-ink); margin-top: auto; }
+.map-card:hover { border-color: var(--brand); background: var(--surface); }
+.map-card h4 { font-size: 13.5px; font-weight: 700; }
+.map-mods { font-size: 11.5px; color: var(--mute); font-family: "JetBrains Mono", monospace; }
 
 .grade-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .grade-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 44px;
-  padding: 5px 10px;
-  border-radius: 9px;
+  min-width: 42px;
+  padding: 4px 9px;
+  border-radius: 8px;
   border: 1px solid var(--line);
   background: var(--surface-soft);
   font-family: "JetBrains Mono", monospace;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
+  text-align: center;
   color: var(--ink-2);
-  transition: background .14s, border-color .14s, color .14s;
 }
 .grade-link:hover, .grade-link.focus { background: var(--brand); border-color: var(--brand); color: #fff; }
 
-.form-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.form-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
 .inp {
   border: 1px solid var(--line-strong);
   background: var(--surface);
   color: var(--ink);
-  border-radius: 10px;
-  padding: 8px 11px;
-  font-size: 13.5px;
-  min-height: 38px;
+  border-radius: 9px;
+  padding: 6px 10px;
+  font-size: 13px;
+  min-height: 34px;
 }
-.inp:focus { border-color: var(--brand); outline: none; box-shadow: 0 0 0 3px var(--brand-soft); }
+.inp:focus { border-color: var(--brand); outline: none; }
 
-.track-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13.5px; }
-.track-table th, .track-table td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-.track-table th { font-size: 12px; color: var(--mute); font-weight: 700; }
+.track-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+.track-table th, .track-table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+.track-table th { font-size: 11.5px; color: var(--mute); }
 
 /* Tab 3: Quiz */
-.quiz-wrap { max-width: 780px; margin: 0 auto; }
-.quiz-q { font-size: 19px; font-weight: 800; margin: 12px 0 8px; line-height: 1.45; }
-.quiz-opts { display: grid; gap: 10px; margin-top: 16px; }
-.quiz-opt {
-  text-align: left;
-  border: 1.5px solid var(--line);
-  background: var(--surface-soft);
-  border-radius: 14px;
-  padding: 13px 16px;
-  cursor: pointer;
-  transition: border-color .14s, background .14s;
-}
+.quiz-wrap { max-width: 720px; margin: 0 auto; }
+.quiz-q { font-size: 18px; font-weight: 800; margin: 12px 0 8px; }
+.quiz-opts { display: grid; gap: 8px; margin-top: 14px; }
+.quiz-opt { text-align: left; border: 1px solid var(--line); background: var(--surface-soft); border-radius: 12px; padding: 12px 15px; cursor: pointer; }
 .quiz-opt:hover:not(:disabled) { border-color: var(--brand); background: var(--surface); }
 .quiz-opt.correct { background: var(--st-ac-bg); border-color: #16a34a; color: var(--st-ac-ink); }
 .quiz-opt.wrong { background: var(--st-re-bg); border-color: #dc2626; color: var(--st-re-ink); }
 
-/* Modal */
-.modal-back {
-  position: fixed;
-  inset: 0;
-  background: rgba(12, 24, 21, 0.45);
-  backdrop-filter: blur(4px);
-  z-index: 70;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-}
+/* Modals & Lock */
+.modal-back { position: fixed; inset: 0; background: rgba(12, 24, 21, 0.42); backdrop-filter: blur(4px); z-index: 70; display: grid; place-items: center; padding: 16px; }
 .modal-back[hidden] { display: none; }
-.modal {
-  width: min(760px, 100%);
-  max-height: 85vh;
-  overflow: auto;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: 20px;
-  box-shadow: var(--shadow-md);
-}
-.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-.modal pre {
-  background: var(--code-bg);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 12px;
-  font-size: 13px;
-  overflow-x: auto;
-}
+.modal { width: min(680px, 100%); max-height: 85vh; overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.modal pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 10px; padding: 11px; font-size: 12.5px; overflow-x: auto; }
 
-/* Privacy Lock Overlay */
-.lock-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: var(--bg);
-  background-image: var(--bg-accent);
-  display: grid;
-  place-items: center;
-  padding: 20px;
-}
+.lock-screen { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: grid; place-items: center; padding: 20px; }
 .lock-screen[hidden] { display: none; }
-.lock-card {
-  width: min(400px, 100%);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: 26px;
-  box-shadow: var(--shadow-md);
-  text-align: center;
-}
+.lock-card { width: min(380px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; text-align: center; }
 
 #toast {
   position: fixed;
   left: 50%;
-  bottom: 24px;
+  bottom: 22px;
   transform: translateX(-50%) translateY(8px);
   background: var(--ink);
   color: var(--surface);
-  padding: 10px 18px;
+  padding: 9px 16px;
   border-radius: 999px;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   opacity: 0;
   pointer-events: none;
-  box-shadow: var(--shadow-md);
   transition: opacity .2s, transform .2s;
   z-index: 90;
 }
 #toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-@media (max-width: 760px) { .hide-sm { display: none; } }
+@media (max-width: 720px) { .hide-sm { display: none; } }
 </style>
 </head>
 <body>
@@ -888,108 +622,86 @@ details.fold pre {
   <div class="wrap topbar-in">
     <a class="brand" href="./index.html">
       <span class="brand-mark" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L4 9l8 6 8-6-8-6z"/><path d="M4 15l8 6 8-6"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L4 9l8 6 8-6-8-6z"/><path d="M4 15l8 6 8-6"/></svg>
       </span>
       <span>sylow-library</span>
     </a>
     <div class="nav-tabs" role="tablist" aria-label="ページ切替">
-      <a class="nav-tab" href="./index.html">ライブラリ検索</a>
-      <a class="nav-tab active" href="./practice.html" aria-current="page">Python 練習道場</a>
+      <a class="nav-tab" href="./index.html">検索</a>
+      <a class="nav-tab active" href="./practice.html" aria-current="page">練習道場</a>
     </div>
     <div class="nav-right">
-      <span class="py-pill" id="py-status" title="ブラウザ内 Python 実行環境（Pyodide + cplib）"><span class="py-dot"></span><span id="py-status-text">Python 待機中</span></span>
-      <button type="button" class="nav-btn hide-sm" id="btn-backup">バックアップ</button>
-      <button type="button" class="nav-btn" id="btn-lock" title="プライベートパスコードロック">🔓 パスコード</button>
-      <button type="button" class="nav-btn icon-btn" id="theme-toggle" aria-label="テーマを切り替え" title="ライト / ダーク切替">☀</button>
+      <span class="py-pill hide-sm" id="py-status"><span class="py-dot"></span><span id="py-status-text">Python 待機</span></span>
+      <button type="button" class="icon-btn" id="btn-settings" title="バックアップ・プライベートロック設定">⚙ 設定</button>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="テーマを切り替え" title="ライト / ダーク切替">☀</button>
     </div>
   </div>
 </nav>
 
-<header class="subbar">
-  <div class="wrap">
-    <div class="subbar-card">
-      <div class="subbar-title">
-        <h1>Python 練習道場 & NoviSteps 連携</h1>
-        <p>ウォームアップ（6Q〜5Q）から応用（2D）まで全 <span id="prob-total-head">30</span> 問。毎日1問でも草が生えて、長く続けられるプライベート道場。</p>
-      </div>
-      <div class="mode-tabs" role="tablist" aria-label="練習モード">
-        <button type="button" class="mode-tab" role="tab" data-tab="dojo" aria-selected="true">Python 演習（<span id="tab-prob-cnt">30</span>問）</button>
-        <button type="button" class="mode-tab" role="tab" data-tab="novisteps" aria-selected="false">NoviSteps 連携 & サンドボックス</button>
-        <button type="button" class="mode-tab" role="tab" data-tab="quiz" aria-selected="false">ライブラリ即答クイズ</button>
-      </div>
+<main class="wrap">
+  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">sylow-library Python 練習道場 & NoviSteps 連携</h1>
+
+  <!-- Compact Mode & Habit Strip -->
+  <div class="subnav">
+    <div class="mode-tabs" role="tablist" aria-label="練習モード">
+      <button type="button" class="mode-tab" role="tab" data-tab="dojo" aria-selected="true">Python 演習 <span id="tab-prob-cnt" style="opacity:.7">30</span></button>
+      <button type="button" class="mode-tab" role="tab" data-tab="novisteps" aria-selected="false">NoviSteps 連携</button>
+      <button type="button" class="mode-tab" role="tab" data-tab="quiz" aria-selected="false">即答クイズ</button>
+    </div>
+
+    <div class="habit-inline">
+      <select id="cur-grade-sel" class="sel-sm" aria-label="いまの目安グレード">
+        <option value="6Q">目安 6Q→5Q</option>
+        <option value="5Q" selected>目安 5Q→4Q</option>
+        <option value="4Q">目安 4Q→3Q</option>
+        <option value="3Q">目安 3Q→2Q</option>
+        <option value="2Q">目安 2Q→1Q</option>
+        <option value="1Q">目安 1Q→1D</option>
+        <option value="1D">目安 1D→2D</option>
+      </select>
+      <span class="kpi-dot" id="kpi-streak">🔥 0日</span>
+      <span class="kpi-dot" id="kpi-today">🎯 0/1</span>
+      <button type="button" class="icon-btn" id="btn-toggle-growth" aria-expanded="false">記録 ▾</button>
     </div>
   </div>
-</header>
 
-<main class="wrap">
-  <!-- DAILY HABIT & CONTINUITY BAR -->
-  <section class="habit-bar" aria-label="今日の精進と継続記録">
-    <div class="habit-top">
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-        <label for="cur-grade-sel" style="font-size:13px;font-weight:700;color:var(--ink-2)">いまの目安:</label>
-        <select id="cur-grade-sel" class="filter-sel" style="flex:none;width:auto">
-          <option value="6Q">6Q → 5Q</option>
-          <option value="5Q" selected>5Q → 4Q</option>
-          <option value="4Q">4Q → 3Q</option>
-          <option value="3Q">3Q → 2Q</option>
-          <option value="2Q">2Q → 1Q</option>
-          <option value="1Q">1Q → 1D</option>
-          <option value="1D">1D → 2D</option>
-        </select>
+  <!-- Growth Drawer (Collapsed by default) -->
+  <section class="growth-drawer" id="growth-drawer" aria-label="継続記録" hidden>
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+        <strong style="font-size:13px">過去12週間の精進ヒートマップ</strong>
+        <span style="font-size:11.5px;color:var(--mute)">演習・NoviSteps・クイズで記録</span>
       </div>
-      <div class="habit-kpis">
-        <span class="kpi-chip fire" id="kpi-streak">🔥 0日連続</span>
-        <span class="kpi-chip" id="kpi-today">🎯 今日 0 / 1 達成</span>
-        <span class="kpi-chip" id="kpi-review">🔁 復習待ち 0件</span>
-      </div>
-      <button type="button" class="btn sec sm" id="btn-toggle-growth" aria-expanded="false" style="margin-left:auto">📊 継続ヒートマップ・級別進捗を開く</button>
+      <div class="heatmap-wrap"><div class="heatmap" id="heatmap"></div></div>
+      <div style="margin-top:10px;font-size:12px;color:var(--mute)" id="review-queue-list"></div>
     </div>
-
-    <div class="mission-strip" id="mission-strip"></div>
-
-    <div class="growth-drawer" id="growth-drawer" hidden>
-      <div>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-          <strong style="font-size:13px">過去12週間の精進ヒートマップ</strong>
-          <span style="font-size:11.5px;color:var(--mute)">演習AC・NoviSteps記録・クイズ正解で色づきます</span>
-        </div>
-        <div class="heatmap-wrap"><div class="heatmap" id="heatmap"></div></div>
-        <div style="margin-top:10px;font-size:12px;color:var(--mute)" id="review-queue-list"></div>
-      </div>
-      <div>
-        <strong style="font-size:13px;display:block;margin-bottom:8px">グレード別 達成状況</strong>
-        <div class="grade-bars" id="grade-bars"></div>
-      </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:8px">グレード別達成</strong>
+      <div class="grade-bars" id="grade-bars"></div>
     </div>
   </section>
 
   <!-- TAB 1: PYTHON DOJO -->
   <section id="panel-dojo" class="panel active" aria-label="Python 演習道場">
+    <div class="mission-line" id="mission-strip"></div>
+
     <div class="dojo-grid">
-      <aside class="card">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-          <h2 style="font-size:15.5px;font-weight:800">問題一覧</h2>
-          <span class="badge st-ac" id="dojo-ac-badge">0 / 30 AC</span>
-        </div>
-        <div class="prog-bar-wrap">
-          <div class="prog-meta"><span>達成率</span><span id="dojo-pct">0%</span></div>
-          <div class="prog-bar"><div class="prog-fill" id="dojo-fill" style="width:0%"></div></div>
+      <aside class="card" style="padding:14px">
+        <div class="side-head">
+          <strong>問題一覧</strong>
+          <span class="mono" style="color:var(--brand-ink);font-weight:700" id="dojo-ac-badge">0 / 30</span>
         </div>
         <div class="filter-row">
-          <select id="f-grade" class="filter-sel" aria-label="グレード絞り込み">
-            <option value="">全グレード</option>
-            <option value="6Q">6Q（入門）</option>
-            <option value="5Q">5Q（ウォームアップ）</option>
-            <option value="4Q">4Q（基礎）</option>
-            <option value="3Q">3Q（入茶）</option>
-            <option value="2Q">2Q（入緑）</option>
-            <option value="1Q">1Q（緑〜水）</option>
-            <option value="1D">1D（水）</option>
-            <option value="2D">2D（水〜青）</option>
+          <select id="f-grade" class="sel-sm" aria-label="グレード絞り込み">
+            <option value="">全級</option>
+            <option value="6Q">6Q</option><option value="5Q">5Q</option>
+            <option value="4Q">4Q</option><option value="3Q">3Q</option>
+            <option value="2Q">2Q</option><option value="1Q">1Q</option>
+            <option value="1D">1D</option><option value="2D">2D</option>
           </select>
-          <select id="f-status" class="filter-sel" aria-label="進捗絞り込み">
-            <option value="">全ステータス</option>
-            <option value="review">🔁 復習対象</option>
+          <select id="f-status" class="sel-sm" aria-label="進捗絞り込み">
+            <option value="">全状態</option>
+            <option value="review">復習対象</option>
             <option value="ns">未挑戦</option>
             <option value="wa">挑戦中</option>
             <option value="ac_with_editorial">解説AC</option>
@@ -1003,50 +715,46 @@ details.fold pre {
         <article class="card" id="prob-detail"></article>
 
         <section class="card" aria-label="Python エディタ">
-          <div class="timer-bar" id="timer-bar">
-            <span>⏱ 思考タイマー:</span>
-            <span class="timer-clock" id="timer-clock">15:00</span>
-            <button type="button" class="btn sec sm" id="timer-start">開始</button>
-            <button type="button" class="btn sec sm" id="timer-mode">10分 / 15分</button>
-            <button type="button" class="btn sec sm" id="timer-reset">リセット</button>
-            <span style="margin-left:auto;color:var(--mute);font-size:12px" id="timer-tip">15分悩んだら解説ACでOK！</span>
-          </div>
-
           <div class="editor-toolbar">
-            <button type="button" class="btn pri" id="btn-judge">▶ 全テスト採点</button>
-            <button type="button" class="btn sec" id="btn-run-custom">カスタム実行</button>
-            <button type="button" class="btn warm" id="btn-submit-copy" title="from cplib... を展開して AtCoder にそのまま提出できる形にしてコピー">提出用に展開コピー</button>
-            <button type="button" class="btn sec sm" id="btn-insert-lib">cplib 挿入</button>
-            <button type="button" class="btn sec sm" id="btn-reset-code" style="margin-left:auto">初期化</button>
+            <button type="button" class="btn pri" id="btn-judge">▶ 採点</button>
+            <button type="button" class="btn sec" id="btn-submit-copy" title="from cplib... を展開して AtCoder 提出用にコピー">提出コピー</button>
+            <button type="button" class="btn ghost" id="btn-insert-lib">cplib挿入</button>
+            <button type="button" class="btn ghost" id="btn-reset-code">初期化</button>
+            <div class="timer-pill" id="timer-bar" title="クリックで開始/一時停止">
+              <span>⏱</span>
+              <button type="button" id="timer-mode" class="mono" title="10分 / 15分 切替"><span id="timer-clock">15:00</span></button>
+              <button type="button" id="timer-start">開始</button>
+              <button type="button" id="timer-reset" title="リセット">↺</button>
+            </div>
           </div>
 
           <div class="editor-shell">
             <div class="gutter" id="dojo-gutter" aria-hidden="true">1</div>
             <textarea id="dojo-code" class="code-area" spellcheck="false" autocomplete="off" aria-label="Python コードエディタ"></textarea>
           </div>
-          <p style="margin:6px 2px 0;font-size:12px;color:var(--mute)">
-            ショートカット: <code class="mono">Ctrl/Cmd + Enter</code> で採点 ／ <code class="mono">Tab</code> で4スペース ／ <code class="mono">from cplib.xxx import ...</code> がそのまま動きます
-          </p>
 
-          <div class="judge-box" id="judge-box">
-            <div class="judge-head">
-              <strong style="font-size:13.5px">採点・実行結果</strong>
-              <span id="judge-summary" class="badge st-ns">未実行</span>
-            </div>
-            <div class="tc-list" id="tc-list">
-              <p style="margin:0;font-size:13px;color:var(--mute)">「▶ 全テスト採点」を押すとブラウザ内で Python が起動し、全テストケースを自動判定します。</p>
-            </div>
+          <div class="out-tabs" role="tablist">
+            <button type="button" class="out-tab active" data-out="judge">採点結果 <span id="judge-summary" class="badge st-ns" style="margin-left:4px">未実行</span></button>
+            <button type="button" class="out-tab" data-out="custom">カスタム実行</button>
+            <span class="hide-sm" style="margin-left:auto;font-size:11.5px;color:var(--mute)">Ctrl+Enter で採点</span>
           </div>
 
-          <div class="custom-io">
-            <div class="io-box">
-              <label for="dojo-stdin">カスタム標準入力（stdin）</label>
-              <textarea id="dojo-stdin" placeholder="サンプル入力を貼って自由に試せます"></textarea>
+          <div class="out-pane" id="pane-judge">
+            <div class="tc-list" id="tc-list"></div>
+          </div>
+
+          <div class="out-pane" id="pane-custom" hidden>
+            <div class="custom-io">
+              <div class="io-box">
+                <label for="dojo-stdin">標準入力（stdin）</label>
+                <textarea id="dojo-stdin" placeholder="任意の入力を試せます"></textarea>
+              </div>
+              <div class="io-box">
+                <label for="dojo-stdout">出力（stdout / stderr）</label>
+                <textarea id="dojo-stdout" readonly placeholder="実行結果"></textarea>
+              </div>
             </div>
-            <div class="io-box">
-              <label for="dojo-stdout">カスタム出力（stdout / stderr）</label>
-              <textarea id="dojo-stdout" readonly placeholder="ここに実行結果が出ます"></textarea>
-            </div>
+            <div style="margin-top:8px"><button type="button" class="btn sec sm" id="btn-run-custom">▶ カスタム入力で実行</button></div>
           </div>
         </section>
       </div>
@@ -1054,107 +762,68 @@ details.fold pre {
   </section>
 
   <!-- TAB 2: NOVISTEPS HUB & SANDBOX -->
-  <section id="panel-novisteps" class="panel" aria-label="NoviSteps 連携と自由サンドボックス">
-    <div class="novi-grid">
+  <section id="panel-novisteps" class="panel" aria-label="NoviSteps 連携">
+    <div class="novi-stack">
       <div class="card">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-          <div>
-            <h2 style="font-size:18px;font-weight:800">AtCoder NoviSteps × sylow-library 連携ハブ</h2>
-            <p style="margin:4px 0 0;font-size:13.5px;color:var(--mute)">いまの級に合わせた進め方ガイド、解法別問題集マッピング、AtCoder ID 照合をひとつにまとめました。</p>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="btn sec sm" href="https://atcoder-novisteps.vercel.app/problems" target="_blank" rel="noopener">NoviSteps 一覧表 ↗</a>
-            <a class="btn pri sm" href="https://atcoder-novisteps.vercel.app/workbooks?tab=solution" target="_blank" rel="noopener">NoviSteps 解法別問題集 ↗</a>
+        <div class="roadmap-row" id="novi-roadmap"></div>
+        <div class="out-tabs" style="margin-top:14px">
+          <button type="button" class="out-tab active" data-novi-view="cats">解法カテゴリ ⇄ cplib</button>
+          <button type="button" class="out-tab" data-novi-view="grades">グレード別（10Q〜6D）</button>
+          <button type="button" class="out-tab" data-novi-view="sync">AtCoder ID 同期</button>
+        </div>
+        <div id="nv-cats" style="margin-top:10px"><div class="map-grid" id="novi-map"></div></div>
+        <div id="nv-grades" style="margin-top:10px" hidden><div class="grade-strip" id="novi-grades"></div></div>
+        <div id="nv-sync" style="margin-top:10px" hidden>
+          <div class="form-row" style="align-items:center;margin-top:0">
+            <input id="atcoder-id" class="inp mono" style="width:200px" placeholder="AtCoder ID">
+            <button type="button" class="btn pri sm" id="btn-sync-ac">AC 状況を取得</button>
+            <span id="ac-sync-status" style="font-size:12.5px;color:var(--mute)">AtCoder Problems 公開 API から AC 済み問題を取得し、下のリストと自動照合します</span>
           </div>
         </div>
-
-        <div class="roadmap-box" id="novi-roadmap"></div>
-
-        <div class="form-row" style="align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)">
-          <label for="atcoder-id" style="font-size:13px;font-weight:700;color:var(--ink-2)">AtCoder ID 同期（任意）:</label>
-          <input id="atcoder-id" class="inp mono" style="width:190px" placeholder="例: your_atcoder_id">
-          <button type="button" class="btn sec sm" id="btn-sync-ac">AtCoder AC 状況を取得</button>
-          <span id="ac-sync-status" style="font-size:12.5px;color:var(--mute)">AtCoder Problems 公開 API から AC 済み問題を取得し、下のリストと自動照合します</span>
-        </div>
-
-        <h3 style="font-size:13px;color:var(--mute);margin-top:16px">NoviSteps グレード別カリキュラムへ直接移動</h3>
-        <div class="grade-strip" id="novi-grades"></div>
-
-        <h3 style="font-size:13px;color:var(--mute);margin-top:16px">NoviSteps 解法カテゴリ ⇄ cplib モジュール対応表</h3>
-        <div class="map-grid" id="novi-map"></div>
       </div>
 
-      <div class="novi-grid-2">
+      <div class="novi-2col">
         <div class="card">
-          <h2 style="font-size:17px;font-weight:800">NoviSteps 精進トラック（プライベート記録）</h2>
-          <p style="margin:4px 0 0;font-size:13px;color:var(--mute)">NoviSteps で解いている問題の URL や ID（例: <code class="mono">abc300_d</code>）を登録し、使った <code class="mono">cplib</code> 関数とコードを紐づけて練習できます。</p>
-
-          <form id="track-form" class="form-row" style="margin-top:12px">
-            <input id="tr-url" class="inp" style="flex:2;min-width:190px" placeholder="AtCoder URL または問題ID (例: abc300_d)" required>
-            <input id="tr-title" class="inp" style="flex:1.4;min-width:140px" placeholder="問題メモ（省略可）">
-            <select id="tr-grade" class="inp" style="width:84px" aria-label="NoviSteps グレード">
+          <h2 style="font-size:16px;font-weight:800">精進トラック</h2>
+          <form id="track-form" class="form-row">
+            <input id="tr-url" class="inp" style="flex:2;min-width:160px" placeholder="URL または問題ID (例: abc300_d)" required>
+            <select id="tr-grade" class="inp" style="width:74px" aria-label="グレード">
               <option>10Q</option><option>9Q</option><option>8Q</option><option>7Q</option><option>6Q</option>
               <option>5Q</option><option selected>4Q</option><option>3Q</option><option>2Q</option><option>1Q</option>
               <option>1D</option><option>2D</option><option>3D</option><option>4D</option>
             </select>
-            <input id="tr-fn" class="inp mono" style="flex:1;min-width:130px" list="cplib-fn-datalist" placeholder="使う cplib 関数">
-            <button type="submit" class="btn pri sm">＋ 追加</button>
+            <input id="tr-fn" class="inp mono" style="flex:1;min-width:110px" list="cplib-fn-datalist" placeholder="cplib関数">
+            <button type="submit" class="btn pri sm">追加</button>
           </form>
           <datalist id="cplib-fn-datalist"></datalist>
-
           <div style="overflow-x:auto">
             <table class="track-table">
-              <thead>
-                <tr>
-                  <th>問題 / グレード</th>
-                  <th>状態</th>
-                  <th>cplib</th>
-                  <th>操作</th>
-                </tr>
-              </thead>
+              <thead><tr><th>問題</th><th>状態</th><th>cplib</th><th></th></tr></thead>
               <tbody id="track-tbody"></tbody>
             </table>
           </div>
         </div>
 
         <div class="card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-            <div>
-              <h2 style="font-size:17px;font-weight:800" id="sb-title">自由 Python サンドボックス</h2>
-              <p style="margin:2px 0 0;font-size:12.5px;color:var(--mute)" id="sb-sub">NoviSteps の問題を解くときの手元エディタとして使えます（<code class="mono">cplib</code> 利用＆展開コピー対応）</p>
-            </div>
-            <a id="sb-ext-link" class="btn sec sm" href="https://atcoder-novisteps.vercel.app/problems" target="_blank" rel="noopener" hidden>問題を開く ↗</a>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+            <h2 style="font-size:16px;font-weight:800" id="sb-title">自由 Python サンドボックス</h2>
+            <a id="sb-ext-link" class="btn ghost sm" href="https://atcoder-novisteps.vercel.app/problems" target="_blank" rel="noopener" hidden>問題を開く ↗</a>
           </div>
-
           <div class="editor-toolbar">
-            <button type="button" class="btn pri sm" id="sb-run">▶ 実行 & 出力比較</button>
-            <button type="button" class="btn warm sm" id="sb-submit-copy">AtCoder 提出用に展開コピー</button>
-            <button type="button" class="btn sec sm" id="sb-insert-lib">cplib 関数を挿入</button>
+            <button type="button" class="btn pri sm" id="sb-run">▶ 実行</button>
+            <button type="button" class="btn sec sm" id="sb-submit-copy">提出コピー</button>
+            <button type="button" class="btn ghost sm" id="sb-insert-lib">cplib挿入</button>
+            <span id="sb-verdict" class="badge st-ns" style="margin-left:auto">未実行</span>
           </div>
-
           <div class="editor-shell">
             <div class="gutter" id="sb-gutter" aria-hidden="true">1</div>
-            <textarea id="sb-code" class="code-area" style="min-height:260px" spellcheck="false" autocomplete="off" aria-label="サンドボックス Python コード"></textarea>
+            <textarea id="sb-code" class="code-area" style="min-height:240px" spellcheck="false" autocomplete="off" aria-label="サンドボックスコード"></textarea>
           </div>
-
-          <div class="custom-io">
-            <div class="io-box">
-              <label for="sb-stdin">サンプル入力（AtCoder からコピペ）</label>
-              <textarea id="sb-stdin" placeholder="ここに標準入力を貼り付け"></textarea>
-            </div>
-            <div class="io-box">
-              <label for="sb-expected">期待する出力（空欄なら比較なし）</label>
-              <textarea id="sb-expected" placeholder="サンプル出力を貼ると自動で AC / WA 判定します"></textarea>
-            </div>
+          <div class="custom-io" style="margin-top:10px">
+            <div class="io-box"><label for="sb-stdin">サンプル入力</label><textarea id="sb-stdin" placeholder="stdin"></textarea></div>
+            <div class="io-box"><label for="sb-expected">期待出力（任意）</label><textarea id="sb-expected" placeholder="貼ると AC/WA 判定"></textarea></div>
           </div>
-
-          <div class="judge-box" style="margin-top:10px">
-            <div class="judge-head">
-              <strong style="font-size:13px">実行結果</strong>
-              <span id="sb-verdict" class="badge st-ns">未実行</span>
-            </div>
-            <pre id="sb-output" style="margin:0;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:12.5px;min-height:54px;white-space:pre-wrap;overflow-x:auto">まだ実行されていません。</pre>
-          </div>
+          <pre id="sb-output" style="margin:10px 0 0;background:var(--surface-soft);border-radius:9px;padding:9px 11px;font-size:12px;min-height:46px;white-space:pre-wrap;overflow-x:auto">実行結果がここに表示されます。</pre>
         </div>
       </div>
     </div>
@@ -1165,46 +834,47 @@ details.fold pre {
     <div class="quiz-wrap">
       <div class="card">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-          <div>
-            <h2 style="font-size:18px;font-weight:800">ライブラリ選定・計算量 即答ドリル</h2>
-            <p style="margin:3px 0 0;font-size:13px;color:var(--mute)">忙しい日も1分で継続！正解すると今日の精進ヒートマップにも記録されます。</p>
-          </div>
+          <h2 style="font-size:17px;font-weight:800">ライブラリ即答クイズ</h2>
           <div style="display:flex;gap:8px;align-items:center">
-            <select id="quiz-mod" class="filter-sel" aria-label="出題分野"></select>
-            <span class="badge st-ac" id="quiz-score">正解 0 / 0（連続 0）</span>
+            <select id="quiz-mod" class="sel-sm" aria-label="出題分野"></select>
+            <span class="badge st-ac" id="quiz-score">0 / 0</span>
           </div>
         </div>
-        <div id="quiz-body" style="margin-top:18px"></div>
+        <div id="quiz-body" style="margin-top:16px"></div>
       </div>
     </div>
   </section>
 </main>
 
-<!-- cplib Reference & Insert Modal -->
+<!-- cplib Modal -->
 <div class="modal-back" id="lib-modal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="lib-modal-title">
     <div class="modal-head">
-      <h3 id="lib-modal-title" style="font-size:17px;font-weight:800">cplib 関数を参照・挿入</h3>
-      <button type="button" class="btn sec sm" id="lib-modal-close">閉じる</button>
+      <h3 id="lib-modal-title" style="font-size:16px;font-weight:800">cplib 関数を参照・挿入</h3>
+      <button type="button" class="btn ghost sm" id="lib-modal-close">✕</button>
     </div>
-    <input id="lib-search" class="inp" style="width:100%" placeholder="関数名・日本語キーワードで検索（例: dijkstra / 転倒数 / セグ木）">
+    <input id="lib-search" class="inp" style="width:100%" placeholder="関数名・キーワードで検索">
     <div id="lib-results" style="margin-top:10px;display:grid;gap:8px;max-height:56vh;overflow-y:auto"></div>
   </div>
 </div>
 
-<!-- Backup Modal -->
-<div class="modal-back" id="backup-modal" hidden>
-  <div class="modal" style="width:min(480px,100%)" role="dialog" aria-modal="true" aria-labelledby="backup-title">
+<!-- Settings Modal (Backup + Privacy Lock) -->
+<div class="modal-back" id="settings-modal" hidden>
+  <div class="modal" style="width:min(460px,100%)" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="modal-head">
-      <h3 id="backup-title" style="font-size:17px;font-weight:800">プライベートデータのバックアップ</h3>
-      <button type="button" class="btn sec sm" id="backup-close">閉じる</button>
+      <h3 id="settings-title" style="font-size:16px;font-weight:800">設定・データ管理</h3>
+      <button type="button" class="btn ghost sm" id="settings-close">✕</button>
     </div>
-    <p style="margin:0 0 14px;font-size:13.5px;color:var(--mute)">
-      練習の AC 状態、書いた Python コード、振り返りメモ、精進ヒートマップ、NoviSteps トラックはすべてこのブラウザにのみ保存されています。別端末へ移すときは JSON で書き出してください。
-    </p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <button type="button" class="btn pri" id="do-export">JSON を書き出す</button>
-      <button type="button" class="btn sec" id="do-import">JSON を読み込む</button>
+    <p style="margin:0 0 12px;font-size:13px;color:var(--mute)">すべての記録はこのブラウザ内のみに保存されています。</p>
+    <div style="display:grid;gap:12px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn pri sm" id="do-export">JSON バックアップ書き出し</button>
+        <button type="button" class="btn sec sm" id="do-import">JSON を読み込む</button>
+      </div>
+      <div style="padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px">
+        <span style="font-size:13px">プライベートパスコード保護</span>
+        <button type="button" class="btn sec sm" id="btn-lock">設定する</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1212,9 +882,9 @@ details.fold pre {
 <!-- Privacy Lock Overlay -->
 <div class="lock-screen" id="lock-screen" hidden>
   <div class="lock-card">
-    <div style="font-size:34px;margin-bottom:8px">🔒</div>
-    <h2 style="font-size:20px;font-weight:800">プライベート練習道場</h2>
-    <p style="font-size:13.5px;color:var(--mute);margin:8px 0 16px" id="lock-msg">設定したパスコードを入力してロック解除してください。</p>
+    <div style="font-size:30px;margin-bottom:6px">🔒</div>
+    <h2 style="font-size:18px;font-weight:800">プライベート練習道場</h2>
+    <p style="font-size:13px;color:var(--mute);margin:8px 0 14px" id="lock-msg">パスコードを入力してください。</p>
     <form id="unlock-form" style="display:grid;gap:10px">
       <input id="unlock-pin" type="password" class="inp" placeholder="パスコード" autocomplete="current-password" required>
       <button type="submit" class="btn pri">ロック解除</button>
@@ -1245,38 +915,34 @@ const STATUS_META = {
 };
 
 const ROADMAPS = {
-  '6Q': { next: '5Q', title: '6Q → 5Q：全探索と計算量の感覚を固める', steps: ['5Q カリキュラムを1周し、for文全探索・dict/set の使い方に慣れる', '道場の 6Q・5Q ウォームアップ（ランレングス・累積和・約数）を解く', '10分悩んだら解説を見て「解説AC」→ 数日後に復習する'] },
-  '5Q': { next: '4Q', title: '5Q → 4Q：基本アルゴリズムの型を仕入れる', steps: ['NoviSteps「カリキュラム」タブの 4Q をまず1周する', '一覧表の 4Q を新しい ABC 順に 30〜40 問つまみ食い（全部埋めなくてOK）', '累積和・二分探索・BFS・Union-Find が出たら道場と解法別問題集で定着させる'] },
-  '4Q': { next: '3Q', title: '4Q → 3Q（入茶帯）：定番ライブラリを実戦投入する', steps: ['NoviSteps の 3Q 問題を新しい ABC から 30〜40 問解く', '15分考えて方針が出なければ解説を見て「解説AC」に記録する', '二分探索・いもす法・区間スケジューリング・スライド最小値を解法別で補強する'] },
-  '3Q': { next: '2Q', title: '3Q → 2Q（入緑帯）：グラフ・DP・データ構造を伸ばす', steps: ['2Q の問題を 30〜50 問解き、Fenwick・SegTree・Dijkstra・LIS に慣れる', '「解説AC」にした問題だけを週末にまとめて自力ACへ昇格させる', 'cplib の添字ルール（Fenwick は1始まり・その他は半開区間）を体で覚える'] },
-  '2Q': { next: '1Q', title: '2Q → 1Q（緑〜水）：応用データ構造と木・文字列', steps: ['1Q 問題に取り組み、0-1 BFS・LCA・転倒数・重み付きUF・Manacher を使う', '苦手分野は NoviSteps の解法別問題集で 3〜5 問連続演習する', '提出前に「AtCoder 提出用に展開コピー」で手早くテストする流れを定着'] },
-  '1Q': { next: '1D', title: '1Q → 1D（水色帯）：遅延セグ木・フロー・高度なDP', steps: ['1D 問題をじっくり考察し、遅延セグ木・Dinic 最大流などの典型帰着を学ぶ', '振り返りメモに「なぜその解法に気づけるか」を1行残しておく', '復習キューから過去の解説ACを定期的に自力ACへ引き上げる'] },
-  '1D': { next: '2D', title: '1D → 2D（水〜青）：全方位木DP・高度な帰着へ', steps: ['2D 問題集や解法別（木・フロー・DP）で難問の引き出しを広げる', 'cplib の既存関数を問題に合わせて改造する練習をサンドボックスで行う', '週単位でヒートマップの継続リズムを保つ'] }
+  '6Q': { next: '5Q', title: '6Q → 5Q：全探索と計算量の感覚を固める', steps: ['5Q カリキュラムを1周し、全探索・dict/set に慣れる', '道場の 6Q・5Q ウォームアップを解く', '10分悩んだら解説ACにして後日復習する'] },
+  '5Q': { next: '4Q', title: '5Q → 4Q：基本アルゴリズムの型を仕入れる', steps: ['NoviSteps カリキュラムの 4Q を1周する', '一覧表の 4Q を新しい ABC 順に 30〜40 問つまみ食い（全部埋めなくてOK）', '累積和・二分探索・BFS・Union-Find が出たら解法別で補強する'] },
+  '4Q': { next: '3Q', title: '4Q → 3Q（入茶帯）：定番ライブラリを実戦投入する', steps: ['3Q を新しい ABC から 30〜40 問解く', '15分考えて方針が出なければ解説ACにして進める', '二分探索・いもす法・区間スケジューリングを定着させる'] },
+  '3Q': { next: '2Q', title: '3Q → 2Q（入緑帯）：グラフ・DP・データ構造を伸ばす', steps: ['2Q を 30〜50 問解き、Fenwick・SegTree・Dijkstra・LIS に慣れる', '解説ACにした問題だけを週末に自力ACへ昇格させる', 'cplib の添字ルール（Fenwick のみ1始まり）を体で覚える'] },
+  '2Q': { next: '1Q', title: '2Q → 1Q（緑〜水）：応用データ構造と木・文字列', steps: ['1Q で 0-1 BFS・LCA・転倒数・重み付きUF・Manacher を使う', '苦手分野は NoviSteps 解法別問題集で 3〜5 問連続演習する', '提出コピー機能で手早くテストする流れを定着'] },
+  '1Q': { next: '1D', title: '1Q → 1D（水色帯）：遅延セグ木・フロー・高度なDP', steps: ['1D で遅延セグ木・Dinic 最大流などの典型帰着を学ぶ', '振り返りメモに「解法に気づく目印」を1行残す', '復習キューから過去の解説ACを自力ACへ引き上げる'] },
+  '1D': { next: '2D', title: '1D → 2D（水〜青）：全方位木DP・高度な帰着へ', steps: ['2D 問題集や解法別（木・フロー・DP）で引き出しを広げる', 'cplib を問題に合わせて改造する練習をサンドボックスで行う', '週単位でヒートマップの継続リズムを保つ'] }
 };
 
 const NOVISTEPS_MAP = [
-  { cat: 'DATA_STRUCTURE', label: 'データ構造', mods: ['arrays', 'sparse_table', 'sliding_window', 'compress', 'cumulative', 'weighted_union_find'], desc: '累積和・いもす法・BIT・セグ木・座標圧縮・スライド最小値' },
-  { cat: 'GRAPH', label: 'グラフ', mods: ['graphs', 'cycles', 'shortest_paths', 'flows'], desc: 'BFS/DFS・グリッドBFS・Dijkstra・0-1 BFS・SCC・Dinic' },
-  { cat: 'TREE', label: '木', mods: ['trees', 'rerooting'], desc: 'LCA・木の直径・最小全域木・全方位木 DP' },
-  { cat: 'DYNAMIC_PROGRAMMING', label: '動的計画法', mods: ['sequences', 'knapsack'], desc: 'Kadane・編集距離・LCS・LIS・ナップサック・部分和' },
-  { cat: 'STRING', label: '文字列', mods: ['strings', 'run_length'], desc: 'ランレングス圧縮・KMP・Rabin-Karp・Manacher・Trie' },
-  { cat: 'NUMBER_THEORY', label: '数学（整数論）', mods: ['numbers', 'divisors'], desc: '約数列挙・篩・素因数分解・CRT・拡張ユークリッド' },
-  { cat: 'COMBINATORICS', label: '数え上げ・組合せ', mods: ['numbers'], desc: '二項係数 mod p・行列累乗・フィボナッチ' },
-  { cat: 'SEARCH_SIMULATION', label: '探索・シミュレーション', mods: ['basics', 'search'], desc: '二分探索・Union-Find・bit部分集合・順列' },
-  { cat: 'GEOMETRY', label: '幾何・長方形', mods: ['geometry', 'rectangles'], desc: '外積・凸包・交差判定・ヒストグラム最大長方形' },
-  { cat: 'OPTIMIZATION', label: '最適化・貪欲', mods: ['intervals', 'flows'], desc: '区間スケジューリング・点被覆・割当問題' }
+  { cat: 'DATA_STRUCTURE', label: 'データ構造', mods: ['arrays', 'sparse_table', 'sliding_window', 'compress', 'cumulative', 'weighted_union_find'] },
+  { cat: 'GRAPH', label: 'グラフ', mods: ['graphs', 'cycles', 'shortest_paths', 'flows'] },
+  { cat: 'TREE', label: '木', mods: ['trees', 'rerooting'] },
+  { cat: 'DYNAMIC_PROGRAMMING', label: '動的計画法', mods: ['sequences', 'knapsack'] },
+  { cat: 'STRING', label: '文字列', mods: ['strings', 'run_length'] },
+  { cat: 'NUMBER_THEORY', label: '数学（整数論）', mods: ['numbers', 'divisors'] },
+  { cat: 'COMBINATORICS', label: '数え上げ・組合せ', mods: ['numbers'] },
+  { cat: 'SEARCH_SIMULATION', label: '探索・実装', mods: ['basics', 'search'] },
+  { cat: 'GEOMETRY', label: '幾何・長方形', mods: ['geometry', 'rectangles'] },
+  { cat: 'OPTIMIZATION', label: '最適化・貪欲', mods: ['intervals', 'flows'] }
 ];
 const NOVI_GRADES = ['10Q','9Q','8Q','7Q','6Q','5Q','4Q','3Q','2Q','1Q','1D','2D','3D','4D','5D','6D'];
 const GRADE_PARAM = g => g.endsWith('Q') ? 'Q' + g.slice(0, -1) : 'D' + g.slice(0, -1);
 
 function todayKey(d = new Date()) {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-// テーマ同期
 function applyTheme(t) {
   const mode = t === 'dark' ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', mode);
@@ -1291,19 +957,12 @@ $('theme-toggle').addEventListener('click', () => {
 let toastTimer;
 function toast(msg) {
   const t = $('toast'); t.textContent = msg; t.classList.add('on');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2300);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2100);
 }
 
-// Persistent State (Browser-local private storage)
-let DOJO_STATUS = {};
-let DOJO_UPDATED = {};
-let DOJO_CODES = {};
-let DOJO_NOTES = {};
-let ACTIVITY_LOG = {}; // { 'YYYY-MM-DD': count }
-let CUR_GRADE = '5Q';
-let NOVI_TRACK = [];
-let AC_SET = new Set();
-let ATCODER_ID = '';
+// Persistent State
+let DOJO_STATUS = {}, DOJO_UPDATED = {}, DOJO_CODES = {}, DOJO_NOTES = {}, ACTIVITY_LOG = {};
+let CUR_GRADE = '5Q', NOVI_TRACK = [], AC_SET = new Set(), ATCODER_ID = '';
 
 try { DOJO_STATUS = JSON.parse(localStorage.getItem('cplib-dojo-status') || '{}') || {}; } catch (e) {}
 try { DOJO_UPDATED = JSON.parse(localStorage.getItem('cplib-dojo-updated') || '{}') || {}; } catch (e) {}
@@ -1315,20 +974,15 @@ try { NOVI_TRACK = JSON.parse(localStorage.getItem('cplib-novi-track') || '[]') 
 try { ATCODER_ID = localStorage.getItem('cplib-atcoder-id') || ''; } catch (e) {}
 try { AC_SET = new Set(JSON.parse(localStorage.getItem('cplib-atcoder-ac') || '[]')); } catch (e) {}
 
-const saveDojoStatus = () => {
-  try {
-    localStorage.setItem('cplib-dojo-status', JSON.stringify(DOJO_STATUS));
-    localStorage.setItem('cplib-dojo-updated', JSON.stringify(DOJO_UPDATED));
-  } catch (e) {}
-};
+const saveDojoStatus = () => { try { localStorage.setItem('cplib-dojo-status', JSON.stringify(DOJO_STATUS)); localStorage.setItem('cplib-dojo-updated', JSON.stringify(DOJO_UPDATED)); } catch (e) {} };
 const saveDojoCodes = () => { try { localStorage.setItem('cplib-dojo-codes', JSON.stringify(DOJO_CODES)); } catch (e) {} };
 const saveDojoNotes = () => { try { localStorage.setItem('cplib-dojo-notes', JSON.stringify(DOJO_NOTES)); } catch (e) {} };
 const saveActivity = () => { try { localStorage.setItem('cplib-activity-log', JSON.stringify(ACTIVITY_LOG)); } catch (e) {} };
 const saveNoviTrack = () => { try { localStorage.setItem('cplib-novi-track', JSON.stringify(NOVI_TRACK)); } catch (e) {} };
 
-function recordActivity(amount = 1) {
+function recordActivity(n = 1) {
   const k = todayKey();
-  ACTIVITY_LOG[k] = (ACTIVITY_LOG[k] || 0) + amount;
+  ACTIVITY_LOG[k] = (ACTIVITY_LOG[k] || 0) + n;
   saveActivity();
   renderHabitBar();
 }
@@ -1336,17 +990,13 @@ function recordActivity(amount = 1) {
 function calcStreak() {
   let streak = 0;
   const d = new Date();
-  // 今日まだ0でも昨日まで続いていれば昨日から数える
   if (!(ACTIVITY_LOG[todayKey(d)] > 0)) d.setDate(d.getDate() - 1);
-  while (ACTIVITY_LOG[todayKey(d)] > 0) {
-    streak++;
-    d.setDate(d.getDate() - 1);
-  }
+  while (ACTIVITY_LOG[todayKey(d)] > 0) { streak++; d.setDate(d.getDate() - 1); }
   return streak;
 }
 
 // ============================================================
-// DAILY HABIT BAR, HEATMAP, REVIEW QUEUE & MISSIONS
+// HABIT BAR, MISSIONS & HEATMAP
 // ============================================================
 function getReviewTargets() {
   return PROBLEMS.filter(p => {
@@ -1358,23 +1008,14 @@ function getReviewTargets() {
 function pickMissions() {
   const curIdx = Math.max(0, GRADE_SEQ.indexOf(CUR_GRADE));
   const nextGrade = GRADE_SEQ[Math.min(GRADE_SEQ.length - 1, curIdx + 1)];
-
-  // 1. Warmup: grade <= CUR_GRADE, prefer unsolved or oldest solved
   const warmPool = PROBLEMS.filter(p => GRADE_SEQ.indexOf(p.grade) <= curIdx);
-  const warmUnsolved = warmPool.filter(p => (DOJO_STATUS[p.id] || 'ns') !== 'ac');
-  const warmup = warmUnsolved[0] || warmPool.sort((a, b) => (DOJO_UPDATED[a.id] || 0) - (DOJO_UPDATED[b.id] || 0))[0] || PROBLEMS[0];
-
-  // 2. Step-up: nextGrade, prefer unsolved
+  const warmup = warmPool.find(p => (DOJO_STATUS[p.id] || 'ns') !== 'ac')
+    || warmPool.sort((a, b) => (DOJO_UPDATED[a.id] || 0) - (DOJO_UPDATED[b.id] || 0))[0] || PROBLEMS[0];
   const stepPool = PROBLEMS.filter(p => p.grade === nextGrade);
   const stepup = stepPool.find(p => (DOJO_STATUS[p.id] || 'ns') === 'ns')
-    || stepPool.find(p => (DOJO_STATUS[p.id] || 'ns') !== 'ac')
-    || stepPool[0] || PROBLEMS[Math.min(PROBLEMS.length - 1, 5)];
-
-  // 3. Review: oldest 解説AC or 挑戦中
+    || stepPool.find(p => (DOJO_STATUS[p.id] || 'ns') !== 'ac') || stepPool[0] || PROBLEMS[0];
   const reviews = getReviewTargets();
-  const review = reviews[0] || null;
-
-  return { warmup, stepup, review, nextGrade, reviewCount: reviews.length };
+  return { warmup, stepup, review: reviews[0] || null, nextGrade, reviewCount: reviews.length };
 }
 
 function renderHabitBar() {
@@ -1383,40 +1024,18 @@ function renderHabitBar() {
   const todayCnt = ACTIVITY_LOG[todayKey()] || 0;
   const { warmup, stepup, review, nextGrade, reviewCount } = pickMissions();
 
-  $('kpi-streak').textContent = `🔥 ${streak}日連続`;
+  $('kpi-streak').textContent = `🔥 ${streak}日`;
   const todayEl = $('kpi-today');
-  todayEl.textContent = todayCnt >= 1 ? `🎯 今日の目標達成！（${todayCnt}回）` : '🎯 今日 0 / 1 達成';
-  todayEl.className = 'kpi-chip' + (todayCnt >= 1 ? ' done' : '');
-  $('kpi-review').textContent = `🔁 復習待ち ${reviewCount}件`;
-
-  const daysAgo = ts => {
-    if (!ts) return '最近';
-    const d = Math.floor((Date.now() - ts) / 86400000);
-    return d === 0 ? '今日' : `${d}日前`;
-  };
+  todayEl.textContent = todayCnt >= 1 ? `🎯 達成 (${todayCnt})` : '🎯 0/1';
+  todayEl.className = 'kpi-dot' + (todayCnt >= 1 ? ' done' : '');
 
   $('mission-strip').innerHTML =
-    `<button type="button" class="mission-btn" data-open-prob="${esc(warmup.id)}">` +
-      `<span class="mission-tag">☀️ 今日のウォームアップ（${esc(warmup.grade)}）</span>` +
-      `<span class="mission-name">${esc(warmup.title)}</span>` +
-      `<span class="mission-meta">cplib.${esc(warmup.module)} · ${esc(warmup.target_fn.join(', '))}</span>` +
-    `</button>` +
-    `<button type="button" class="mission-btn" data-open-prob="${esc(stepup.id)}">` +
-      `<span class="mission-tag">🚀 次のステップ（${esc(nextGrade)} チャレンジ）</span>` +
-      `<span class="mission-name">${esc(stepup.title)}</span>` +
-      `<span class="mission-meta">cplib.${esc(stepup.module)} · ${esc(stepup.target_fn.join(', '))}</span>` +
-    `</button>` +
+    `<span class="mission-label">今日のおすすめ</span>` +
+    `<button type="button" class="mission-pill" data-open-prob="${esc(warmup.id)}">☀️ ${esc(warmup.grade)} ${esc(warmup.title)}</button>` +
+    `<button type="button" class="mission-pill" data-open-prob="${esc(stepup.id)}">🚀 ${esc(nextGrade)} ${esc(stepup.title)}</button>` +
     (review
-      ? `<button type="button" class="mission-btn" data-open-prob="${esc(review.id)}">` +
-          `<span class="mission-tag" style="color:var(--st-ed-ink)">🔁 解説AC・挑戦中の復習（${daysAgo(DOJO_UPDATED[review.id])}）</span>` +
-          `<span class="mission-name">${esc(review.title)}</span>` +
-          `<span class="mission-meta">${esc(review.grade)} · 自力で書けたら AC に昇格！</span>` +
-        `</button>`
-      : `<button type="button" class="mission-btn" data-goto-tab="quiz">` +
-          `<span class="mission-tag">⚡ 1分で草を生やす（即答クイズ）</span>` +
-          `<span class="mission-name">復習待ちなし！ライブラリ反射クイズへ</span>` +
-          `<span class="mission-meta">忙しい日でも1問正解で継続ストリーク更新</span>` +
-        `</button>`
+      ? `<button type="button" class="mission-pill" data-open-prob="${esc(review.id)}">🔁 復習 (${reviewCount}): ${esc(review.title)}</button>`
+      : `<button type="button" class="mission-pill" data-goto-tab="quiz">⚡ 1分クイズで草を生やす</button>`
     );
 
   renderHeatmapAndGrades();
@@ -1424,7 +1043,6 @@ function renderHabitBar() {
 }
 
 function renderHeatmapAndGrades() {
-  // 12 weeks = 84 days aligned to Sunday..Saturday
   const today = new Date();
   const end = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   const start = new Date(end);
@@ -1442,17 +1060,14 @@ function renderHeatmapAndGrades() {
 
   const revs = getReviewTargets();
   $('review-queue-list').innerHTML = revs.length
-    ? `<strong>復習キュー（${revs.length}件）：</strong>` + revs.slice(0, 6).map(p =>
-        `<button type="button" class="btn sec sm" style="margin:3px 4px 0 0;padding:2px 8px;min-height:24px;font-size:11.5px" data-open-prob="${esc(p.id)}">${esc(p.grade)} ${esc(p.title)}</button>`
+    ? `<strong>復習キュー (${revs.length})：</strong>` + revs.slice(0, 6).map(p =>
+        `<button type="button" class="mission-pill" style="margin:3px 4px 0 0;padding:2px 8px;font-size:11.5px" data-open-prob="${esc(p.id)}">${esc(p.grade)} ${esc(p.title)}</button>`
       ).join('')
-    : '復習待ちの問題はありません。新しい問題に挑戦するか「解説AC」で記録するとここに復習キューが溜まります。';
+    : '復習待ちはありません。解説AC にした問題がここに溜まります。';
 
   $('grade-bars').innerHTML = GRADE_SEQ.map(g => {
     const ps = PROBLEMS.filter(p => p.grade === g);
-    const done = ps.filter(p => {
-      const s = DOJO_STATUS[p.id] || 'ns';
-      return s === 'ac' || s === 'ac_with_editorial';
-    }).length;
+    const done = ps.filter(p => { const s = DOJO_STATUS[p.id] || 'ns'; return s === 'ac' || s === 'ac_with_editorial'; }).length;
     const pct = ps.length ? Math.round(done / ps.length * 100) : 0;
     return `<div class="gbar-row"><span class="mono" style="font-weight:700">${g}</span>` +
       `<div class="gbar-track"><div class="gbar-fill" style="width:${pct}%"></div></div>` +
@@ -1462,16 +1077,14 @@ function renderHeatmapAndGrades() {
 
 function renderRoadmap() {
   const rm = ROADMAPS[CUR_GRADE] || ROADMAPS['5Q'];
-  const nextParam = GRADE_PARAM(rm.next);
   $('novi-roadmap').innerHTML =
-    `<div style="flex:1;min-width:260px">` +
-      `<div style="font-size:12px;font-weight:700;color:var(--brand-ink)">いまの級に合わせた進め方ガイド</div>` +
-      `<h3 style="font-size:16px;font-weight:800;margin-top:2px">${esc(rm.title)}</h3>` +
+    `<div style="flex:1;min-width:240px">` +
+      `<h2 style="font-size:16px;font-weight:800">${esc(rm.title)}</h2>` +
       `<ol class="roadmap-steps">${rm.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` +
     `</div>` +
-    `<div style="display:flex;flex-direction:column;gap:8px">` +
-      `<a class="btn pri sm" href="https://atcoder-novisteps.vercel.app/workbooks?tab=curriculum&grades=${nextParam}" target="_blank" rel="noopener">NoviSteps ${rm.next} カリキュラムを開く ↗</a>` +
-      `<a class="btn sec sm" href="https://atcoder-novisteps.vercel.app/problems" target="_blank" rel="noopener">NoviSteps 一覧表で ${rm.next} を探す ↗</a>` +
+    `<div style="display:flex;gap:8px;flex-wrap:wrap">` +
+      `<a class="btn pri sm" href="https://atcoder-novisteps.vercel.app/workbooks?tab=curriculum&grades=${GRADE_PARAM(rm.next)}" target="_blank" rel="noopener">NoviSteps ${rm.next} カリキュラム ↗</a>` +
+      `<a class="btn sec sm" href="https://atcoder-novisteps.vercel.app/problems" target="_blank" rel="noopener">一覧表 ↗</a>` +
     `</div>`;
 }
 
@@ -1480,131 +1093,101 @@ $('cur-grade-sel').addEventListener('change', e => {
   try { localStorage.setItem('cplib-cur-grade', CUR_GRADE); } catch (er) {}
   renderHabitBar();
   renderNoviGrades();
-  toast(`目安グレードを「${CUR_GRADE} → ${(ROADMAPS[CUR_GRADE] || {}).next || ''}」に更新しました`);
 });
 
 $('btn-toggle-growth').addEventListener('click', () => {
   const dr = $('growth-drawer');
   dr.hidden = !dr.hidden;
   $('btn-toggle-growth').setAttribute('aria-expanded', String(!dr.hidden));
-  $('btn-toggle-growth').textContent = dr.hidden ? '📊 継続ヒートマップ・級別進捗を開く' : '📊 継続ヒートマップを閉じる';
+  $('btn-toggle-growth').textContent = dr.hidden ? '記録 ▾' : '記録 ▴';
 });
 
 // ============================================================
-// THINKING TIMER (10 min / 15 min)
+// THINKING TIMER
 // ============================================================
 const timerState = { limitSec: 15 * 60, remainSec: 15 * 60, running: false, handle: null };
 function renderTimer() {
-  const m = String(Math.floor(timerState.remainSec / 60)).padStart(2, '0');
-  const s = String(timerState.remainSec % 60).padStart(2, '0');
-  $('timer-clock').textContent = `${m}:${s}`;
-  $('timer-start').textContent = timerState.running ? '一時停止' : '開始';
+  $('timer-clock').textContent = `${String(Math.floor(timerState.remainSec / 60)).padStart(2, '0')}:${String(timerState.remainSec % 60).padStart(2, '0')}`;
+  $('timer-start').textContent = timerState.running ? '停止' : '開始';
   $('timer-bar').classList.toggle('alert', timerState.remainSec === 0);
 }
-function stopTimer() {
-  timerState.running = false;
-  clearInterval(timerState.handle);
-  timerState.handle = null;
-  renderTimer();
-}
-function resetTimer(sec) {
-  stopTimer();
-  if (sec) timerState.limitSec = sec;
-  timerState.remainSec = timerState.limitSec;
-  $('timer-tip').textContent = `${Math.round(timerState.limitSec / 60)}分悩んだら解説ACでOK！`;
-  renderTimer();
-}
+function stopTimer() { timerState.running = false; clearInterval(timerState.handle); timerState.handle = null; renderTimer(); }
+function resetTimer(sec) { stopTimer(); if (sec) timerState.limitSec = sec; timerState.remainSec = timerState.limitSec; renderTimer(); }
 $('timer-start').addEventListener('click', () => {
   if (timerState.running) { stopTimer(); return; }
   if (timerState.remainSec === 0) timerState.remainSec = timerState.limitSec;
-  timerState.running = true;
-  renderTimer();
+  timerState.running = true; renderTimer();
   timerState.handle = setInterval(() => {
     if (timerState.remainSec > 0) {
-      timerState.remainSec--;
-      renderTimer();
-      if (timerState.remainSec === 0) {
-        stopTimer();
-        $('timer-tip').textContent = '時間です！ヒントや解答例を見て「解説AC」にして次へ進みましょう';
-        toast('⏱ 時間です！ヒントや解答例を見て「解説AC」→後日復習がおすすめです');
-      }
+      timerState.remainSec--; renderTimer();
+      if (timerState.remainSec === 0) { stopTimer(); toast('⏱ 時間です！ヒントや解答例を見て「解説AC」→後日復習がおすすめです'); }
     }
   }, 1000);
 });
 $('timer-mode').addEventListener('click', () => {
   resetTimer(timerState.limitSec === 15 * 60 ? 10 * 60 : 15 * 60);
+  toast(`タイマーを ${Math.round(timerState.limitSec / 60)} 分にしました`);
 });
 $('timer-reset').addEventListener('click', () => resetTimer());
 renderTimer();
 
 // ============================================================
-// PRIVACY LOCK
+// SETTINGS (BACKUP + PRIVACY LOCK)
 // ============================================================
 async function sha256(str) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
+function updateLockBtn() {
+  $('btn-lock').textContent = localStorage.getItem('cplib-lock-hash') ? 'ロック / 解除' : '設定する';
+}
 function checkLockOnLoad() {
-  const h = localStorage.getItem('cplib-lock-hash');
-  if (h && sessionStorage.getItem('cplib-unlocked') !== '1') {
+  if (localStorage.getItem('cplib-lock-hash') && sessionStorage.getItem('cplib-unlocked') !== '1') {
     $('lock-screen').hidden = false;
     setTimeout(() => $('unlock-pin').focus(), 50);
   }
   updateLockBtn();
 }
-function updateLockBtn() {
-  const hasLock = !!localStorage.getItem('cplib-lock-hash');
-  $('btn-lock').textContent = hasLock ? '🔒 ロック設定中' : '🔓 パスコード';
-}
+$('btn-settings').addEventListener('click', () => { updateLockBtn(); $('settings-modal').hidden = false; });
+$('settings-close').addEventListener('click', () => { $('settings-modal').hidden = true; });
 $('btn-lock').addEventListener('click', async () => {
   const cur = localStorage.getItem('cplib-lock-hash');
   if (cur) {
-    const act = prompt('プライベートパスコード設定済みです。\n「lock」と入力すると今すぐロック、「clear」と入力すると解除します:');
+    const act = prompt('「lock」で今すぐロック、「clear」でパスコード解除:');
     if (act === 'lock') {
       sessionStorage.removeItem('cplib-unlocked');
+      $('settings-modal').hidden = true;
       $('lock-screen').hidden = false;
-      $('unlock-pin').value = '';
-      $('unlock-pin').focus();
+      $('unlock-pin').value = ''; $('unlock-pin').focus();
     } else if (act === 'clear') {
-      localStorage.removeItem('cplib-lock-hash');
-      sessionStorage.removeItem('cplib-unlocked');
-      updateLockBtn();
-      toast('パスコードを解除しました');
+      localStorage.removeItem('cplib-lock-hash'); sessionStorage.removeItem('cplib-unlocked');
+      updateLockBtn(); toast('パスコードを解除しました');
     }
   } else {
-    const pin = prompt('プライベートロック用のパスコードを設定してください（このブラウザ内でのみ有効）:');
+    const pin = prompt('パスコードを設定（このブラウザ内のみ有効）:');
     if (pin && pin.trim()) {
       localStorage.setItem('cplib-lock-hash', await sha256(pin.trim()));
       sessionStorage.setItem('cplib-unlocked', '1');
-      updateLockBtn();
-      toast('パスコードを設定しました');
+      updateLockBtn(); toast('パスコードを設定しました');
     }
   }
 });
 $('unlock-form').addEventListener('submit', async e => {
   e.preventDefault();
-  const pin = $('unlock-pin').value.trim();
-  const h = await sha256(pin);
-  if (h === localStorage.getItem('cplib-lock-hash')) {
+  if (await sha256($('unlock-pin').value.trim()) === localStorage.getItem('cplib-lock-hash')) {
     sessionStorage.setItem('cplib-unlocked', '1');
-    $('lock-screen').hidden = true;
-    $('unlock-pin').value = '';
+    $('lock-screen').hidden = true; $('unlock-pin').value = '';
     toast('ロックを解除しました');
   } else {
-    $('lock-msg').textContent = 'パスコードが違います。もう一度入力してください。';
-    $('unlock-pin').select();
+    $('lock-msg').textContent = 'パスコードが違います。'; $('unlock-pin').select();
   }
 });
 
 // ============================================================
-// PYODIDE RUNTIME + CPLIB MOUNT
+// PYODIDE + CPLIB
 // ============================================================
 let pyodidePromise = null;
-function setPyStatus(cls, text) {
-  const el = $('py-status');
-  el.className = 'py-pill ' + cls;
-  $('py-status-text').textContent = text;
-}
+function setPyStatus(cls, text) { $('py-status').className = 'py-pill hide-sm ' + cls; $('py-status-text').textContent = text; }
 async function ensurePyodide() {
   if (pyodidePromise) return pyodidePromise;
   pyodidePromise = (async () => {
@@ -1614,28 +1197,17 @@ async function ensurePyodide() {
         const sc = document.createElement('script');
         sc.src = 'https://cdn.jsdelivr.net/pyodide/v0.27.5/full/pyodide.js';
         sc.onload = resolve;
-        sc.onerror = () => reject(new Error('Pyodide の読み込みに失敗しました（ネット接続を確認してください）'));
+        sc.onerror = () => reject(new Error('Pyodide の読み込みに失敗しました'));
         document.head.appendChild(sc);
       });
     }
     const py = await window.loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.27.5/full/' });
     try { py.FS.mkdir('/home/pyodide/cplib'); } catch (e) {}
-    for (const [fname, content] of Object.entries(MOD_SOURCES)) {
-      py.FS.writeFile('/home/pyodide/cplib/' + fname, content);
-    }
-    await py.runPythonAsync(`
-import sys
-if '/home/pyodide' not in sys.path:
-    sys.path.insert(0, '/home/pyodide')
-sys.setrecursionlimit(10**6)
-`);
-    setPyStatus('ready', 'Python 3 + cplib 準備完了');
+    for (const [fname, content] of Object.entries(MOD_SOURCES)) py.FS.writeFile('/home/pyodide/cplib/' + fname, content);
+    await py.runPythonAsync(`import sys\nif '/home/pyodide' not in sys.path: sys.path.insert(0, '/home/pyodide')\nsys.setrecursionlimit(10**6)`);
+    setPyStatus('ready', 'Python 準備完了');
     return py;
-  })().catch(err => {
-    pyodidePromise = null;
-    setPyStatus('err', 'Python 起動失敗');
-    throw err;
-  });
+  })().catch(err => { pyodidePromise = null; setPyStatus('err', 'Python エラー'); throw err; });
   return pyodidePromise;
 }
 
@@ -1646,12 +1218,10 @@ async function runPython(code, stdinText) {
   const t0 = performance.now();
   const resJson = await py.runPythonAsync(`
 import io, sys, json, traceback
-
 class _FakeStdin(io.StringIO):
     def __init__(self, s):
         super().__init__(s)
         self.buffer = io.BytesIO(s.encode('utf-8'))
-
 _old_in, _old_out, _old_err = sys.stdin, sys.stdout, sys.stderr
 _out, _err = io.StringIO(), io.StringIO()
 sys.stdin = _FakeStdin(__user_stdin__)
@@ -1661,34 +1231,28 @@ try:
     exec(compile(__user_code__, '<practice.py>', 'exec'), {'__name__': '__main__'})
 except SystemExit as _se:
     if _se.code not in (None, 0):
-        _ok = False
-        _err.write(f'SystemExit: {_se.code}\\n')
+        _ok = False; _err.write(f'SystemExit: {_se.code}\\n')
 except Exception:
-    _ok = False
-    traceback.print_exc(file=_err)
+    _ok = False; traceback.print_exc(file=_err)
 finally:
     sys.stdin, sys.stdout, sys.stderr = _old_in, _old_out, _old_err
 json.dumps({'ok': _ok, 'stdout': _out.getvalue(), 'stderr': _err.getvalue()})
 `);
-  const elapsed = Math.round(performance.now() - t0);
   const res = JSON.parse(resJson);
-  res.ms = elapsed;
+  res.ms = Math.round(performance.now() - t0);
   return res;
 }
 
 function expandForAtCoder(code) {
   const re = /^from\s+cplib\.([a-zA-Z0-9_]+)\s+import\s+([^\n#]+)$/gm;
-  const neededImps = new Set();
-  const snippets = [];
-  const addedNames = new Set();
+  const neededImps = new Set(), snippets = [], addedNames = new Set();
   const cleaned = code.replace(re, (full, mod, namesStr) => {
     const names = namesStr.split(',').map(s => s.trim().split(/\s+as\s+/)[0]).filter(Boolean);
     let matched = false;
     for (const nm of names) {
       const item = LIB.find(x => x.m === mod && x.n === nm);
       if (item && !addedNames.has(item.n)) {
-        matched = true;
-        addedNames.add(item.n);
+        matched = true; addedNames.add(item.n);
         for (const imp of item.imp) neededImps.add(imp);
         snippets.push(item.src.trimEnd());
       }
@@ -1709,75 +1273,73 @@ function bindEditor(ta, gutter, onRun, onChange) {
   ta.addEventListener('input', () => { syncGutter(); if (onChange) onChange(); });
   ta.addEventListener('scroll', () => { gutter.scrollTop = ta.scrollTop; });
   ta.addEventListener('keydown', e => {
-    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-      e.preventDefault();
-      if (onRun) onRun();
-      return;
-    }
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); if (onRun) onRun(); return; }
     if (e.key === 'Tab') {
       e.preventDefault();
       const s = ta.selectionStart, end = ta.selectionEnd;
       if (e.shiftKey) {
-        const lineStart = ta.value.lastIndexOf('\n', s - 1) + 1;
-        if (ta.value.slice(lineStart, lineStart + 4) === '    ') {
-          ta.value = ta.value.slice(0, lineStart) + ta.value.slice(lineStart + 4);
-          ta.selectionStart = Math.max(lineStart, s - 4);
-          ta.selectionEnd = Math.max(lineStart, end - 4);
+        const ls = ta.value.lastIndexOf('\n', s - 1) + 1;
+        if (ta.value.slice(ls, ls + 4) === '    ') {
+          ta.value = ta.value.slice(0, ls) + ta.value.slice(ls + 4);
+          ta.selectionStart = Math.max(ls, s - 4); ta.selectionEnd = Math.max(ls, end - 4);
         }
       } else {
         ta.value = ta.value.slice(0, s) + '    ' + ta.value.slice(end);
         ta.selectionStart = ta.selectionEnd = s + 4;
       }
-      syncGutter();
-      if (onChange) onChange();
+      syncGutter(); if (onChange) onChange();
     } else if (e.key === 'Enter') {
       const s = ta.selectionStart;
-      const lineStart = ta.value.lastIndexOf('\n', s - 1) + 1;
-      const line = ta.value.slice(lineStart, s);
+      const ls = ta.value.lastIndexOf('\n', s - 1) + 1;
+      const line = ta.value.slice(ls, s);
       const indent = (line.match(/^\s*/) || [''])[0] + (line.trimEnd().endsWith(':') ? '    ' : '');
       if (indent) {
         e.preventDefault();
         ta.value = ta.value.slice(0, s) + '\n' + indent + ta.value.slice(ta.selectionEnd);
         ta.selectionStart = ta.selectionEnd = s + 1 + indent.length;
-        syncGutter();
-        if (onChange) onChange();
+        syncGutter(); if (onChange) onChange();
       }
     }
   });
   return syncGutter;
 }
 
-// ============================================================
-// TAB SWITCHING
-// ============================================================
+// Tabs
 function switchTab(tab) {
   document.querySelectorAll('.mode-tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
 }
 document.querySelectorAll('.mode-tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
+function switchOutTab(name) {
+  document.querySelectorAll('[data-out]').forEach(b => b.classList.toggle('active', b.dataset.out === name));
+  $('pane-judge').hidden = name !== 'judge';
+  $('pane-custom').hidden = name !== 'custom';
+}
+document.querySelectorAll('[data-out]').forEach(b => b.addEventListener('click', () => switchOutTab(b.dataset.out)));
+
+document.querySelectorAll('[data-novi-view]').forEach(b => b.addEventListener('click', () => {
+  const v = b.dataset.noviView;
+  document.querySelectorAll('[data-novi-view]').forEach(x => x.classList.toggle('active', x.dataset.noviView === v));
+  $('nv-cats').hidden = v !== 'cats';
+  $('nv-grades').hidden = v !== 'grades';
+  $('nv-sync').hidden = v !== 'sync';
+}));
+
 // ============================================================
 // TAB 1: PYTHON DOJO
 // ============================================================
 let curProbId = PROBLEMS[0].id;
-const syncDojoGutter = bindEditor(
-  $('dojo-code'),
-  $('dojo-gutter'),
-  () => runJudge(),
-  () => { DOJO_CODES[curProbId] = $('dojo-code').value; saveDojoCodes(); }
-);
+const syncDojoGutter = bindEditor($('dojo-code'), $('dojo-gutter'), () => runJudge(), () => {
+  DOJO_CODES[curProbId] = $('dojo-code').value; saveDojoCodes();
+});
 
-function statusOf(id) { return DOJO_STATUS[id] || 'ns'; }
+const statusOf = id => DOJO_STATUS[id] || 'ns';
 
 function renderDojoList() {
-  const fg = $('f-grade').value;
-  const fs = $('f-status').value;
+  const fg = $('f-grade').value, fs = $('f-status').value;
   const acCount = PROBLEMS.filter(p => statusOf(p.id) === 'ac' || statusOf(p.id) === 'ac_with_editorial').length;
-  const pct = Math.round(acCount / PROBLEMS.length * 100);
-  $('dojo-ac-badge').textContent = `${acCount} / ${PROBLEMS.length} AC`;
-  $('dojo-pct').textContent = pct + '%';
-  $('dojo-fill').style.width = pct + '%';
-  $('prob-total-head').textContent = PROBLEMS.length;
+  $('dojo-ac-badge').textContent = `${acCount} / ${PROBLEMS.length}`;
   $('tab-prob-cnt').textContent = PROBLEMS.length;
 
   const items = PROBLEMS.filter(p => {
@@ -1789,20 +1351,14 @@ function renderDojoList() {
   });
   $('prob-list').innerHTML = items.length ? items.map(p => {
     const st = statusOf(p.id);
-    const sm = STATUS_META[st] || STATUS_META.ns;
-    const hasNote = !!(DOJO_NOTES[p.id] && DOJO_NOTES[p.id].trim());
     return `<li><button type="button" class="prob-item${p.id === curProbId ? ' active' : ''}" data-pid="${esc(p.id)}">` +
-      `<div class="prob-item-top"><span class="badge grade-badge grade-${esc(p.grade)}">${esc(p.grade)}</span>` +
-      (hasNote ? `<span title="振り返りメモあり" style="font-size:11px;color:var(--warm)">✎</span>` : '') +
-      `<span class="badge ${sm.cls}" style="margin-left:auto">${sm.label}</span></div>` +
+      `<span class="badge grade-badge grade-${esc(p.grade)}">${esc(p.grade)}</span>` +
       `<span class="prob-item-title">${esc(p.title)}</span>` +
-      `<span class="prob-item-fn">cplib.${esc(p.module)}: ${esc(p.target_fn.join(', '))}</span></button></li>`;
-  }).join('') : '<li style="padding:14px;font-size:13px;color:var(--mute);text-align:center">条件に合う問題がありません</li>';
+      `<span class="st-dot ${st}" title="${STATUS_META[st].label}"></span></button></li>`;
+  }).join('') : '<li style="padding:14px;font-size:12.5px;color:var(--mute);text-align:center">該当なし</li>';
 }
 
-function fmtInlineCode(text) {
-  return esc(text).replace(/`([^`]+)`/g, '<code>$1</code>');
-}
+const fmtInlineCode = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>');
 
 function renderDojoDetail() {
   const p = PROBLEMS.find(x => x.id === curProbId) || PROBLEMS[0];
@@ -1810,47 +1366,39 @@ function renderDojoDetail() {
   const st = statusOf(p.id);
   const noviUrl = `https://atcoder-novisteps.vercel.app/workbooks?tab=solution&categories=${p.novisteps_cat}`;
   const sample = p.tests.find(t => t.sample) || p.tests[0];
+  const note = DOJO_NOTES[p.id] || '';
 
   $('prob-detail').innerHTML =
     `<div class="prob-head">` +
-      `<div><div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap">` +
-        `<span class="badge grade-badge grade-${esc(p.grade)}">NoviSteps 目安 ${esc(p.grade)}</span>` +
-        `<span class="badge" style="background:var(--surface-soft);color:var(--mute)">cplib.${esc(p.module)}</span>` +
-      `</div><h2>${esc(p.title)}</h2></div>` +
-      `<a class="btn sec sm" href="${noviUrl}" target="_blank" rel="noopener">NoviSteps 類題 ↗</a>` +
+      `<div><span class="badge grade-badge grade-${esc(p.grade)}">${esc(p.grade)}</span>` +
+      `<h2>${esc(p.title)}</h2></div>` +
+      `<a class="btn ghost sm" href="${noviUrl}" target="_blank" rel="noopener">NoviSteps 類題 ↗</a>` +
     `</div>` +
-    `<div class="status-select" role="group" aria-label="進捗ステータス">` +
-      Object.entries(STATUS_META).map(([k, m]) =>
-        `<button type="button" class="st-btn ${m.cls}${st === k ? ' active' : ''}" data-set-st="${k}">${m.label}</button>`
-      ).join('') +
-    `</div>` +
-    `<div class="fn-chips">` +
-      p.target_fn.map(fn => `<button type="button" class="fn-chip" data-inspect-fn="${esc(fn)}">📘 ${esc(fn)} の実装を見る</button>`).join('') +
+    `<div class="meta-row">` +
+      `<div class="status-select" role="group" aria-label="進捗">` +
+        Object.entries(STATUS_META).map(([k, m]) => `<button type="button" class="st-btn ${m.cls}${st === k ? ' active' : ''}" data-set-st="${k}">${m.label}</button>`).join('') +
+      `</div>` +
+      p.target_fn.map(fn => `<button type="button" class="fn-link" data-inspect-fn="${esc(fn)}">${esc(fn)}</button>`).join('') +
     `</div>` +
     `<div class="stmt">${fmtInlineCode(p.statement)}</div>` +
-    `<div class="sample-box">` +
-      `<div style="display:flex;align-items:center;justify-content:space-between">` +
-        `<strong style="font-size:12.5px;color:var(--ink-2)">入出力例 1</strong>` +
-        `<button type="button" class="btn sec sm" id="btn-load-sample">カスタム入力へコピー</button>` +
-      `</div>` +
-      `<div class="sample-grid">` +
-        `<div><span style="font-size:11.5px;color:var(--mute)">入力</span><pre class="sample-pre">${esc(sample.input.trim())}</pre></div>` +
-        `<div><span style="font-size:11.5px;color:var(--mute)">出力</span><pre class="sample-pre">${esc(sample.expected.trim())}</pre></div>` +
-      `</div>` +
+    `<div class="sample-grid">` +
+      `<div><span style="font-size:11.5px;color:var(--mute)">入力例</span><pre class="sample-pre">${esc(sample.input.trim())}</pre></div>` +
+      `<div><span style="font-size:11.5px;color:var(--mute)">出力例</span><pre class="sample-pre">${esc(sample.expected.trim())}</pre></div>` +
     `</div>` +
-    `<details class="fold"><summary>💡 ヒント（cplib の使い方）</summary><div class="fold-body">${fmtInlineCode(p.hint)}</div></details>` +
-    `<details class="fold"><summary>✅ 解答例を見る</summary><div class="fold-body"><pre><code>${esc(p.solution)}</code></pre>` +
-      `<div style="margin-top:8px"><button type="button" class="btn sec sm" id="btn-use-sol">解答例をエディタに読み込む</button></div></div></details>` +
-    `<div class="reflect-box"><label for="dojo-reflect">📝 振り返り1行メモ（復習のときに見返せます）</label>` +
-      `<textarea id="dojo-reflect" placeholder="例：sieve は n 未満なので N+1 を渡す！ / Fenwick は 1-indexed に注意">${esc(DOJO_NOTES[p.id] || '')}</textarea></div>`;
+    `<details class="fold"><summary>ヒント</summary><div class="fold-body">${fmtInlineCode(p.hint)}</div></details>` +
+    `<details class="fold"><summary>解答例</summary><div class="fold-body"><pre><code>${esc(p.solution)}</code></pre>` +
+      `<div style="margin-top:8px"><button type="button" class="btn sec sm" id="btn-use-sol">エディタに読み込む</button></div></div></details>` +
+    `<details class="fold"${note ? ' open' : ''}><summary>振り返りメモ${note ? ' ✎' : ''}</summary><div class="fold-body">` +
+      `<textarea id="dojo-reflect" class="reflect-ta" placeholder="解法に気づく目印やハマった点を1行メモ">${esc(note)}</textarea></div></details>`;
 
   $('dojo-code').value = DOJO_CODES[p.id] !== undefined ? DOJO_CODES[p.id] : p.starter;
   syncDojoGutter();
   $('dojo-stdin').value = sample.input;
   $('dojo-stdout').value = '';
   $('judge-summary').className = 'badge st-ns';
-  $('judge-summary').textContent = '未実行';
-  $('tc-list').innerHTML = `<p style="margin:0;font-size:13px;color:var(--mute)">全 ${p.tests.length} 個のテストケースを用意しています。「▶ 全テスト採点」で実行してください。</p>`;
+  $('judge-summary').textContent = `${p.tests.length}ケース`;
+  $('tc-list').innerHTML = `<p style="margin:0;font-size:12.5px;color:var(--mute)">「▶ 採点」で全 ${p.tests.length} ケースを自動判定します。</p>`;
+  switchOutTab('judge');
   resetTimer();
 }
 
@@ -1862,64 +1410,52 @@ document.addEventListener('input', e => {
   }
 });
 
-function normOut(s) {
-  return String(s).trim().split(/\r?\n/).map(l => l.trimEnd()).join('\n');
-}
+const normOut = s => String(s).trim().split(/\r?\n/).map(l => l.trimEnd()).join('\n');
 
 async function runJudge() {
   const p = PROBLEMS.find(x => x.id === curProbId);
   if (!p) return;
-  const code = $('dojo-code').value;
+  switchOutTab('judge');
   $('btn-judge').disabled = true;
   $('judge-summary').className = 'badge st-wa';
   $('judge-summary').textContent = '実行中…';
-  $('tc-list').innerHTML = '<p style="margin:0;font-size:13px;color:var(--mute)">テストケースを実行しています…</p>';
+  $('tc-list').innerHTML = '<p style="margin:0;font-size:12.5px;color:var(--mute)">実行しています…</p>';
   try {
     let allOk = true;
     const rows = [];
     for (let i = 0; i < p.tests.length; i++) {
       const tc = p.tests[i];
-      const res = await runPython(code, tc.input);
+      const res = await runPython($('dojo-code').value, tc.input);
       let verdict = 'AC', cls = 'st-ac';
       if (!res.ok) { verdict = 'RE'; cls = 'st-re'; allOk = false; }
       else if (normOut(res.stdout) !== normOut(tc.expected)) { verdict = 'WA'; cls = 'st-wa'; allOk = false; }
       rows.push({ idx: i + 1, sample: tc.sample, verdict, cls, ms: res.ms, input: tc.input, expected: tc.expected, stdout: res.stdout, stderr: res.stderr });
     }
     $('judge-summary').className = allOk ? 'badge st-ac' : 'badge st-wa';
-    $('judge-summary').textContent = allOk ? `🎉 全 ${rows.length} ケース AC！` : `${rows.filter(r => r.verdict === 'AC').length} / ${rows.length} ケース通過`;
+    $('judge-summary').textContent = allOk ? `AC (${rows.length}/${rows.length})` : `${rows.filter(r => r.verdict === 'AC').length}/${rows.length}`;
     $('tc-list').innerHTML = rows.map(r =>
       `<div class="tc-row"><div class="tc-top"><span class="badge ${r.cls}">${r.verdict}</span>` +
-      `<strong>Case ${r.idx}${r.sample ? '（サンプル）' : ''}</strong>` +
-      `<span class="mono" style="margin-left:auto;font-size:12px;color:var(--mute)">${r.ms} ms</span></div>` +
+      `<span>Case ${r.idx}${r.sample ? ' (例)' : ''}</span>` +
+      `<span class="mono" style="margin-left:auto;font-size:11.5px;color:var(--mute)">${r.ms} ms</span></div>` +
       (r.verdict !== 'AC' ? `<div class="tc-diff">` +
-        `<div><span style="font-size:11.5px;color:var(--mute)">入力</span><pre>${esc(r.input.trim())}</pre></div>` +
-        `<div><span style="font-size:11.5px;color:var(--mute)">期待出力</span><pre>${esc(r.expected.trim())}</pre></div>` +
-        `<div><span style="font-size:11.5px;color:var(--mute)">${r.verdict === 'RE' ? 'エラー (stderr)' : '実際の出力'}</span><pre>${esc((r.verdict === 'RE' ? r.stderr : r.stdout).trim() || '(空)')}</pre></div>` +
-      `</div>` : '') +
-      `</div>`
+        `<div><span style="font-size:11px;color:var(--mute)">入力</span><pre>${esc(r.input.trim())}</pre></div>` +
+        `<div><span style="font-size:11px;color:var(--mute)">期待</span><pre>${esc(r.expected.trim())}</pre></div>` +
+        `<div><span style="font-size:11px;color:var(--mute)">${r.verdict === 'RE' ? 'エラー' : '出力'}</span><pre>${esc((r.verdict === 'RE' ? r.stderr : r.stdout).trim() || '(空)')}</pre></div>` +
+      `</div>` : '') + `</div>`
     ).join('');
 
     if (allOk) {
       const prev = statusOf(p.id);
-      DOJO_STATUS[p.id] = 'ac';
-      DOJO_UPDATED[p.id] = Date.now();
-      saveDojoStatus();
-      recordActivity(1);
-      renderDojoList();
-      renderDojoDetailStatusOnly();
-      stopTimer();
-      toast(prev === 'ac_with_editorial' ? '🎉 解説AC から 自力AC に昇格しました！' : '🎉 AC！今日の精進記録にカウントしました');
+      DOJO_STATUS[p.id] = 'ac'; DOJO_UPDATED[p.id] = Date.now();
+      saveDojoStatus(); recordActivity(1); renderDojoList(); renderDojoDetailStatusOnly(); stopTimer();
+      toast(prev === 'ac_with_editorial' ? '🎉 解説AC → 自力AC に昇格！' : '🎉 全テスト AC！');
     } else if (statusOf(p.id) === 'ns') {
-      DOJO_STATUS[p.id] = 'wa';
-      DOJO_UPDATED[p.id] = Date.now();
-      saveDojoStatus();
-      renderDojoList();
-      renderDojoDetailStatusOnly();
-      renderHabitBar();
+      DOJO_STATUS[p.id] = 'wa'; DOJO_UPDATED[p.id] = Date.now();
+      saveDojoStatus(); renderDojoList(); renderDojoDetailStatusOnly(); renderHabitBar();
     }
   } catch (err) {
     $('judge-summary').className = 'badge st-re';
-    $('judge-summary').textContent = '実行エラー';
+    $('judge-summary').textContent = 'エラー';
     $('tc-list').innerHTML = `<div class="tc-row" style="color:var(--st-re-ink)">${esc(err.message || err)}</div>`;
   } finally {
     $('btn-judge').disabled = false;
@@ -1933,59 +1469,39 @@ function renderDojoDetailStatusOnly() {
 
 $('btn-judge').addEventListener('click', runJudge);
 $('btn-run-custom').addEventListener('click', async () => {
-  $('btn-run-custom').disabled = true;
-  $('dojo-stdout').value = '実行中…';
+  $('btn-run-custom').disabled = true; $('dojo-stdout').value = '実行中…';
   try {
     const res = await runPython($('dojo-code').value, $('dojo-stdin').value);
     $('dojo-stdout').value = (res.stdout || '') + (res.stderr ? '\n[stderr]\n' + res.stderr : '') + `\n# (${res.ms} ms)`;
-  } catch (err) {
-    $('dojo-stdout').value = 'エラー: ' + (err.message || err);
-  } finally {
-    $('btn-run-custom').disabled = false;
-  }
+  } catch (err) { $('dojo-stdout').value = 'エラー: ' + (err.message || err); }
+  finally { $('btn-run-custom').disabled = false; }
 });
 $('btn-reset-code').addEventListener('click', () => {
   const p = PROBLEMS.find(x => x.id === curProbId);
-  if (!p || !confirm('エディタのコードをテンプレートに戻しますか？')) return;
-  delete DOJO_CODES[p.id];
-  saveDojoCodes();
-  $('dojo-code').value = p.starter;
-  syncDojoGutter();
-  toast('テンプレートに戻しました');
+  if (!p || !confirm('コードをテンプレートに戻しますか？')) return;
+  delete DOJO_CODES[p.id]; saveDojoCodes(); $('dojo-code').value = p.starter; syncDojoGutter();
 });
 $('btn-submit-copy').addEventListener('click', async () => {
-  const expanded = expandForAtCoder($('dojo-code').value);
-  await navigator.clipboard.writeText(expanded);
-  toast('cplib を展開した AtCoder 提出用コードをコピーしました');
+  await navigator.clipboard.writeText(expandForAtCoder($('dojo-code').value));
+  toast('cplib を展開した提出用コードをコピーしました');
 });
 $('f-grade').addEventListener('change', renderDojoList);
 $('f-status').addEventListener('change', renderDojoList);
 
 // ============================================================
-// TAB 2: NOVISTEPS HUB & FREE SANDBOX
+// TAB 2: NOVISTEPS HUB & SANDBOX
 // ============================================================
 let activeTrackId = null;
-const DEFAULT_SB_CODE = `import sys\nfrom cplib.basics import UnionFind\n\n# ここで自由に cplib を使って試せます！\n# 「AtCoder 提出用に展開コピー」で cplib の import を自動展開できます。\nprint("Hello from sylow-library!")\n`;
+const DEFAULT_SB_CODE = `import sys\nfrom cplib.basics import UnionFind\n\n# 自由に Python + cplib を試せます\nprint("Hello from sylow-library!")\n`;
 let SB_DRAFT = '';
 try { SB_DRAFT = localStorage.getItem('cplib-sb-draft') || DEFAULT_SB_CODE; } catch (e) { SB_DRAFT = DEFAULT_SB_CODE; }
 
-const syncSbGutter = bindEditor(
-  $('sb-code'),
-  $('sb-gutter'),
-  () => runSandbox(),
-  () => {
-    const val = $('sb-code').value;
-    if (activeTrackId) {
-      const it = NOVI_TRACK.find(x => x.id === activeTrackId);
-      if (it) { it.code = val; saveNoviTrack(); }
-    } else {
-      SB_DRAFT = val;
-      try { localStorage.setItem('cplib-sb-draft', val); } catch (e) {}
-    }
-  }
-);
-$('sb-code').value = SB_DRAFT;
-syncSbGutter();
+const syncSbGutter = bindEditor($('sb-code'), $('sb-gutter'), () => runSandbox(), () => {
+  const val = $('sb-code').value;
+  if (activeTrackId) { const it = NOVI_TRACK.find(x => x.id === activeTrackId); if (it) { it.code = val; saveNoviTrack(); } }
+  else { SB_DRAFT = val; try { localStorage.setItem('cplib-sb-draft', val); } catch (e) {} }
+});
+$('sb-code').value = SB_DRAFT; syncSbGutter();
 
 function renderNoviGrades() {
   const nextG = (ROADMAPS[CUR_GRADE] || {}).next;
@@ -1996,14 +1512,11 @@ function renderNoviGrades() {
 
 function renderNoviHub() {
   $('atcoder-id').value = ATCODER_ID;
-  if (AC_SET.size) $('ac-sync-status').textContent = `${ATCODER_ID} の AC 済み ${AC_SET.size} 問をキャッシュ中`;
+  if (AC_SET.size) $('ac-sync-status').textContent = `${ATCODER_ID}: AC ${AC_SET.size} 問キャッシュ中`;
   renderNoviGrades();
   $('novi-map').innerHTML = NOVISTEPS_MAP.map(m =>
     `<a class="map-card" href="https://atcoder-novisteps.vercel.app/workbooks?tab=solution&categories=${m.cat}" target="_blank" rel="noopener">` +
-      `<h4>${esc(m.label)}</h4>` +
-      `<div class="map-mods">${m.mods.map(x => 'cplib.' + x).join(', ')}</div>` +
-      `<div style="font-size:12.5px;color:var(--ink-2)">${esc(m.desc)}</div>` +
-      `<span class="map-link">NoviSteps 問題集を開く ↗</span></a>`
+      `<h4>${esc(m.label)} ↗</h4><div class="map-mods">${m.mods.join(', ')}</div></a>`
   ).join('');
   $('cplib-fn-datalist').innerHTML = LIB.map(x => `<option value="${esc(x.n)}">${esc(x.m)}: ${esc(x.d)}</option>`).join('');
   renderTrackTable();
@@ -2021,7 +1534,7 @@ function parseAtCoderRef(raw) {
 
 function renderTrackTable() {
   if (!NOVI_TRACK.length) {
-    $('track-tbody').innerHTML = `<tr><td colspan="4" style="color:var(--mute);text-align:center;padding:22px">まだ問題が登録されていません。上のフォームから AtCoder 問題 ID（例: <code class="mono">abc300_d</code>）を追加してみましょう。</td></tr>`;
+    $('track-tbody').innerHTML = `<tr><td colspan="4" style="color:var(--mute);text-align:center;padding:18px">問題ID（例: <code class="mono">abc300_d</code>）を追加するとここに並びます</td></tr>`;
     return;
   }
   $('track-tbody').innerHTML = NOVI_TRACK.map(it => {
@@ -2029,17 +1542,12 @@ function renderTrackTable() {
     const st = it.status || (syncedAC ? 'ac' : 'ns');
     const sm = STATUS_META[st] || STATUS_META.ns;
     return `<tr style="${activeTrackId === it.id ? 'background:var(--brand-soft)' : ''}">` +
-      `<td><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">` +
-        `<span class="badge grade-badge">${esc(it.grade)}</span>` +
-        (it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener" class="mono" style="font-weight:700;text-decoration:underline">${esc(it.taskId)}</a>` : `<strong class="mono">${esc(it.taskId)}</strong>`) +
-        (syncedAC ? `<span class="badge st-ac" title="AtCoder Problems API で AC 確認済み">AtCoder AC✓</span>` : '') +
-      `</div>${it.title ? `<div style="font-size:12px;color:var(--mute);margin-top:2px">${esc(it.title)}</div>` : ''}</td>` +
-      `<td><button type="button" class="badge ${sm.cls}" style="border:0;cursor:pointer" data-tr-cycle="${esc(it.id)}" title="クリックでステータス切替">${sm.label}</button></td>` +
-      `<td class="mono" style="font-size:12px">${it.fn ? esc(it.fn) : '<span style="color:var(--mute)">—</span>'}</td>` +
-      `<td><div style="display:flex;gap:5px;flex-wrap:wrap">` +
-        `<button type="button" class="btn sec sm" data-tr-open="${esc(it.id)}">エディタ</button>` +
-        `<button type="button" class="btn sec sm" data-tr-del="${esc(it.id)}" title="削除">✕</button>` +
-      `</div></td></tr>`;
+      `<td><span class="badge grade-badge" style="margin-right:6px">${esc(it.grade)}</span>` +
+        (it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener" class="mono" style="font-weight:700">${esc(it.taskId)}</a>` : `<strong class="mono">${esc(it.taskId)}</strong>`) +
+        (syncedAC ? ` <span class="badge st-ac">AC✓</span>` : '') + `</td>` +
+      `<td><button type="button" class="badge ${sm.cls}" style="border:0;cursor:pointer" data-tr-cycle="${esc(it.id)}">${sm.label}</button></td>` +
+      `<td class="mono" style="font-size:11.5px;color:var(--mute)">${it.fn ? esc(it.fn) : '—'}</td>` +
+      `<td style="text-align:right;white-space:nowrap"><button type="button" class="btn ghost sm" data-tr-open="${esc(it.id)}">開く</button><button type="button" class="btn ghost sm" data-tr-del="${esc(it.id)}">✕</button></td></tr>`;
   }).join('');
 }
 
@@ -2052,241 +1560,148 @@ $('track-form').addEventListener('submit', e => {
   const starter = libItem && !libItem.memo
     ? `import sys\nfrom cplib.${libItem.m} import ${libItem.n}\n\ndef solve():\n    input = sys.stdin.readline\n    # ${parsed.taskId}\n    \nsolve()\n`
     : `import sys\n\ndef solve():\n    input = sys.stdin.readline\n    # ${parsed.taskId}\n    \nsolve()\n`;
-  const rec = {
-    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-    taskId: parsed.taskId,
-    url: parsed.url,
-    title: $('tr-title').value.trim(),
-    grade: $('tr-grade').value,
-    fn: fnName,
-    status: AC_SET.has(parsed.taskId) ? 'ac' : 'wa',
-    code: starter
-  };
-  NOVI_TRACK.unshift(rec);
-  saveNoviTrack();
-  $('tr-url').value = ''; $('tr-title').value = ''; $('tr-fn').value = '';
-  openTrackInSandbox(rec.id);
-  renderTrackTable();
+  const rec = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), taskId: parsed.taskId, url: parsed.url, grade: $('tr-grade').value, fn: fnName, status: AC_SET.has(parsed.taskId) ? 'ac' : 'wa', code: starter };
+  NOVI_TRACK.unshift(rec); saveNoviTrack();
+  $('tr-url').value = ''; $('tr-fn').value = '';
+  openTrackInSandbox(rec.id); renderTrackTable();
   toast(`${rec.taskId} を追加しました`);
 });
 
 function openTrackInSandbox(id) {
-  const it = NOVI_TRACK.find(x => x.id === id);
-  if (!it) return;
+  const it = NOVI_TRACK.find(x => x.id === id); if (!it) return;
   activeTrackId = it.id;
   $('sb-title').textContent = `${it.taskId}（${it.grade}）`;
-  $('sb-sub').textContent = it.title || 'NoviSteps 精進トラックから開いています（コードは自動保存されます）';
-  if (it.url) {
-    $('sb-ext-link').href = it.url;
-    $('sb-ext-link').textContent = 'AtCoder で開く ↗';
-    $('sb-ext-link').hidden = false;
-  } else {
-    $('sb-ext-link').hidden = true;
-  }
-  $('sb-code').value = it.code || DEFAULT_SB_CODE;
-  syncSbGutter();
-  renderTrackTable();
+  if (it.url) { $('sb-ext-link').href = it.url; $('sb-ext-link').hidden = false; } else { $('sb-ext-link').hidden = true; }
+  $('sb-code').value = it.code || DEFAULT_SB_CODE; syncSbGutter(); renderTrackTable();
 }
 
 async function runSandbox() {
-  $('sb-run').disabled = true;
-  $('sb-verdict').className = 'badge st-wa';
-  $('sb-verdict').textContent = '実行中…';
+  $('sb-run').disabled = true; $('sb-verdict').className = 'badge st-wa'; $('sb-verdict').textContent = '実行中…';
   try {
     const res = await runPython($('sb-code').value, $('sb-stdin').value);
     const exp = $('sb-expected').value.trim();
-    if (!res.ok) {
-      $('sb-verdict').className = 'badge st-re';
-      $('sb-verdict').textContent = `RE (${res.ms} ms)`;
-      $('sb-output').textContent = res.stderr || res.stdout || '(エラー)';
-    } else if (exp) {
+    if (!res.ok) { $('sb-verdict').className = 'badge st-re'; $('sb-verdict').textContent = `RE (${res.ms}ms)`; $('sb-output').textContent = res.stderr || '(エラー)'; }
+    else if (exp) {
       const ok = normOut(res.stdout) === normOut(exp);
       $('sb-verdict').className = ok ? 'badge st-ac' : 'badge st-wa';
-      $('sb-verdict').textContent = (ok ? 'AC ✓' : 'WA ✗') + ` (${res.ms} ms)`;
-      $('sb-output').textContent = res.stdout || '(空出力)';
+      $('sb-verdict').textContent = (ok ? 'AC ✓' : 'WA ✗') + ` (${res.ms}ms)`;
+      $('sb-output').textContent = res.stdout || '(空)';
       if (ok) recordActivity(1);
     } else {
-      $('sb-verdict').className = 'badge st-ac';
-      $('sb-verdict').textContent = `完了 (${res.ms} ms)`;
-      $('sb-output').textContent = (res.stdout || '(空出力)') + (res.stderr ? '\n[stderr]\n' + res.stderr : '');
+      $('sb-verdict').className = 'badge st-ac'; $('sb-verdict').textContent = `${res.ms}ms`;
+      $('sb-output').textContent = (res.stdout || '(空)') + (res.stderr ? '\n[stderr]\n' + res.stderr : '');
     }
-  } catch (err) {
-    $('sb-verdict').className = 'badge st-re';
-    $('sb-verdict').textContent = '起動エラー';
-    $('sb-output').textContent = err.message || String(err);
-  } finally {
-    $('sb-run').disabled = false;
-  }
+  } catch (err) { $('sb-verdict').className = 'badge st-re'; $('sb-verdict').textContent = 'エラー'; $('sb-output').textContent = err.message || String(err); }
+  finally { $('sb-run').disabled = false; }
 }
-
 $('sb-run').addEventListener('click', runSandbox);
 $('sb-submit-copy').addEventListener('click', async () => {
-  const expanded = expandForAtCoder($('sb-code').value);
-  await navigator.clipboard.writeText(expanded);
-  toast('cplib を展開した AtCoder 提出用コードをコピーしました');
+  await navigator.clipboard.writeText(expandForAtCoder($('sb-code').value));
+  toast('cplib を展開した提出用コードをコピーしました');
 });
 
 $('btn-sync-ac').addEventListener('click', async () => {
-  const uid = $('atcoder-id').value.trim();
-  if (!uid) { toast('AtCoder ID を入力してください'); return; }
-  ATCODER_ID = uid;
-  try { localStorage.setItem('cplib-atcoder-id', uid); } catch (e) {}
-  $('ac-sync-status').textContent = 'AtCoder Problems API から取得中…';
-  $('btn-sync-ac').disabled = true;
+  const uid = $('atcoder-id').value.trim(); if (!uid) return;
+  ATCODER_ID = uid; try { localStorage.setItem('cplib-atcoder-id', uid); } catch (e) {}
+  $('ac-sync-status').textContent = '取得中…'; $('btn-sync-ac').disabled = true;
   try {
-    const ac = new Set();
-    let from = 0;
+    const ac = new Set(); let from = 0;
     for (let page = 0; page < 8; page++) {
       const r = await fetch(`https://kenkoooo.com/atcoder/atcoder-api/v3/user/submissions?user=${encodeURIComponent(uid)}&from_second=${from}`);
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const arr = await r.json();
-      if (!Array.isArray(arr) || !arr.length) break;
+      if (!r.ok) throw new Error();
+      const arr = await r.json(); if (!Array.isArray(arr) || !arr.length) break;
       for (const s of arr) if (s.result === 'AC' && s.problem_id) ac.add(s.problem_id);
-      const lastSec = arr[arr.length - 1].epoch_second;
-      if (arr.length < 500 || lastSec < from) break;
-      from = lastSec + 1;
+      const last = arr[arr.length - 1].epoch_second;
+      if (arr.length < 500 || last < from) break;
+      from = last + 1;
     }
-    AC_SET = ac;
-    try { localStorage.setItem('cplib-atcoder-ac', JSON.stringify([...AC_SET])); } catch (e) {}
-    let updated = 0;
-    for (const it of NOVI_TRACK) {
-      if (AC_SET.has(it.taskId) && it.status !== 'ac' && it.status !== 'ac_with_editorial') {
-        it.status = 'ac'; updated++;
-      }
-    }
-    if (updated) saveNoviTrack();
-    renderTrackTable();
-    $('ac-sync-status').textContent = `${uid}: AC 済み ${AC_SET.size} 問を取得しました` + (updated ? `（${updated} 件を AC に更新）` : '');
-    toast(`AtCoder AC ${AC_SET.size} 問を同期しました`);
-  } catch (err) {
-    $('ac-sync-status').textContent = '取得に失敗しました（ID の確認、または少し時間をおいて再試行してください）';
-  } finally {
-    $('btn-sync-ac').disabled = false;
-  }
+    AC_SET = ac; try { localStorage.setItem('cplib-atcoder-ac', JSON.stringify([...AC_SET])); } catch (e) {}
+    for (const it of NOVI_TRACK) if (AC_SET.has(it.taskId) && it.status !== 'ac' && it.status !== 'ac_with_editorial') it.status = 'ac';
+    saveNoviTrack(); renderTrackTable();
+    $('ac-sync-status').textContent = `${uid}: AC ${AC_SET.size} 問を取得しました`;
+    toast(`AC ${AC_SET.size} 問を同期しました`);
+  } catch (e) { $('ac-sync-status').textContent = '取得に失敗しました'; }
+  finally { $('btn-sync-ac').disabled = false; }
 });
 
 // ============================================================
-// TAB 3: LIBRARY QUIZ
+// TAB 3: QUIZ
 // ============================================================
 const quizState = { ok: 0, total: 0, streak: 0, cur: null, answered: false };
 const QUIZ_MODS = [...new Map(LIB.map(x => [x.m, x.l])).entries()];
-$('quiz-mod').innerHTML = `<option value="">全分野（${LIB.length}件）</option>` +
-  QUIZ_MODS.map(([m, l]) => `<option value="${esc(m)}">${esc(l)} (${esc(m)})</option>`).join('');
+$('quiz-mod').innerHTML = `<option value="">全分野 (${LIB.length})</option>` + QUIZ_MODS.map(([m, l]) => `<option value="${esc(m)}">${esc(l)}</option>`).join('');
 
 function nextQuiz() {
   const mod = $('quiz-mod').value;
   const pool = LIB.filter(x => (!mod || x.m === mod) && x.d);
-  if (pool.length < 4) {
-    $('quiz-body').innerHTML = '<p style="color:var(--mute)">この分野は4件未満なので「全分野」を選んでください。</p>';
-    return;
-  }
+  if (pool.length < 4) { $('quiz-body').innerHTML = '<p style="color:var(--mute)">全分野を選んでください。</p>'; return; }
   const ans = pool[Math.floor(Math.random() * pool.length)];
-  const others = LIB.filter(x => x.n !== ans.n).sort(() => Math.random() - 0.5).slice(0, 3);
-  const opts = [ans, ...others].sort(() => Math.random() - 0.5);
-  quizState.cur = { ans, opts };
-  quizState.answered = false;
+  const opts = [ans, ...LIB.filter(x => x.n !== ans.n).sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
+  quizState.cur = { ans, opts }; quizState.answered = false;
   renderQuiz();
 }
-
 function renderQuiz() {
   const { ans, opts } = quizState.cur;
-  $('quiz-score').textContent = `正解 ${quizState.ok} / ${quizState.total}（連続 ${quizState.streak}）`;
+  $('quiz-score').textContent = `${quizState.ok} / ${quizState.total}（連続 ${quizState.streak}）`;
   $('quiz-body').innerHTML =
-    `<div style="display:flex;gap:8px;flex-wrap:wrap">` +
-      `<span class="badge grade-badge">分野: ${esc(ans.l)}</span>` +
-      (ans.o ? `<span class="badge" style="background:var(--brand-soft);color:var(--brand-ink)">計算量: ${esc(ans.o)}</span>` : '') +
-    `</div>` +
-    `<p class="quiz-q">「${esc(ans.d)}」に該当する cplib の関数・クラスはどれ？</p>` +
-    `<div class="quiz-opts">` +
-      opts.map(o => `<button type="button" class="quiz-opt" data-qopt="${esc(o.n)}"><div class="mono" style="font-weight:700;font-size:15px">${esc(o.n)}</div><div style="font-size:12.5px;color:var(--mute);margin-top:2px">cplib.${esc(o.m)}</div></button>`).join('') +
-    `</div>` +
-    `<div id="quiz-feedback" style="margin-top:16px"></div>`;
+    `<div style="display:flex;gap:6px"><span class="badge grade-badge">${esc(ans.l)}</span>` +
+    (ans.o ? `<span class="badge" style="background:var(--brand-soft);color:var(--brand-ink)">${esc(ans.o)}</span>` : '') + `</div>` +
+    `<p class="quiz-q">「${esc(ans.d)}」に該当する関数・クラスは？</p>` +
+    `<div class="quiz-opts">${opts.map(o => `<button type="button" class="quiz-opt" data-qopt="${esc(o.n)}"><strong class="mono">${esc(o.n)}</strong> <span style="font-size:12px;color:var(--mute);margin-left:6px">cplib.${esc(o.m)}</span></button>`).join('')}</div>` +
+    `<div id="quiz-feedback" style="margin-top:14px"></div>`;
 }
 $('quiz-mod').addEventListener('change', nextQuiz);
 
 // ============================================================
-// cplib REFERENCE & INSERT MODAL
+// cplib MODAL & BACKUP
 // ============================================================
 let insertTarget = 'dojo';
-function openLibModal(target, initialQuery = '') {
-  insertTarget = target;
-  $('lib-modal').hidden = false;
-  $('lib-search').value = initialQuery;
-  renderLibModal(initialQuery);
+function openLibModal(target, q = '') {
+  insertTarget = target; $('lib-modal').hidden = false; $('lib-search').value = q; renderLibModal(q);
   setTimeout(() => $('lib-search').focus(), 40);
 }
 function renderLibModal(q) {
   const k = q.trim().toLowerCase();
-  const hits = LIB.filter(x => !k || x.n.toLowerCase().includes(k) || x.d.toLowerCase().includes(k) || x.k.toLowerCase().includes(k) || x.m.toLowerCase().includes(k)).slice(0, 14);
+  const hits = LIB.filter(x => !k || x.n.toLowerCase().includes(k) || x.d.toLowerCase().includes(k) || x.k.toLowerCase().includes(k) || x.m.toLowerCase().includes(k)).slice(0, 12);
   $('lib-results').innerHTML = hits.length ? hits.map(x =>
-    `<div style="border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface-soft)">` +
+    `<div style="border:1px solid var(--line);border-radius:11px;padding:11px;background:var(--surface-soft)">` +
       `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">` +
-        `<div><strong class="mono" style="font-size:14.5px">${esc(x.n)}</strong> <span style="font-size:12px;color:var(--mute)">cplib.${esc(x.m)} · ${esc(x.o)}</span></div>` +
-        `<div style="display:flex;gap:6px">` +
-          (!x.memo ? `<button type="button" class="btn pri sm" data-ins-imp="${esc(x.m)}::${esc(x.n)}">import を挿入</button>` : '') +
-          `<button type="button" class="btn sec sm" data-ins-src="${esc(x.n)}">コード本体を挿入</button>` +
-        `</div>` +
+        `<div><strong class="mono">${esc(x.n)}</strong> <span style="font-size:11.5px;color:var(--mute)">cplib.${esc(x.m)} · ${esc(x.o)}</span></div>` +
+        `<div style="display:flex;gap:6px">${!x.memo ? `<button type="button" class="btn pri sm" data-ins-imp="${esc(x.m)}::${esc(x.n)}">import挿入</button>` : ''}<button type="button" class="btn sec sm" data-ins-src="${esc(x.n)}">本体挿入</button></div>` +
       `</div>` +
-      `<div style="font-size:12.5px;color:var(--ink-2);margin:4px 0 6px">${esc(x.d)}</div>` +
-      `<div class="mono" style="font-size:12px;color:var(--brand-ink)">${esc(x.s)}</div>` +
+      `<div style="font-size:12.5px;color:var(--ink-2);margin:4px 0">${esc(x.d)}</div>` +
+      `<div class="mono" style="font-size:11.5px;color:var(--brand-ink)">${esc(x.s)}</div>` +
       (hits.length === 1 ? `<pre style="margin-top:8px"><code>${esc((x.imp.length ? x.imp.join('\n') + '\n\n' : '') + x.src)}</code></pre>` : '') +
     `</div>`
-  ).join('') : '<p style="color:var(--mute);font-size:13px">見つかりませんでした。</p>';
+  ).join('') : '<p style="color:var(--mute);font-size:13px">該当なし</p>';
 }
 $('lib-search').addEventListener('input', e => renderLibModal(e.target.value));
 $('lib-modal-close').addEventListener('click', () => { $('lib-modal').hidden = true; });
 $('btn-insert-lib').addEventListener('click', () => openLibModal('dojo', ''));
 $('sb-insert-lib').addEventListener('click', () => openLibModal('sb', ''));
 
-// Backup Modal
-$('btn-backup').addEventListener('click', () => { $('backup-modal').hidden = false; });
-$('backup-close').addEventListener('click', () => { $('backup-modal').hidden = true; });
 $('do-export').addEventListener('click', () => {
-  const payload = {
-    app: 'cplib-practice-v1',
-    exportedAt: new Date().toISOString(),
-    curGrade: CUR_GRADE,
-    dojoStatus: DOJO_STATUS,
-    dojoUpdated: DOJO_UPDATED,
-    dojoCodes: DOJO_CODES,
-    dojoNotes: DOJO_NOTES,
-    activityLog: ACTIVITY_LOG,
-    noviTrack: NOVI_TRACK,
-    atcoderId: ATCODER_ID,
-    searchMemo: JSON.parse(localStorage.getItem('cplib-memo') || '{}'),
-    searchNotes: JSON.parse(localStorage.getItem('cplib-notes') || '[]')
-  };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'sylow-practice-backup-' + new Date().toISOString().slice(0, 10) + '.json';
-  document.body.appendChild(a); a.click(); a.remove();
+  const payload = { app: 'cplib-practice-v1', exportedAt: new Date().toISOString(), curGrade: CUR_GRADE, dojoStatus: DOJO_STATUS, dojoUpdated: DOJO_UPDATED, dojoCodes: DOJO_CODES, dojoNotes: DOJO_NOTES, activityLog: ACTIVITY_LOG, noviTrack: NOVI_TRACK, atcoderId: ATCODER_ID, searchMemo: JSON.parse(localStorage.getItem('cplib-memo') || '{}'), searchNotes: JSON.parse(localStorage.getItem('cplib-notes') || '[]') };
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+  a.download = 'sylow-practice-backup-' + todayKey() + '.json'; document.body.appendChild(a); a.click(); a.remove();
   toast('バックアップ JSON を書き出しました');
 });
 $('do-import').addEventListener('click', () => {
-  const inp = document.createElement('input');
-  inp.type = 'file'; inp.accept = '.json,application/json';
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
   inp.onchange = () => {
     const f = inp.files[0]; if (!f) return;
     f.text().then(t => {
-      const d = JSON.parse(t);
-      if (!d || d.app !== 'cplib-practice-v1') throw new Error();
+      const d = JSON.parse(t); if (!d || d.app !== 'cplib-practice-v1') throw new Error();
       if (d.curGrade) { CUR_GRADE = d.curGrade; localStorage.setItem('cplib-cur-grade', CUR_GRADE); }
-      Object.assign(DOJO_STATUS, d.dojoStatus || {});
-      Object.assign(DOJO_UPDATED, d.dojoUpdated || {});
-      Object.assign(DOJO_CODES, d.dojoCodes || {});
-      Object.assign(DOJO_NOTES, d.dojoNotes || {});
+      Object.assign(DOJO_STATUS, d.dojoStatus || {}); Object.assign(DOJO_UPDATED, d.dojoUpdated || {});
+      Object.assign(DOJO_CODES, d.dojoCodes || {}); Object.assign(DOJO_NOTES, d.dojoNotes || {});
       for (const [k, v] of Object.entries(d.activityLog || {})) ACTIVITY_LOG[k] = Math.max(ACTIVITY_LOG[k] || 0, Number(v) || 0);
-      if (Array.isArray(d.noviTrack)) {
-        const ids = new Set(NOVI_TRACK.map(x => x.id));
-        for (const x of d.noviTrack) if (x && !ids.has(x.id)) NOVI_TRACK.push(x);
-      }
+      if (Array.isArray(d.noviTrack)) { const ids = new Set(NOVI_TRACK.map(x => x.id)); for (const x of d.noviTrack) if (x && !ids.has(x.id)) NOVI_TRACK.push(x); }
       if (d.atcoderId) { ATCODER_ID = d.atcoderId; localStorage.setItem('cplib-atcoder-id', ATCODER_ID); }
       saveDojoStatus(); saveDojoCodes(); saveDojoNotes(); saveActivity(); saveNoviTrack();
       renderHabitBar(); renderDojoList(); renderDojoDetail(); renderNoviHub();
-      $('backup-modal').hidden = true;
-      toast('バックアップを読み込みました');
-    }).catch(() => toast('読み込めませんでした（書き出した JSON を選んでください）'));
+      $('settings-modal').hidden = true; toast('バックアップを読み込みました');
+    }).catch(() => toast('読み込めませんでした'));
   };
   inp.click();
 });
@@ -2294,74 +1709,32 @@ $('do-import').addEventListener('click', () => {
 // Delegated Clicks
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.openProb) {
-    switchTab('dojo');
-    curProbId = b.dataset.openProb;
-    renderDojoList();
-    renderDojoDetail();
-    return;
-  }
-  if (b.dataset.gotoTab) {
-    switchTab(b.dataset.gotoTab);
-    return;
-  }
-  if (b.dataset.pid) {
-    curProbId = b.dataset.pid;
-    renderDojoList();
-    renderDojoDetail();
-    return;
-  }
+  if (b.dataset.openProb) { switchTab('dojo'); curProbId = b.dataset.openProb; renderDojoList(); renderDojoDetail(); return; }
+  if (b.dataset.gotoTab) { switchTab(b.dataset.gotoTab); return; }
+  if (b.dataset.pid) { curProbId = b.dataset.pid; renderDojoList(); renderDojoDetail(); return; }
   if (b.dataset.setSt) {
-    const nextSt = b.dataset.setSt;
-    DOJO_STATUS[curProbId] = nextSt;
-    DOJO_UPDATED[curProbId] = Date.now();
-    saveDojoStatus();
-    if (nextSt === 'ac' || nextSt === 'ac_with_editorial') recordActivity(1);
-    else renderHabitBar();
-    renderDojoList();
-    renderDojoDetailStatusOnly();
-    toast(`ステータスを「${STATUS_META[nextSt].label}」にしました`);
-    return;
+    const s = b.dataset.setSt; DOJO_STATUS[curProbId] = s; DOJO_UPDATED[curProbId] = Date.now(); saveDojoStatus();
+    if (s === 'ac' || s === 'ac_with_editorial') recordActivity(1); else renderHabitBar();
+    renderDojoList(); renderDojoDetailStatusOnly(); toast(`「${STATUS_META[s].label}」にしました`); return;
   }
-  if (b.dataset.inspectFn) {
-    openLibModal('dojo', b.dataset.inspectFn);
-    return;
-  }
-  if (b.id === 'btn-load-sample') {
-    const p = PROBLEMS.find(x => x.id === curProbId);
-    const s = p && (p.tests.find(t => t.sample) || p.tests[0]);
-    if (s) { $('dojo-stdin').value = s.input; toast('サンプル入力をセットしました'); }
-    return;
-  }
+  if (b.dataset.inspectFn) { openLibModal('dojo', b.dataset.inspectFn); return; }
   if (b.id === 'btn-use-sol') {
     const p = PROBLEMS.find(x => x.id === curProbId);
-    if (p) {
-      $('dojo-code').value = p.solution;
-      DOJO_CODES[p.id] = p.solution;
-      saveDojoCodes();
-      syncDojoGutter();
-      toast('解答例をエディタに読み込みました');
-    }
+    if (p) { $('dojo-code').value = p.solution; DOJO_CODES[p.id] = p.solution; saveDojoCodes(); syncDojoGutter(); toast('解答例を読み込みました'); }
     return;
   }
   if (b.dataset.insImp) {
     const [mod, nm] = b.dataset.insImp.split('::');
     const ta = insertTarget === 'sb' ? $('sb-code') : $('dojo-code');
-    ta.value = `from cplib.${mod} import ${nm}\n` + ta.value;
-    ta.dispatchEvent(new Event('input'));
-    $('lib-modal').hidden = true;
-    toast(`${nm} の import を挿入しました`);
-    return;
+    ta.value = `from cplib.${mod} import ${nm}\n` + ta.value; ta.dispatchEvent(new Event('input'));
+    $('lib-modal').hidden = true; toast(`${nm} を挿入しました`); return;
   }
   if (b.dataset.insSrc) {
     const item = LIB.find(x => x.n === b.dataset.insSrc);
     if (item) {
       const ta = insertTarget === 'sb' ? $('sb-code') : $('dojo-code');
-      const block = (item.imp.length ? item.imp.join('\n') + '\n' : '') + item.src + '\n';
-      ta.value = block + '\n' + ta.value;
-      ta.dispatchEvent(new Event('input'));
-      $('lib-modal').hidden = true;
-      toast(`${item.n} のコード本体を挿入しました`);
+      ta.value = (item.imp.length ? item.imp.join('\n') + '\n' : '') + item.src + '\n\n' + ta.value;
+      ta.dispatchEvent(new Event('input')); $('lib-modal').hidden = true; toast(`${item.n} 本体を挿入しました`);
     }
     return;
   }
@@ -2369,27 +1742,16 @@ document.addEventListener('click', e => {
     const it = NOVI_TRACK.find(x => x.id === b.dataset.trCycle);
     if (it) {
       const order = ['ns', 'wa', 'ac_with_editorial', 'ac'];
-      it.status = order[(order.indexOf(it.status || 'ns') + 1) % order.length];
-      saveNoviTrack();
+      it.status = order[(order.indexOf(it.status || 'ns') + 1) % order.length]; saveNoviTrack();
       if (it.status === 'ac' || it.status === 'ac_with_editorial') recordActivity(1);
       renderTrackTable();
     }
     return;
   }
-  if (b.dataset.trOpen) {
-    openTrackInSandbox(b.dataset.trOpen);
-    return;
-  }
-  if (b.dataset.trDel) {
-    NOVI_TRACK = NOVI_TRACK.filter(x => x.id !== b.dataset.trDel);
-    if (activeTrackId === b.dataset.trDel) activeTrackId = null;
-    saveNoviTrack();
-    renderTrackTable();
-    return;
-  }
+  if (b.dataset.trOpen) { openTrackInSandbox(b.dataset.trOpen); return; }
+  if (b.dataset.trDel) { NOVI_TRACK = NOVI_TRACK.filter(x => x.id !== b.dataset.trDel); if (activeTrackId === b.dataset.trDel) activeTrackId = null; saveNoviTrack(); renderTrackTable(); return; }
   if (b.dataset.qopt && !quizState.answered) {
-    quizState.answered = true;
-    quizState.total++;
+    quizState.answered = true; quizState.total++;
     const ok = b.dataset.qopt === quizState.cur.ans.n;
     if (ok) { quizState.ok++; quizState.streak++; recordActivity(1); } else { quizState.streak = 0; }
     document.querySelectorAll('.quiz-opt').forEach(btn => {
@@ -2398,53 +1760,33 @@ document.addEventListener('click', e => {
       else if (btn === b && !ok) btn.classList.add('wrong');
     });
     const a = quizState.cur.ans;
-    $('quiz-score').textContent = `正解 ${quizState.ok} / ${quizState.total}（連続 ${quizState.streak}）`;
+    $('quiz-score').textContent = `${quizState.ok} / ${quizState.total}（連続 ${quizState.streak}）`;
     $('quiz-feedback').innerHTML =
-      `<div style="padding:14px;border-radius:14px;background:var(--surface-soft);border:1px solid var(--line)">` +
-        `<strong style="color:${ok ? 'var(--st-ac-ink)' : 'var(--st-re-ink)'}">${ok ? '🎉 正解！（今日の記録にカウント）' : '惜しい！正解は ' + esc(a.n)}</strong>` +
-        `<div class="mono" style="font-size:13px;margin:6px 0;color:var(--brand-ink)">${esc(a.s)}</div>` +
-        `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">` +
-          `<button type="button" class="btn pri sm" id="quiz-next">次の問題へ →</button>` +
-          `<a class="btn sec sm" href="./index.html#${esc(a.n.replace(/_/g, '-'))}">リファレンスで確認</a>` +
-        `</div>` +
-      `</div>`;
+      `<div style="padding:12px 14px;border-radius:11px;background:var(--surface-soft)">` +
+        `<strong style="color:${ok ? 'var(--st-ac-ink)' : 'var(--st-re-ink)'}">${ok ? '🎉 正解！' : '正解は ' + esc(a.n)}</strong>` +
+        `<div class="mono" style="font-size:12.5px;margin:5px 0;color:var(--brand-ink)">${esc(a.s)}</div>` +
+        `<div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn pri sm" id="quiz-next">次へ →</button>` +
+        `<a class="btn ghost sm" href="./index.html#${esc(a.n.replace(/_/g, '-'))}">詳細を見る</a></div></div>`;
     return;
   }
-  if (b.id === 'quiz-next') {
-    nextQuiz();
-    return;
-  }
+  if (b.id === 'quiz-next') { nextQuiz(); return; }
 });
 
-// Handle deep-link from search page: practice.html#fn=<name>
 function handleHash() {
-  const m = location.hash.match(/fn=([^&]+)/);
-  if (!m) return;
+  const m = location.hash.match(/fn=([^&]+)/); if (!m) return;
   const fn = decodeURIComponent(m[1]);
-  const matchedProb = PROBLEMS.find(p => p.target_fn.includes(fn));
-  if (matchedProb) {
-    switchTab('dojo');
-    curProbId = matchedProb.id;
-    renderDojoList();
-    renderDojoDetail();
-    toast(`${fn} を使う演習問題を開きました`);
-  } else {
+  const mp = PROBLEMS.find(p => p.target_fn.includes(fn));
+  if (mp) { switchTab('dojo'); curProbId = mp.id; renderDojoList(); renderDojoDetail(); toast(`${fn} の演習を開きました`); }
+  else {
     const item = LIB.find(x => x.n === fn);
     if (item) {
-      switchTab('novisteps');
-      activeTrackId = null;
-      $('sb-title').textContent = `${item.n} をお試し実行`;
-      $('sb-sub').textContent = `cplib.${item.m}: ${item.d}`;
-      $('sb-code').value = item.memo
-        ? item.src + '\n'
-        : `from cplib.${item.m} import ${item.n}\n\n# 呼び方: ${item.s}\n# ${item.d}\n\nprint("Ready to test ${item.n}!")\n`;
+      switchTab('novisteps'); activeTrackId = null; $('sb-title').textContent = `${item.n} をお試し`;
+      $('sb-code').value = item.memo ? item.src + '\n' : `from cplib.${item.m} import ${item.n}\n\n# ${item.s}\nprint("Ready!")\n`;
       syncSbGutter();
-      toast(`${item.n} をサンドボックスに読み込みました`);
     }
   }
 }
 
-// Init
 checkLockOnLoad();
 renderHabitBar();
 renderDojoList();

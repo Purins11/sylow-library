@@ -1,7 +1,7 @@
 // cplib 検索 & 練習道場：オフラインでも開けるようにする
 // ページ本体はネット優先（更新がすぐ反映される）、つながらないときは保存した分を出す。
 // Google Fonts は保存した分を先に使い、裏で更新する。
-const CACHE = "cplib-search-v2";
+const CACHE = "cplib-search-v3";
 const CORE = ["./", "./index.html", "./practice.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", e => {
