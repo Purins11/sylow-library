@@ -1,0 +1,883 @@
+[
+  {
+    "id": "rle-consecutive-chars",
+    "title": "連続する同じ文字の最大長（ウォームアップ）",
+    "grade": "6Q",
+    "novisteps_cat": "STRING",
+    "module": "run_length",
+    "target_fn": [
+      "run_length_encode"
+    ],
+    "statement": "英小文字からなる文字列 S が与えられます。同じ文字が連続して現れる部分の最大の長さと、そのときの文字を空白区切りで出力してください（最大長が同じものが複数ある場合は、最も左に現れるものを出力してください）。\n\n【入力】\n1行目に文字列 S（1 ≤ |S| ≤ 2×10^5）",
+    "hint": "`run_length_encode(S)` は連続する文字を `(文字, 個数)` のリストにまとめます。たとえば `'aaabb'` → `[('a', 3), ('b', 2)]` なので、個数が最大の要素を探せば O(|S|) で解けます！",
+    "starter": "import sys\nfrom cplib.run_length import run_length_encode\n\ndef solve():\n    S = sys.stdin.readline().strip()\n    # run_length_encode(S) を使って最大の (個数, 文字) を求める\n    \nsolve()\n",
+    "solution": "import sys\nfrom cplib.run_length import run_length_encode\n\ndef solve():\n    S = sys.stdin.readline().strip()\n    runs = run_length_encode(S)\n    best_ch, best_cnt = max(runs, key=lambda x: x[1])\n    print(best_cnt, best_ch)\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "aaabbccccdd\n",
+        "expected": "4 c"
+      },
+      {
+        "sample": false,
+        "input": "abbcc\n",
+        "expected": "2 b"
+      },
+      {
+        "sample": false,
+        "input": "z\n",
+        "expected": "1 z"
+      }
+    ]
+  },
+  {
+    "id": "prefix-sum-queries",
+    "title": "1次元累積和の区間和クエリ（ウォームアップ）",
+    "grade": "5Q",
+    "novisteps_cat": "DATA_STRUCTURE",
+    "module": "arrays",
+    "target_fn": [
+      "prefix_sums"
+    ],
+    "statement": "長さ N の整数列 A が与えられます。Q 個のクエリ `l r` に対して、半開区間 `[l, r)`（0-indexed）の和 `A[l] + A[l+1] + ... + A[r-1]` を出力してください。\n\n【入力】\n1行目に N Q\n2行目に A_0 ... A_{N-1}\n続く Q 行に `l r`（0 ≤ l < r ≤ N）",
+    "hint": "`s = prefix_sums(A)` を作ると、半開区間 `[l, r)` の和が `s[r] - s[l]` で O(1) で求まります。`sylow-library` の半開区間の感覚を掴む定番ウォームアップです。",
+    "starter": "import sys\nfrom cplib.arrays import prefix_sums\n\ndef solve():\n    input = sys.stdin.readline\n    N, Q = map(int, input().split())\n    A = list(map(int, input().split()))\n    # prefix_sums(A) を使って各クエリに答える\n    \nsolve()\n",
+    "solution": "import sys\nfrom cplib.arrays import prefix_sums\n\ndef solve():\n    input = sys.stdin.readline\n    N, Q = map(int, input().split())\n    A = list(map(int, input().split()))\n    s = prefix_sums(A)\n    out = []\n    for _ in range(Q):\n        l, r = map(int, input().split())\n        out.append(str(s[r] - s[l]))\n    print('\\n'.join(out))\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "5 3\n2 4 1 7 3\n0 3\n1 4\n0 5\n",
+        "expected": "7\n12\n17"
+      },
+      {
+        "sample": false,
+        "input": "4 2\n-5 10 -3 8\n0 2\n1 4\n",
+        "expected": "5\n15"
+      }
+    ]
+  },
+  {
+    "id": "divisors-enumerate",
+    "title": "約数の個数と総和（ウォームアップ）",
+    "grade": "5Q",
+    "novisteps_cat": "NUMBER_THEORY",
+    "module": "divisors",
+    "target_fn": [
+      "divisors"
+    ],
+    "statement": "正整数 N（1 ≤ N ≤ 10^{12}）が与えられます。N の正の約数の個数と、すべての約数の総和を空白区切りで出力してください。\n\n【入力】\n1行目に N",
+    "hint": "`divisors(N)` は O(√N) で N の約数を昇順リストで返します。`len(ds)` と `sum(ds)` を出力するだけ！",
+    "starter": "import sys\nfrom cplib.divisors import divisors\n\ndef solve():\n    N = int(sys.stdin.readline())\n    # divisors(N) を使って個数と総和を出力\n    \nsolve()\n",
+    "solution": "import sys\nfrom cplib.divisors import divisors\n\ndef solve():\n    N = int(sys.stdin.readline())\n    ds = divisors(N)\n    print(len(ds), sum(ds))\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "12\n",
+        "expected": "6 28"
+      },
+      {
+        "sample": false,
+        "input": "1\n",
+        "expected": "1 1"
+      },
+      {
+        "sample": false,
+        "input": "1000000007\n",
+        "expected": "2 1000000008"
+      }
+    ]
+  },
+  {
+    "id": "kadane-max-subarray",
+    "title": "連続部分配列の最大和（Kadane 法）",
+    "grade": "5Q",
+    "novisteps_cat": "DYNAMIC_PROGRAMMING",
+    "module": "arrays",
+    "target_fn": [
+      "max_subarray"
+    ],
+    "statement": "長さ N の整数列 A（負の数も含みます）が与えられます。空でない連続する部分配列を選んだとき、要素の和としてあり得る最大値を出力してください。\n\n【入力】\n1行目に N\n2行目に A_0 ... A_{N-1}",
+    "hint": "`cplib.arrays` の `max_subarray(A)` が O(N) で最大連続部分配列和を返します。全要素が負のケースにも対応しています。",
+    "starter": "import sys\nfrom cplib.arrays import max_subarray\n\ndef solve():\n    input = sys.stdin.readline\n    N = int(input())\n    A = list(map(int, input().split()))\n    # max_subarray(A) を出力\n    \nsolve()\n",
+    "solution": "import sys\nfrom cplib.arrays import max_subarray\n\ndef solve():\n    input = sys.stdin.readline\n    N = int(input())\n    A = list(map(int, input().split()))\n    print(max_subarray(A))\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "9\n-2 1 -3 4 -1 2 1 -5 4\n",
+        "expected": "6"
+      },
+      {
+        "sample": false,
+        "input": "4\n-5 -2 -9 -3\n",
+        "expected": "-2"
+      },
+      {
+        "sample": false,
+        "input": "5\n3 2 -1 4 -2\n",
+        "expected": "8"
+      }
+    ]
+  },
+  {
+    "id": "imos-1d-overlap",
+    "title": "イベントの最大同時開催数（1次元いもす法）",
+    "grade": "5Q",
+    "novisteps_cat": "DATA_STRUCTURE",
+    "module": "cumulative",
+    "target_fn": [
+      "imos_1d"
+    ],
+    "statement": "時刻 0 から T-1 までの間に M 個のイベントが開かれます。イベント i は半開区間 `[L_i, R_i)`（0 ≤ L_i < R_i ≤ T）に開催され、参加者 W_i 人が集まります。すべてのイベントを合計したとき、ある時刻における参加者数の最大値を求めてください。\n\n【入力】\n1行目に T M\n続く M 行に `L_i R_i W_i`",
+    "hint": "`imos_1d(T, adds)` に `adds = [(l, r, w), ...]` を渡すと、各時刻 `0..T-1` の合計人数配列が O(T + M) で返ってきます。あとは `max(...)` を取るだけ！",
+    "starter": "import sys\nfrom cplib.cumulative import imos_1d\n\ndef solve():\n    input = sys.stdin.readline\n    T, M = map(int, input().split())\n    adds = [tuple(map(int, input().split())) for _ in range(M)]\n    # imos_1d を使って最大値を出力\n    \nsolve()\n",
+    "solution": "import sys\nfrom cplib.cumulative import imos_1d\n\ndef solve():\n    input = sys.stdin.readline\n    T, M = map(int, input().split())\n    adds = [tuple(map(int, input().split())) for _ in range(M)]\n    print(max(imos_1d(T, adds)))\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "10 3\n1 5 3\n3 8 4\n4 6 2\n",
+        "expected": "9"
+      },
+      {
+        "sample": false,
+        "input": "6 2\n0 3 5\n3 6 5\n",
+        "expected": "5"
+      },
+      {
+        "sample": false,
+        "input": "5 1\n0 5 10\n",
+        "expected": "10"
+      }
+    ]
+  },
+  {
+    "id": "sieve-prime-count",
+    "title": "N 以下の素数の個数と最大素数（篩）",
+    "grade": "4Q",
+    "novisteps_cat": "NUMBER_THEORY",
+    "module": "numbers",
+    "target_fn": [
+      "sieve"
+    ],
+    "statement": "整数 N（2 ≤ N ≤ 10^6）が与えられます。N 以下の素数の個数と、N 以下の最大の素数を空白区切りで出力してください。\n\n【入力】\n1行目に N",
+    "hint": "⚠️ `sieve(n)` は **n 未満** の素数を返します！「N 以下」を求めたいときは `sieve(N + 1)` を呼ぶのがポイントです。",
+    "starter": "import sys\nfrom cplib.numbers import sieve\n\ndef solve():\n    N = int(sys.stdin.readline())\n    # sieve は「未満」なので引数に注意！\n    \nsolve()\n",
+    "solution": "import sys\nfrom cplib.numbers import sieve\n\ndef solve():\n    N = int(sys.stdin.readline())\n    ps = sieve(N + 1)\n    print(len(ps), ps[-1])\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "10\n",
+        "expected": "4 7"
+      },
+      {
+        "sample": false,
+        "input": "2\n",
+        "expected": "1 2"
+      },
+      {
+        "sample": false,
+        "input": "100\n",
+        "expected": "25 97"
+      },
+      {
+        "sample": false,
+        "input": "17\n",
+        "expected": "7 17"
+      }
+    ]
+  },
+  {
+    "id": "factorize-divisors-count",
+    "title": "素因数分解と素因数の個数（factorize）",
+    "grade": "4Q",
+    "novisteps_cat": "NUMBER_THEORY",
+    "module": "numbers",
+    "target_fn": [
+      "factorize"
+    ],
+    "statement": "整数 N（2 ≤ N ≤ 10^{12}）を素因数分解し、異なる素因数の種類数と、すべての素因数の指数の和（素因数分解したときの個数の合計）を空白区切りで出力してください。\n\n例：12 = 2^2 × 3^1 なので、種類数は 2、指数の和は 2 + 1 = 3 です。\n\n【入力】\n1行目に N",
+    "hint": "`factorize(N)` は `{素数: 指数}` の辞書を返します。種類数は `len(f)`、指数の和は `sum(f.values())` です。",
+    "starter": "import sys\nfrom cplib.numbers import factorize\n\ndef solve():\n    N = int(sys.stdin.readline())\n    # factorize(N) の辞書から種類数と指数の和を出力\n    \nsolve()\n",
+    "solution": "import sys\nfrom cplib.numbers import factorize\n\ndef solve():\n    N = int(sys.stdin.readline())\n    f = factorize(N)\n    print(len(f), sum(f.values()))\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "12\n",
+        "expected": "2 3"
+      },
+      {
+        "sample": false,
+        "input": "360\n",
+        "expected": "3 6"
+      },
+      {
+        "sample": false,
+        "input": "998244353\n",
+        "expected": "1 1"
+      }
+    ]
+  },
+  {
+    "id": "graph-bfs-shortest",
+    "title": "無向グラフの最短距離（BFS）",
+    "grade": "4Q",
+    "novisteps_cat": "GRAPH",
+    "module": "graphs",
+    "target_fn": [
+      "bfs"
+    ],
+    "statement": "0 から N-1 の頂点と M 本の無向辺からなるグラフが与えられます。頂点 0 から各頂点 0, 1, ..., N-1 までの最短距離（辺の本数）を空白区切りで出力してください。到達できない頂点は `-1` としてください。\n\n【入力】\n1行目に N M\n続く M 行に無向辺 `u v`",
+    "hint": "`dist, parent = bfs(graph, 0)` はタプル `(距離リスト, 親リスト)` を返します。届かない頂点は自動で `-1` になります。",
+    "starter": "import sys\nfrom cplib.graphs import bfs\n\ndef solve():\n    input = sys.stdin.readline\n    N, M = map(int, input().split())\n    g = [[] for _ in range(N)]\n    for _ in range(M):\n        u, v = map(int, input().split())\n        g[u].append(v)\n        g[v].append(u)\n    # bfs(g, 0) で距離リストを取得して出力\n    \nsolve()\n",
+    "solution": "import sys\nfrom cplib.graphs import bfs\n\ndef solve():\n    input = sys.stdin.readline\n    N, M = map(int, input().split())\n    g = [[] for _ in range(N)]\n    for _ in range(M):\n        u, v = map(int, input().split())\n        g[u].append(v)\n        g[v].append(u)\n    dist, _ = bfs(g, 0)\n    print(' '.join(map(str, dist)))\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "5 4\n0 1\n0 2\n1 3\n2 3\n",
+        "expected": "0 1 1 2 -1"
+      },
+      {
+        "sample": false,
+        "input": "4 3\n0 1\n1 2\n2 3\n",
+        "expected": "0 1 2 3"
+      }
+    ]
+  },
+  {
+    "id": "compress-rank-array",
+    "title": "配列の座標圧縮（0始まり順位づけ）",
+    "grade": "4Q",
+    "novisteps_cat": "DATA_STRUCTURE",
+    "module": "compress",
+    "target_fn": [
+      "compress"
+    ],
+    "statement": "長さ N の整数列 A（要素は最大 10^9、重複あり）が与えられます。A の各要素を「小さい方から何番目の値か（0始まり、同じ値は同じ順位）」に置き換えた数列を空白区切りで出力してください。\n\n【入力】\n1行目に N\n2行目に A_0 ... A_{N-1}",
+    "hint": "`ranks, vals = compress(A)` の1つ目の戻り値 `ranks` がまさに 0 始まりの座標圧縮結果です！",
+    "starter": "import sys\nfrom cplib.compress import compress\n\ndef solve():\n    input = sys.stdin.readline\n    N = int(input())\n    A = list(map(int, input().split()))\n    # compress(A) で順位に変換して出力\n    \nsolve()\n",
+    "solution": "import sys\nfrom cplib.compress import compress\n\ndef solve():\n    input = sys.stdin.readline\n    N = int(input())\n    A = list(map(int, input().split()))\n    ranks, _ = compress(A)\n    print(' '.join(map(str, ranks)))\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "5\n100 5 100 -3 42\n",
+        "expected": "3 1 3 0 2"
+      },
+      {
+        "sample": false,
+        "input": "4\n7 7 7 7\n",
+        "expected": "0 0 0 0"
+      }
+    ]
+  },
+  {
+    "id": "union-find-friends",
+    "title": "連結判定とグループサイズ",
+    "grade": "4Q",
+    "novisteps_cat": "DATA_STRUCTURE",
+    "module": "basics",
+    "target_fn": [
+      "UnionFind"
+    ],
+    "statement": "0 から N-1 の番号がついた N 人のユーザーがいます。Q 個のクエリが与えられるので順に処理してください。\n\n- `1 u v` : ユーザー u と v を友達にする（同じグループに統合する）\n- `2 u v` : u と v が同じグループなら `Yes`、そうでなければ `No` を出力\n- `3 u` : u が属するグループの人数を出力\n\n【入力】\n1行目に N Q。続く Q 行に各クエリが与えられます。",
+    "hint": "`cplib.basics` の `UnionFind(n)` を使います。`uf.union(u, v)` で統合、`uf.find(u) == uf.find(v)` で連結判定、`uf.size[uf.find(u)]` でグループサイズを O(α(N)) で取得できます。",
+    "starter": "import sys\nfrom cplib.basics import UnionFind\n\ndef solve():\n    input = sys.stdin.readline\n    N, Q = map(int, input().split())\n    uf = UnionFind(N)\n    out = []\n    for _ in range(Q):\n        q = list(map(int, input().split()))\n        # ここに処理を書いてください\n        \n    print('\\n'.join(out))\n\nsolve()\n",
+    "solution": "import sys\nfrom cplib.basics import UnionFind\n\ndef solve():\n    input = sys.stdin.readline\n    N, Q = map(int, input().split())\n    uf = UnionFind(N)\n    out = []\n    for _ in range(Q):\n        q = list(map(int, input().split()))\n        if q[0] == 1:\n            uf.union(q[1], q[2])\n        elif q[0] == 2:\n            out.append('Yes' if uf.find(q[1]) == uf.find(q[2]) else 'No')\n        else:\n            out.append(str(uf.size[uf.find(q[1])]))\n    print('\\n'.join(out))\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "5 6\n1 0 1\n1 1 2\n2 0 2\n2 0 3\n3 1\n3 4\n",
+        "expected": "Yes\nNo\n3\n1"
+      },
+      {
+        "sample": false,
+        "input": "4 5\n1 0 1\n1 2 3\n1 1 3\n2 0 2\n3 3\n",
+        "expected": "Yes\n4"
+      },
+      {
+        "sample": false,
+        "input": "3 3\n1 0 0\n3 0\n2 0 1\n",
+        "expected": "1\nNo"
+      }
+    ]
+  },
+  {
+    "id": "grid-maze-bfs",
+    "title": "迷路の最短手数（グリッド BFS）",
+    "grade": "4Q",
+    "novisteps_cat": "GRAPH",
+    "module": "graphs",
+    "target_fn": [
+      "grid_bfs"
+    ],
+    "statement": "H 行 W 列の迷路が与えられます。`.` は通路、`#` は壁、`S` はスタート、`G` はゴールです。上下左右に1マスずつ移動して S から G に到達するための最小手数を出力してください。到達できない場合は `-1` を出力してください。\n\n【入力】\n1行目に H W\n続く H 行に長さ W の文字列",
+    "hint": "`grid_bfs(grid, start, wall='#')` は各マスへの最短距離の2次元リストを返します（届かないマスは `-1`）。`S` と `G` の座標を探してから呼び出しましょう。",
+    "starter": "import sys\nfrom cplib.graphs import grid_bfs\n\ndef solve():\n    input = sys.stdin.readline\n    H, W = map(int, input().split())\n    grid = [input().strip() for _ in range(H)]\n    # S と G を見つけて grid_bfs を呼ぶ\n    \nsolve()\n",
+    "solution": "import sys\nfrom cplib.graphs import grid_bfs\n\ndef solve():\n    input = sys.stdin.readline\n    H, W = map(int, input().split())\n    grid = [input().strip() for _ in range(H)]\n    s = g = None\n    for r in range(H):\n        for c in range(W):\n            if grid[r][c] == 'S': s = (r, c)\n            elif grid[r][c] == 'G': g = (r, c)\n    dist = grid_bfs(grid, s, wall='#')\n    print(dist[g[0]][g[1]])\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "3 4\nS..#\n.#..\n..#G\n",
+        "expected": "5"
+      },
+      {
+        "sample": false,
+        "input": "3 3\nS#.\n###\n..G\n",
+        "expected": "-1"
+      },
+      {
+        "sample": false,
+        "input": "4 5\nS.#..\n..#.#\n#...#\n###.G\n",
+        "expected": "7"
+      }
+    ]
+  },
+  {
+    "id": "sliding-window-min",
+    "title": "長さ K のスライド最小値・最大値の差",
+    "grade": "3Q",
+    "novisteps_cat": "DATA_STRUCTURE",
+    "module": "sliding_window",
+    "target_fn": [
+      "sliding_min",
+      "sliding_max"
+    ],
+    "statement": "長さ N の整数列 A と整数 K が与えられます。長さ K の連続する部分列（全部で N - K + 1 個）それぞれについて、「その区間内の最大値 − 最小値」を求め、左から順に空白区切りで出力してください。\n\n【入力】\n1行目に N K\n2行目に A_0 ... A_{N-1}",
+    "hint": "`sliding_min(A, K)` と `sliding_max(A, K)` がそれぞれ O(N) で長さ `N - K + 1` のリストを返します。`zip` で差を取れば O(N) で完結します。",
+    "starter": "import sys\nfrom cplib.sliding_window import sliding_min, sliding_max\n\ndef solve():\n    input = sys.stdin.readline\n    N, K = map(int, input().split())\n    A = list(map(int, input().split()))\n    # sliding_min と sliding_max で各窓の (max - min) を求める\n    \nsolve()\n",
+    "solution": "import sys\nfrom cplib.sliding_window import sliding_min, sliding_max\n\ndef solve():\n    input = sys.stdin.readline\n    N, K = map(int, input().split())\n    A = list(map(int, input().split()))\n    mn = sliding_min(A, K)\n    mx = sliding_max(A, K)\n    print(' '.join(str(b - a) for a, b in zip(mn, mx)))\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "6 3\n1 5 2 8 3 4\n",
+        "expected": "4 6 6 5"
+      },
+      {
+        "sample": false,
+        "input": "4 1\n10 20 30 40\n",
+        "expected": "0 0 0 0"
+      },
+      {
+        "sample": false,
+        "input": "5 5\n-3 4 1 9 2\n",
+        "expected": "12"
+      }
+    ]
+  },
+  {
+    "id": "binary-search-factory",
+    "title": "最小生産時間（答えで二分探索）",
+    "grade": "3Q",
+    "novisteps_cat": "SEARCH_SIMULATION",
+    "module": "basics",
+    "target_fn": [
+      "first_true"
+    ],
+    "statement": "N 台の機械があります。機械 i は A_i 秒ごとに製品を 1 個作ります。すべての機械を同時に動かしたとき、合計で K 個以上の製品を作るのに必要な最小の秒数 T を求めてください。\n\n【入力】\n1行目に N K\n2行目に A_1 A_2 ... A_N（1 ≤ A_i ≤ 10^9, 1 ≤ K ≤ 10^9）",
+    "hint": "「T 秒で K 個以上作れるか？」は単調なので `first_true(lo, hi, ok)` がそのまま使えます。上限 hi は `min(A) * K + 1` とすれば十分です。",
+    "starter": "import sys\nfrom cplib.basics import first_true\n\ndef solve():\n    input = sys.stdin.readline\n    N, K = map(int, input().split())\n    A = list(map(int, input().split()))\n    # ok(t) が True になる最小の t を first_true で求める\n    \nsolve()\n",
+    "solution": "import sys\nfrom cplib.basics import first_true\n\ndef solve():\n    input = sys.stdin.readline\n    N, K = map(int, input().split())\n    A = list(map(int, input().split()))\n    ans = first_true(0, min(A) * K + 1, lambda t: sum(t // a for a in A) >= K)\n    print(ans)\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "3 7\n3 2 5\n",
+        "expected": "8"
+      },
+      {
+        "sample": false,
+        "input": "1 1000000000\n1000000000\n",
+        "expected": "1000000000000000000"
+      },
+      {
+        "sample": false,
+        "input": "4 10\n1 2 3 4\n",
+        "expected": "6"
+      }
+    ]
+  },
+  {
+    "id": "prefix2d-rect-sum",
+    "title": "2次元グリッドの長方形和クエリ",
+    "grade": "3Q",
+    "novisteps_cat": "DATA_STRUCTURE",
+    "module": "cumulative",
+    "target_fn": [
+      "PrefixSum2D"
+    ],
+    "statement": "H 行 W 列の整数グリッド A が与えられます。Q 個のクエリ `r1 c1 r2 c2`（0-indexed、半開区間 `[r1, r2) × [c1, c2)`）に対して、その長方形領域内の要素の和を答えてください。\n\n【入力】\n1行目に H W Q\n続く H 行に各行 W 個の整数\n続く Q 行に `r1 c1 r2 c2`",
+    "hint": "`PrefixSum2D(grid).sum(r1, c1, r2, c2)` は半開区間 `[r1, r2) × [c1, c2)` の和をそのまま O(1) で返します。",
+    "starter": "import sys\nfrom cplib.cumulative import PrefixSum2D\n\ndef solve():\n    input = sys.stdin.readline\n    H, W, Q = map(int, input().split())\n    grid = [list(map(int, input().split())) for _ in range(H)]\n    # PrefixSum2D を構築してクエリに答える\n    \nsolve()\n",
+    "solution": "import sys\nfrom cplib.cumulative import PrefixSum2D\n\ndef solve():\n    input = sys.stdin.readline\n    H, W, Q = map(int, input().split())\n    grid = [list(map(int, input().split())) for _ in range(H)]\n    ps = PrefixSum2D(grid)\n    out = []\n    for _ in range(Q):\n        r1, c1, r2, c2 = map(int, input().split())\n        out.append(str(ps.sum(r1, c1, r2, c2)))\n    print('\\n'.join(out))\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "3 3 3\n1 2 3\n4 5 6\n7 8 9\n0 0 2 2\n1 1 3 3\n0 2 3 3\n",
+        "expected": "12\n28\n18"
+      },
+      {
+        "sample": false,
+        "input": "2 4 2\n-1 5 2 -3\n4 0 -2 7\n0 0 2 4\n0 1 2 3\n",
+        "expected": "12\n5"
+      }
+    ]
+  },
+  {
+    "id": "interval-scheduling",
+    "title": "会議室の最大予約数（区間スケジューリング）",
+    "grade": "3Q",
+    "novisteps_cat": "OPTIMIZATION",
+    "module": "intervals",
+    "target_fn": [
+      "max_disjoint_intervals"
+    ],
+    "statement": "1つの会議室に対して N 件の予約希望があります。i 番目の希望は時刻 L_i から時刻 R_i まで（半開区間 `[L_i, R_i)`）です。時間帯が重ならないように最大で何件の予約を入れられますか？（端点がちょうど一致する `[1, 3)` と `[3, 5)` は重ならないものとします）\n\n【入力】\n1行目に N\n続く N 行に `L_i R_i`",
+    "hint": "`max_disjoint_intervals(intervals)` は半開区間 `(l, r)` のリストから重ならない最大個数の区間リストを返します。`len(...)` を出力しましょう。",
+    "starter": "import sys\nfrom cplib.intervals import max_disjoint_intervals\n\ndef solve():\n    input = sys.stdin.readline\n    N = int(input())\n    intervals = [tuple(map(int, input().split())) for _ in range(N)]\n    # max_disjoint_intervals を使って最大件数を出力\n    \nsolve()\n",
+    "solution": "import sys\nfrom cplib.intervals import max_disjoint_intervals\n\ndef solve():\n    input = sys.stdin.readline\n    N = int(input())\n    intervals = [tuple(map(int, input().split())) for _ in range(N)]\n    print(len(max_disjoint_intervals(intervals)))\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "5\n1 4\n2 3\n3 5\n5 7\n4 8\n",
+        "expected": "3"
+      },
+      {
+        "sample": false,
+        "input": "4\n0 10\n1 2\n2 3\n3 4\n",
+        "expected": "3"
+      },
+      {
+        "sample": false,
+        "input": "3\n1 5\n2 6\n3 7\n",
+        "expected": "1"
+      }
+    ]
+  },
+  {
+    "id": "fenwick-range-sum",
+    "title": "1点加算・区間和クエリ（Fenwick 木）",
+    "grade": "2Q",
+    "novisteps_cat": "DATA_STRUCTURE",
+    "module": "arrays",
+    "target_fn": [
+      "Fenwick"
+    ],
+    "statement": "長さ N の数列 A（初期値はすべて 0）があります。Q 個のクエリを順に処理してください。\n\n- `1 i x` : A[i] に x を足す（i は **0-indexed**）\n- `2 l r` : 半開区間 `[l, r)`（0-indexed）の和 `A[l] + ... + A[r-1]` を出力\n\n【入力】\n1行目に N Q\n続く Q 行にクエリ",
+    "hint": "⚠️ `cplib.arrays.Fenwick(n)` は **1-indexed** です！0-indexed の位置 `i` への加算は `bit.add(i + 1, x)`、半開区間 `[l, r)` の和は `bit.range_sum(l + 1, r)`（閉区間 `[l+1, r]` に対応）になります。この添字変換を体で覚える練習です！",
+    "starter": "import sys\nfrom cplib.arrays import Fenwick\n\ndef solve():\n    input = sys.stdin.readline\n    N, Q = map(int, input().split())\n    bit = Fenwick(N)\n    out = []\n    for _ in range(Q):\n        t, a, b = map(int, input().split())\n        # Fenwick は 1始まりなので添字に注意！\n        \n    print('\\n'.join(out))\n\nsolve()\n",
+    "solution": "import sys\nfrom cplib.arrays import Fenwick\n\ndef solve():\n    input = sys.stdin.readline\n    N, Q = map(int, input().split())\n    bit = Fenwick(N)\n    out = []\n    for _ in range(Q):\n        t, a, b = map(int, input().split())\n        if t == 1:\n            bit.add(a + 1, b)\n        else:\n            out.append(str(bit.range_sum(a + 1, b)))\n    print('\\n'.join(out))\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "5 6\n1 0 3\n1 2 5\n1 4 7\n2 0 3\n2 1 5\n2 0 5\n",
+        "expected": "8\n12\n15"
+      },
+      {
+        "sample": false,
+        "input": "4 5\n1 3 -4\n1 1 10\n2 1 4\n1 3 4\n2 0 4\n",
+        "expected": "6\n10"
+      }
+    ]
+  },
+  {
+    "id": "segtree-range-min",
+    "title": "1点更新・区間最小値クエリ（SegTreeMin）",
+    "grade": "2Q",
+    "novisteps_cat": "DATA_STRUCTURE",
+    "module": "arrays",
+    "target_fn": [
+      "SegTreeMin"
+    ],
+    "statement": "長さ N の整数配列 A が与えられます。Q 個のクエリを順に処理してください。\n\n- `1 i x` : A[i] を x に書き換える（0-indexed）\n- `2 l r` : 半開区間 `[l, r)` の最小値を出力\n\n【入力】\n1行目に N Q\n2行目に A_0 ... A_{N-1}\n続く Q 行にクエリ",
+    "hint": "`SegTreeMin(A)` は 0-indexed・半開区間 `[l, r)` です。`st.update(i, x)` と `st.query(l, r)` をそのまま使えます。",
+    "starter": "import sys\nfrom cplib.arrays import SegTreeMin\n\ndef solve():\n    input = sys.stdin.readline\n    N, Q = map(int, input().split())\n    A = list(map(int, input().split()))\n    st = SegTreeMin(A)\n    out = []\n    for _ in range(Q):\n        t, a, b = map(int, input().split())\n        # クエリを処理\n        \n    print('\\n'.join(out))\n\nsolve()\n",
+    "solution": "import sys\nfrom cplib.arrays import SegTreeMin\n\ndef solve():\n    input = sys.stdin.readline\n    N, Q = map(int, input().split())\n    A = list(map(int, input().split()))\n    st = SegTreeMin(A)\n    out = []\n    for _ in range(Q):\n        t, a, b = map(int, input().split())\n        if t == 1:\n            st.update(a, b)\n        else:\n            out.append(str(st.query(a, b)))\n    print('\\n'.join(out))\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "5 5\n5 2 8 1 4\n2 0 3\n2 2 5\n1 3 10\n2 2 5\n2 0 5\n",
+        "expected": "2\n1\n4\n2"
+      },
+      {
+        "sample": false,
+        "input": "4 4\n-5 -2 -9 -1\n2 0 4\n1 2 0\n2 1 4\n2 0 2\n",
+        "expected": "-9\n-2\n-5"
+      }
+    ]
+  },
+  {
+    "id": "dijkstra-shortest",
+    "title": "重み付きグラフの最短経路長（Dijkstra）",
+    "grade": "2Q",
+    "novisteps_cat": "GRAPH",
+    "module": "shortest_paths",
+    "target_fn": [
+      "dijkstra"
+    ],
+    "statement": "0 から N-1 の頂点と M 本の有向辺からなる重み付きグラフがあります。辺 i は頂点 u_i から v_i へ重み w_i（w_i ≥ 0）で進めます。頂点 0 から頂点 N-1 への最短距離を出力してください。到達できない場合は `-1` を出力してください。\n\n【入力】\n1行目に N M\n続く M 行に `u_i v_i w_i`",
+    "hint": "`dijkstra(graph, 0)` の隣接リスト形式は `graph[u] = [(v, w), ...]` です。到達できない頂点の距離は `float('inf')` になるため、無限大チェックをして `-1` に変換します。",
+    "starter": "import sys\nfrom cplib.shortest_paths import dijkstra\n\ndef solve():\n    input = sys.stdin.readline\n    N, M = map(int, input().split())\n    g = [[] for _ in range(N)]\n    for _ in range(M):\n        u, v, w = map(int, input().split())\n        g[u].append((v, w))\n    # dijkstra を呼んで dist[N-1] を出力（inf なら -1）\n    \nsolve()\n",
+    "solution": "import sys\nfrom cplib.shortest_paths import dijkstra\n\ndef solve():\n    input = sys.stdin.readline\n    N, M = map(int, input().split())\n    g = [[] for _ in range(N)]\n    for _ in range(M):\n        u, v, w = map(int, input().split())\n        g[u].append((v, w))\n    dist = dijkstra(g, 0)\n    ans = dist[N - 1]\n    print(-1 if ans == float('inf') else ans)\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "4 5\n0 1 4\n0 2 1\n2 1 2\n1 3 1\n2 3 5\n",
+        "expected": "4"
+      },
+      {
+        "sample": false,
+        "input": "4 2\n0 1 3\n2 3 1\n",
+        "expected": "-1"
+      },
+      {
+        "sample": false,
+        "input": "5 6\n0 1 10\n0 2 2\n2 3 3\n3 1 1\n1 4 4\n2 4 100\n",
+        "expected": "10"
+      }
+    ]
+  },
+  {
+    "id": "lis-subsequence",
+    "title": "最長増加部分列の長さ（LIS）",
+    "grade": "2Q",
+    "novisteps_cat": "DYNAMIC_PROGRAMMING",
+    "module": "sequences",
+    "target_fn": [
+      "lis_length"
+    ],
+    "statement": "長さ N の整数列 A が与えられます。A の狭義単調増加部分列（a_{i_1} < a_{i_2} < ... < a_{i_k}）の最大の長さ k と、広義単調増加部分列（≤）の最大の長さを空白区切りで出力してください。\n\n【入力】\n1行目に N\n2行目に A_0 ... A_{N-1}",
+    "hint": "`lis_length(A, strict=True)` が狭義、`lis_length(A, strict=False)` が広義の最長増加部分列の長さを O(N log N) で返します。",
+    "starter": "import sys\nfrom cplib.sequences import lis_length\n\ndef solve():\n    input = sys.stdin.readline\n    N = int(input())\n    A = list(map(int, input().split()))\n    # 狭義・広義の LIS を空白区切りで出力\n    \nsolve()\n",
+    "solution": "import sys\nfrom cplib.sequences import lis_length\n\ndef solve():\n    input = sys.stdin.readline\n    N = int(input())\n    A = list(map(int, input().split()))\n    print(lis_length(A, strict=True), lis_length(A, strict=False))\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "6\n3 1 2 2 4 3\n",
+        "expected": "3 4"
+      },
+      {
+        "sample": false,
+        "input": "5\n5 5 5 5 5\n",
+        "expected": "1 5"
+      },
+      {
+        "sample": false,
+        "input": "8\n10 9 2 5 3 7 101 18\n",
+        "expected": "4 4"
+      }
+    ]
+  },
+  {
+    "id": "kmp-pattern-count",
+    "title": "文字列パターンの全出現位置（KMP）",
+    "grade": "2Q",
+    "novisteps_cat": "STRING",
+    "module": "strings",
+    "target_fn": [
+      "kmp_find_all"
+    ],
+    "statement": "テキスト文字列 T とパターン文字列 P が与えられます。T の中に P が部分文字列として現れる開始位置（0-indexed、重なりを許す）を昇順に空白区切りで出力してください。1回も現れない場合は `-1` を出力してください。\n\n【入力】\n1行目に T\n2行目に P",
+    "hint": "`kmp_find_all(T, P)` の引数順は **(テキスト, パターン)** です！空リストなら `-1` を出力しましょう。",
+    "starter": "import sys\nfrom cplib.strings import kmp_find_all\n\ndef solve():\n    input = sys.stdin.readline\n    T = input().strip()\n    P = input().strip()\n    # kmp_find_all で出現位置を求める\n    \nsolve()\n",
+    "solution": "import sys\nfrom cplib.strings import kmp_find_all\n\ndef solve():\n    input = sys.stdin.readline\n    T = input().strip()\n    P = input().strip()\n    pos = kmp_find_all(T, P)\n    print(' '.join(map(str, pos)) if pos else -1)\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "abababa\naba\n",
+        "expected": "0 2 4"
+      },
+      {
+        "sample": false,
+        "input": "abcdef\nghi\n",
+        "expected": "-1"
+      },
+      {
+        "sample": false,
+        "input": "aaaaa\naa\n",
+        "expected": "0 1 2 3"
+      }
+    ]
+  },
+  {
+    "id": "topo-sort-tasks",
+    "title": "依存タスクの実行可否（トポロジカルソート）",
+    "grade": "2Q",
+    "novisteps_cat": "GRAPH",
+    "module": "graphs",
+    "target_fn": [
+      "topological_sort"
+    ],
+    "statement": "0 から N-1 の N 個のタスクと M 個の依存関係があります。`u v` は「タスク u を終えてからタスク v を行う必要がある」ことを意味します。すべてのタスクを矛盾なく完了できるなら `Yes`、循環依存（閉路）があり不可能な場合は `No` を出力してください。\n\n【入力】\n1行目に N M\n続く M 行に `u v`",
+    "hint": "`topological_sort(graph)` は DAG ならトポロジカル順のリストを、閉路があれば `None` を返します。",
+    "starter": "import sys\nfrom cplib.graphs import topological_sort\n\ndef solve():\n    input = sys.stdin.readline\n    N, M = map(int, input().split())\n    g = [[] for _ in range(N)]\n    for _ in range(M):\n        u, v = map(int, input().split())\n        g[u].append(v)\n    # topological_sort の戻り値で判定\n    \nsolve()\n",
+    "solution": "import sys\nfrom cplib.graphs import topological_sort\n\ndef solve():\n    input = sys.stdin.readline\n    N, M = map(int, input().split())\n    g = [[] for _ in range(N)]\n    for _ in range(M):\n        u, v = map(int, input().split())\n        g[u].append(v)\n    print('Yes' if topological_sort(g) is not None else 'No')\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "4 4\n0 1\n0 2\n1 3\n2 3\n",
+        "expected": "Yes"
+      },
+      {
+        "sample": false,
+        "input": "3 3\n0 1\n1 2\n2 0\n",
+        "expected": "No"
+      },
+      {
+        "sample": false,
+        "input": "4 3\n0 1\n2 3\n3 2\n",
+        "expected": "No"
+      }
+    ]
+  },
+  {
+    "id": "comb-mod-prime",
+    "title": "二項係数 mod 998244353 の高速計算",
+    "grade": "2Q",
+    "novisteps_cat": "COMBINATORICS",
+    "module": "numbers",
+    "target_fn": [
+      "make_comb"
+    ],
+    "statement": "Q 個の質問 `(n_i, k_i)` が与えられます。それぞれについて二項係数 C(n_i, k_i) を素数 `998244353` で割った余りを出力してください（0 ≤ n_i ≤ 200000）。\n\n【入力】\n1行目に Q\n続く Q 行に `n_i k_i`",
+    "hint": "`comb = make_comb(max_n, 998244353)` を一度呼ぶと、`comb(n, k)` が O(1) で C(n, k) mod p を返します。",
+    "starter": "import sys\nfrom cplib.numbers import make_comb\n\ndef solve():\n    input = sys.stdin.readline\n    MOD = 998244353\n    Q = int(input())\n    queries = [tuple(map(int, input().split())) for _ in range(Q)]\n    # make_comb で前処理して答える\n    \nsolve()\n",
+    "solution": "import sys\nfrom cplib.numbers import make_comb\n\ndef solve():\n    input = sys.stdin.readline\n    MOD = 998244353\n    Q = int(input())\n    queries = [tuple(map(int, input().split())) for _ in range(Q)]\n    mx = max((n for n, _ in queries), default=0)\n    comb = make_comb(mx, MOD)\n    print('\\n'.join(str(comb(n, k)) for n, k in queries))\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "4\n5 2\n10 0\n10 11\n100 50\n",
+        "expected": "10\n1\n0\n198626801"
+      },
+      {
+        "sample": false,
+        "input": "3\n200000 100000\n1 1\n0 0\n",
+        "expected": "935629711\n1\n1"
+      }
+    ]
+  },
+  {
+    "id": "manacher-longest-pal",
+    "title": "最長回文部分文字列の長さ（Manacher）",
+    "grade": "1Q",
+    "novisteps_cat": "STRING",
+    "module": "strings",
+    "target_fn": [
+      "manacher"
+    ],
+    "statement": "英小文字からなる文字列 S が与えられます。S の連続する部分文字列のうち、回文になっているものの最大の長さを出力してください。\n\n【入力】\n1行目に文字列 S（1 ≤ |S| ≤ 10^5）",
+    "hint": "`manacher(S)` は最長回文部分文字列そのものを O(|S|) で返します。奇数長・偶数長のどちらも自動で扱われます。",
+    "starter": "import sys\nfrom cplib.strings import manacher\n\ndef solve():\n    S = sys.stdin.readline().strip()\n    # manacher(S) の長さを出力\n    \nsolve()\n",
+    "solution": "import sys\nfrom cplib.strings import manacher\n\ndef solve():\n    S = sys.stdin.readline().strip()\n    print(len(manacher(S)))\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "forgeeksskeegfor\n",
+        "expected": "10"
+      },
+      {
+        "sample": false,
+        "input": "abacaba\n",
+        "expected": "7"
+      },
+      {
+        "sample": false,
+        "input": "abcdef\n",
+        "expected": "1"
+      }
+    ]
+  },
+  {
+    "id": "bfs01-grid-cost",
+    "title": "0-1 コスト最短路（0-1 BFS）",
+    "grade": "1Q",
+    "novisteps_cat": "GRAPH",
+    "module": "shortest_paths",
+    "target_fn": [
+      "bfs01"
+    ],
+    "statement": "0 から N-1 の頂点と M 本の有向辺があり、各辺のコストは `0` または `1` です。頂点 0 から頂点 N-1 への最小コストを求めてください。到達できない場合は `-1` を出力してください。\n\n【入力】\n1行目に N M\n続く M 行に `u v c`（c ∈ {0, 1}）",
+    "hint": "`bfs01(graph, 0)` は `graph[u] = [(v, w), ...]` を受け取り O(V + E) で最短距離リストを返します。到達不能は `float('inf')` です。",
+    "starter": "import sys\nfrom cplib.shortest_paths import bfs01\n\ndef solve():\n    input = sys.stdin.readline\n    N, M = map(int, input().split())\n    g = [[] for _ in range(N)]\n    for _ in range(M):\n        u, v, c = map(int, input().split())\n        g[u].append((v, c))\n    # bfs01 で最小コストを求める\n    \nsolve()\n",
+    "solution": "import sys\nfrom cplib.shortest_paths import bfs01\n\ndef solve():\n    input = sys.stdin.readline\n    N, M = map(int, input().split())\n    g = [[] for _ in range(N)]\n    for _ in range(M):\n        u, v, c = map(int, input().split())\n        g[u].append((v, c))\n    d = bfs01(g, 0)[N - 1]\n    print(-1 if d == float('inf') else d)\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "5 6\n0 1 1\n0 2 0\n2 3 0\n3 4 1\n1 4 1\n2 1 0\n",
+        "expected": "1"
+      },
+      {
+        "sample": false,
+        "input": "4 3\n0 1 0\n1 2 0\n2 3 0\n",
+        "expected": "0"
+      },
+      {
+        "sample": false,
+        "input": "3 1\n0 1 1\n",
+        "expected": "-1"
+      }
+    ]
+  },
+  {
+    "id": "tree-lca-dist",
+    "title": "木上の2頂点間距離と LCA クエリ",
+    "grade": "1Q",
+    "novisteps_cat": "TREE",
+    "module": "trees",
+    "target_fn": [
+      "LCA"
+    ],
+    "statement": "0 から N-1 の頂点からなる根付き木（根は 0）が与えられます。Q 個のクエリ `u v` に対して、u と v の最小共通祖先（LCA）と、u-v 間の距離（辺の本数）を空白区切りで出力してください。\n\n【入力】\n1行目に N Q\n続く N-1 行に無向辺 `a b`\n続く Q 行にクエリ `u v`",
+    "hint": "`lca = LCA(tree, root=0)` を構築すれば、`lca.query(u, v)` で LCA、`lca.dist(u, v)` で距離をそれぞれ O(log N) で求められます。",
+    "starter": "import sys\nfrom cplib.trees import LCA\n\ndef solve():\n    input = sys.stdin.readline\n    N, Q = map(int, input().split())\n    tree = [[] for _ in range(N)]\n    for _ in range(N - 1):\n        a, b = map(int, input().split())\n        tree[a].append(b)\n        tree[b].append(a)\n    # LCA を使ってクエリに答える\n    \nsolve()\n",
+    "solution": "import sys\nfrom cplib.trees import LCA\n\ndef solve():\n    input = sys.stdin.readline\n    N, Q = map(int, input().split())\n    tree = [[] for _ in range(N)]\n    for _ in range(N - 1):\n        a, b = map(int, input().split())\n        tree[a].append(b)\n        tree[b].append(a)\n    lca = LCA(tree, root=0)\n    out = []\n    for _ in range(Q):\n        u, v = map(int, input().split())\n        out.append(f'{lca.query(u, v)} {lca.dist(u, v)}')\n    print('\\n'.join(out))\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "6 3\n0 1\n0 2\n1 3\n1 4\n2 5\n3 4\n3 5\n1 4\n",
+        "expected": "1 2\n0 4\n1 1"
+      },
+      {
+        "sample": false,
+        "input": "4 2\n0 1\n1 2\n2 3\n0 3\n2 2\n",
+        "expected": "0 3\n2 0"
+      }
+    ]
+  },
+  {
+    "id": "compress-inversions",
+    "title": "隣接スワップ最小回数（転倒数）",
+    "grade": "1Q",
+    "novisteps_cat": "DATA_STRUCTURE",
+    "module": "compress",
+    "target_fn": [
+      "inversion_count"
+    ],
+    "statement": "長さ N の整数列 A が与えられます（要素は負の数や 10^9 を超える値を含みます）。隣り合う2要素を入れ替える操作を繰り返して A を昇順に並び替えるとき、必要な最小の操作回数（転倒数）を求めてください。\n\n【入力】\n1行目に N\n2行目に A_0 ... A_{N-1}",
+    "hint": "`cplib.compress.inversion_count(A)` は内部で座標圧縮を行うため、値が大きくても負でもそのまま O(N log N) で転倒数を返します。",
+    "starter": "import sys\nfrom cplib.compress import inversion_count\n\ndef solve():\n    input = sys.stdin.readline\n    N = int(input())\n    A = list(map(int, input().split()))\n    # inversion_count を呼ぶ\n    \nsolve()\n",
+    "solution": "import sys\nfrom cplib.compress import inversion_count\n\ndef solve():\n    input = sys.stdin.readline\n    N = int(input())\n    A = list(map(int, input().split()))\n    print(inversion_count(A))\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "5\n1000000000 -5 42 42 -100\n",
+        "expected": "7"
+      },
+      {
+        "sample": false,
+        "input": "4\n1 2 3 4\n",
+        "expected": "0"
+      },
+      {
+        "sample": false,
+        "input": "4\n4 3 2 1\n",
+        "expected": "6"
+      }
+    ]
+  },
+  {
+    "id": "weighted-uf-diff",
+    "title": "差分制約の整合性チェック（重み付き Union-Find）",
+    "grade": "1Q",
+    "novisteps_cat": "DATA_STRUCTURE",
+    "module": "weighted_union_find",
+    "target_fn": [
+      "WeightedUnionFind"
+    ],
+    "statement": "0 から N-1 の変数 X_0, ..., X_{N-1} に対して Q 個のクエリを処理してください。\n\n- `1 x y w` : 「X_y - X_x = w」という関係を追加する。これまでの情報と矛盾しなければ `OK`、矛盾するなら追加せず `NG` を出力\n- `2 x y` : X_y - X_x が確定していればその値を、確定していなければ `?` を出力\n\n【入力】\n1行目に N Q\n続く Q 行にクエリ",
+    "hint": "`WeightedUnionFind(N)` の `uf.merge(x, y, w)` は `X[y] - X[x] = w` を登録し、矛盾すると `False` を返します。差は `uf.diff(x, y)`（未連結なら `None`）です。",
+    "starter": "import sys\nfrom cplib.weighted_union_find import WeightedUnionFind\n\ndef solve():\n    input = sys.stdin.readline\n    N, Q = map(int, input().split())\n    uf = WeightedUnionFind(N)\n    out = []\n    for _ in range(Q):\n        q = list(map(int, input().split()))\n        # merge と diff で処理する\n        \n    print('\\n'.join(out))\n\nsolve()\n",
+    "solution": "import sys\nfrom cplib.weighted_union_find import WeightedUnionFind\n\ndef solve():\n    input = sys.stdin.readline\n    N, Q = map(int, input().split())\n    uf = WeightedUnionFind(N)\n    out = []\n    for _ in range(Q):\n        q = list(map(int, input().split()))\n        if q[0] == 1:\n            out.append('OK' if uf.merge(q[1], q[2], q[3]) else 'NG')\n        else:\n            d = uf.diff(q[1], q[2])\n            out.append('?' if d is None else str(d))\n    print('\\n'.join(out))\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "4 6\n1 0 1 5\n1 1 2 3\n2 0 2\n1 0 2 9\n2 0 3\n1 2 3 -10\n",
+        "expected": "OK\nOK\n8\nNG\n?\nOK"
+      },
+      {
+        "sample": false,
+        "input": "3 4\n1 0 1 4\n1 1 2 -6\n2 2 0\n1 0 2 -2\n",
+        "expected": "OK\nOK\n2\nOK"
+      }
+    ]
+  },
+  {
+    "id": "lazy-segtree-add-min",
+    "title": "区間加算・区間最小値（遅延セグ木）",
+    "grade": "1D",
+    "novisteps_cat": "DATA_STRUCTURE",
+    "module": "arrays",
+    "target_fn": [
+      "LazySegTreeAddMin"
+    ],
+    "statement": "長さ N の整数配列 A が与えられます。Q 個のクエリを順に処理してください。\n\n- `1 l r x` : 半開区間 `[l, r)` の各要素に x を足す\n- `2 l r` : 半開区間 `[l, r)` の最小値を出力\n\n【入力】\n1行目に N Q\n2行目に A_0 ... A_{N-1}\n続く Q 行にクエリ",
+    "hint": "`LazySegTreeAddMin(A)` は `st.add(l, r, x)` と `st.query(l, r)` をどちらも O(log N) で処理できます。",
+    "starter": "import sys\nfrom cplib.arrays import LazySegTreeAddMin\n\ndef solve():\n    input = sys.stdin.readline\n    N, Q = map(int, input().split())\n    A = list(map(int, input().split()))\n    st = LazySegTreeAddMin(A)\n    out = []\n    for _ in range(Q):\n        q = list(map(int, input().split()))\n        # add と query で処理\n        \n    print('\\n'.join(out))\n\nsolve()\n",
+    "solution": "import sys\nfrom cplib.arrays import LazySegTreeAddMin\n\ndef solve():\n    input = sys.stdin.readline\n    N, Q = map(int, input().split())\n    A = list(map(int, input().split()))\n    st = LazySegTreeAddMin(A)\n    out = []\n    for _ in range(Q):\n        q = list(map(int, input().split()))\n        if q[0] == 1:\n            st.add(q[1], q[2], q[3])\n        else:\n            out.append(str(st.query(q[1], q[2])))\n    print('\\n'.join(out))\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "5 5\n3 1 4 1 5\n1 0 3 10\n2 0 5\n1 3 5 2\n2 1 4\n2 0 5\n",
+        "expected": "1\n3\n3"
+      },
+      {
+        "sample": false,
+        "input": "4 4\n0 0 0 0\n1 0 4 -5\n1 1 3 10\n2 0 4\n2 1 3\n",
+        "expected": "-5\n5"
+      }
+    ]
+  },
+  {
+    "id": "dinic-max-flow",
+    "title": "パイプ網の最大流量（Dinic）",
+    "grade": "1D",
+    "novisteps_cat": "GRAPH",
+    "module": "flows",
+    "target_fn": [
+      "Dinic"
+    ],
+    "statement": "0 から N-1 の頂点と M 本の有向パイプがあります。パイプ i は頂点 u_i から v_i へ最大容量 c_i まで水を流せます。頂点 0 から頂点 N-1 へ同時に流せる最大流量を求めてください。\n\n【入力】\n1行目に N M\n続く M 行に `u_i v_i c_i`",
+    "hint": "`mf = Dinic(N)` を作り、`mf.add_edge(u, v, c)` で辺を追加してから `mf.max_flow(0, N - 1)` を呼びます。",
+    "starter": "import sys\nfrom cplib.flows import Dinic\n\ndef solve():\n    input = sys.stdin.readline\n    N, M = map(int, input().split())\n    mf = Dinic(N)\n    for _ in range(M):\n        u, v, c = map(int, input().split())\n        mf.add_edge(u, v, c)\n    # max_flow を出力\n    \nsolve()\n",
+    "solution": "import sys\nfrom cplib.flows import Dinic\n\ndef solve():\n    input = sys.stdin.readline\n    N, M = map(int, input().split())\n    mf = Dinic(N)\n    for _ in range(M):\n        u, v, c = map(int, input().split())\n        mf.add_edge(u, v, c)\n    print(mf.max_flow(0, N - 1))\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "4 5\n0 1 3\n0 2 2\n1 2 2\n1 3 2\n2 3 3\n",
+        "expected": "5"
+      },
+      {
+        "sample": false,
+        "input": "5 6\n0 1 10\n0 2 10\n1 2 2\n1 3 4\n2 4 9\n3 4 10\n",
+        "expected": "13"
+      }
+    ]
+  },
+  {
+    "id": "rerooting-farthest",
+    "title": "各頂点からの最遠距離（全方位木 DP）",
+    "grade": "2D",
+    "novisteps_cat": "TREE",
+    "module": "rerooting",
+    "target_fn": [
+      "rerooting"
+    ],
+    "statement": "0 から N-1 の頂点からなる木が与えられます。すべての頂点 v = 0, 1, ..., N-1 について、頂点 v から最も遠い頂点までの距離（辺の本数）を求め、空白区切りで出力してください。\n\n【入力】\n1行目に N\n続く N-1 行に無向辺 `u v`",
+    "hint": "`rerooting(tree, merge=max, e=-1, add_root=lambda x, v: x + 1)` と渡すだけで、各頂点 v を根にしたときの最大高さ（最遠距離）が O(N) で一括計算できます！",
+    "starter": "import sys\nfrom cplib.rerooting import rerooting\n\ndef solve():\n    input = sys.stdin.readline\n    N = int(input())\n    tree = [[] for _ in range(N)]\n    for _ in range(N - 1):\n        u, v = map(int, input().split())\n        tree[u].append(v)\n        tree[v].append(u)\n    # rerooting(tree, merge, e, add_root) を設計して呼ぶ\n    \nsolve()\n",
+    "solution": "import sys\nfrom cplib.rerooting import rerooting\n\ndef solve():\n    input = sys.stdin.readline\n    N = int(input())\n    tree = [[] for _ in range(N)]\n    for _ in range(N - 1):\n        u, v = map(int, input().split())\n        tree[u].append(v)\n        tree[v].append(u)\n    ans = rerooting(tree, max, -1, lambda x, v: x + 1)\n    print(' '.join(map(str, ans)))\n\nsolve()\n",
+    "tests": [
+      {
+        "sample": true,
+        "input": "5\n0 1\n1 2\n1 3\n3 4\n",
+        "expected": "3 2 3 2 3"
+      },
+      {
+        "sample": false,
+        "input": "4\n0 1\n0 2\n0 3\n",
+        "expected": "1 2 2 2"
+      },
+      {
+        "sample": false,
+        "input": "1\n",
+        "expected": "0"
+      }
+    ]
+  }
+]

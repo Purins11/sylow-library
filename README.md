@@ -90,16 +90,16 @@ AtCoder などのジャッジには自作パッケージを置けない。だか
 - メモとノートはそのブラウザの中だけに保存される。GitHub には上がらないし、ほかの端末には出ない
 - 端末を移るときや念のための控えは、メモ欄の「メモを書き出す」でファイルにして（関数のメモとノートの両方が入る）、移った先で「メモを読み込む」。同じ関数に別のメモがあるときは、両方つなげて残す
 
-## 検索ページを更新する
+## 検索ページ・練習道場を更新する
 
-`index.html` は手で書き換えず、作り直す。コードと必要な import は cplib の実物から自動で入る。
+`index.html` と `practice.html` は手で書き換えず、作り直す。コードと必要な import・Pyodide 用モジュールは cplib の実物から自動で入る。
 
 ```bash
-python search/build.py          # index.html を作り直す
-python search/build.py --check  # index.html が最新か確かめる
+python search/build.py          # index.html と practice.html を作り直す
+python search/build.py --check  # 最新か確かめる
 ```
 
 - cplib にない短い書き方（bit 全探索など）は、`search/meta.json` の `notes` にコードごと書くと「書き方メモ」として載る
 - 関数を足したら、`search/meta.json` の `items` に説明（`d`）・呼び方（`s`）・キーワード（`k`）・計算量（`o`）を足す。書き忘れても docstring から載るが、キーワードがないと探しにくい
 - モジュールを足したら、`cplib/__init__.py` の `__all__` と、`search/meta.json` の `modules` にも足す。本にないものは `"book": false` にする（一覧で「+」がつく）
-- 見た目を変えるときは `search/template.html` を直す。`__DATA__` の所にデータが入る。manifest・アイコンの行と、末尾の `sw.js` を登録する `<script>` は残すこと
+- 検索ページの見た目を変えるときは `search/template.html`、Python 練習道場（Pyodide 実行＆NoviSteps 連携）を変えるときは `search/practice_template.html` と `search/problems.json` を直す。manifest・アイコンの行と、末尾の `sw.js` を登録する `<script>` は残すこと

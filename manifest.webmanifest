@@ -1,13 +1,13 @@
 {
-  "name": "cplib 検索",
+  "name": "sylow-library (cplib)",
   "short_name": "cplib",
-  "description": "競プロ用 Python ライブラリ cplib の関数を検索して、コードをコピーできるリファレンス",
+  "description": "競プロ用 Python ライブラリ sylow-library (cplib) の検索リファレンス＆Python 練習道場",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#00463c",
-  "theme_color": "#00463c",
+  "background_color": "#f6faf8",
+  "theme_color": "#0d7a64",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
