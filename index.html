@@ -303,12 +303,23 @@ a { color: inherit; text-decoration: none; }
 /* Notes inside drawer */
 #notes-body { display: grid; gap: 10px; }
 @media (min-width: 860px) { #notes-body { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.note { border: 1px solid var(--line); border-radius: 10px; background: var(--surface-soft); padding: 8px 10px; }
-.note textarea { display: block; width: 100%; min-height: 82px; resize: vertical; border: 0; background: transparent; color: var(--ink); font: 13.5px/1.6 inherit; }
-.note textarea:focus { outline: none; }
-.note .row { display: flex; gap: 10px; align-items: center; font-size: 11.5px; color: var(--mute); margin-top: 4px; }
+.note { border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.note textarea.note-text { display: block; width: 100%; min-height: 76px; resize: vertical; border: 0; background: transparent; color: var(--ink); font: 13.5px/1.6 inherit; padding: 0; }
+.note textarea.note-text:focus { outline: none; }
+.note-code-box { border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: var(--code-bg); }
+.note-code-head { display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-bottom: 1px solid var(--line); font-size: 11px; color: var(--mute); }
+.note-code-head select { border: 0; background: transparent; color: var(--ink-2); font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 600; cursor: pointer; padding: 1px 2px; }
+.note-code-head button { border: 0; background: transparent; color: var(--mute); cursor: pointer; font-size: 11px; padding: 2px 5px; border-radius: 5px; }
+.note-code-head button:hover { background: var(--surface-hover); color: var(--brand-ink); }
+.note-code-ta { display: block; width: 100%; min-height: 84px; resize: vertical; border: 0; background: transparent; color: var(--ink); font: 12.5px/1.55 "JetBrains Mono", ui-monospace, monospace; padding: 8px 10px; tab-size: 4; white-space: pre; overflow: auto; }
+.note-code-ta:focus { outline: none; }
+.note-code-pre { margin: 0; padding: 8px 10px; font: 12.5px/1.55 "JetBrains Mono", ui-monospace, monospace; overflow-x: auto; }
+.note .row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 11.5px; color: var(--mute); padding-top: 2px; border-top: 1px solid var(--line); }
 .note .row .st { margin-right: auto; }
-.note .row button { border: 0; background: transparent; color: var(--mute); text-decoration: underline; cursor: pointer; font-size: 11.5px; }
+.note .row button { border: 0; background: transparent; color: var(--mute); cursor: pointer; font-size: 11.5px; padding: 2px 4px; border-radius: 5px; font-weight: 600; }
+.note .row button:hover { color: var(--brand-ink); background: var(--surface-hover); }
+.note .row button.obs-btn { color: var(--brand-ink); background: var(--brand-soft); padding: 3px 8px; border-radius: 999px; }
+.note .row button.obs-btn:hover { background: var(--brand); color: #fff; }
 
 /* Main area */
 #main { padding: 4px 0 48px; }
@@ -701,8 +712,16 @@ function indexMemo(x) { x.mN = norm(memoOf(x)); }
 D.forEach(indexMemo);
 
 let NOTES = [];
-try { const a = JSON.parse(localStorage.getItem('cplib-notes') || '[]'); if (Array.isArray(a)) NOTES = a.filter(x => x && typeof x.id === 'string' && typeof x.text === 'string'); } catch (e) {}
+try {
+  const a = JSON.parse(localStorage.getItem('cplib-notes') || '[]');
+  if (Array.isArray(a)) {
+    NOTES = a.filter(x => x && typeof x.id === 'string' && typeof x.text === 'string')
+      .map(x => ({id: x.id, text: x.text, code: typeof x.code === 'string' ? x.code : '', lang: typeof x.lang === 'string' && x.lang ? x.lang : 'python', t: Number(x.t) || Date.now()}));
+  }
+} catch (e) {}
 let notesOpen = false;
+const noteCodeOpen = new Set();
+const notePreview = new Set();
 function saveNotes() { try { localStorage.setItem('cplib-notes', JSON.stringify(NOTES)); return true; } catch (e) { return false; } }
 function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 function saveMemo() { try { localStorage.setItem('cplib-memo', JSON.stringify(MEMO)); return true; } catch (e) { return false; } }
@@ -825,18 +844,98 @@ function codeFor(x) {
   return ($('withimp').checked && x.imp.length ? x.imp.join('\n') + '\n\n\n' : '') + x.src;
 }
 
+function fmtIsoDate(ts) {
+  const d = new Date(ts || Date.now());
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function noteToObsidian(n) {
+  const raw = (n.text || '').trim();
+  const lines = raw ? raw.split(/\r?\n/) : [];
+  const first = lines[0] || '競プロノート';
+  const title = first.replace(/^#+\s*/, '').trim() || '競プロノート';
+  const body = lines.slice(1).join('\n').trim();
+  const code = (n.code || '').replace(/\s+$/, '');
+  const lang = n.lang || 'python';
+  const out = [
+    '---',
+    'tags:',
+    '  - 競プロ',
+    '  - sylow-library',
+    `created: ${fmtIsoDate(n.t)}`,
+    '---',
+    '',
+    `# ${title}`
+  ];
+  if (body) out.push('', body);
+  if (code) out.push('', '```' + lang, code, '```');
+  return out.join('\n') + '\n';
+}
+
+function itemToObsidian(x) {
+  const memo = memoOf(x).trim();
+  const out = [
+    '---',
+    'tags:',
+    '  - 競プロ',
+    '  - sylow-library',
+    `  - ${x.m}`,
+    `created: ${fmtIsoDate(Date.now())}`,
+    '---',
+    '',
+    `# ${x.n}`,
+    '',
+    x.d || '',
+    '',
+    `- 呼び方: \`${x.s}\``,
+    `- 計算量: \`${x.o || '—'}\``,
+    x.memo ? '- 種類: 書き方メモ' : `- モジュール: \`cplib.${x.m}\``,
+    ''
+  ];
+  if (memo) out.push('## 自分のメモ', '', memo, '');
+  out.push('## コード', '', '```python', codeFor(x).replace(/\s+$/, ''), '```', '');
+  return out.join('\n');
+}
+
 function renderNotes() {
   const terms = state.q.trim().normalize('NFKC').split(/\s+/).map(norm).filter(Boolean);
-  const hit = terms.length ? NOTES.filter(n => { const t = norm(n.text); return terms.every(w => t.includes(w)); }) : NOTES;
+  const hit = terms.length ? NOTES.filter(n => { const t = norm((n.text || '') + ' ' + (n.code || '')); return terms.every(w => t.includes(w)); }) : NOTES;
   const show = terms.length ? hit.length > 0 : notesOpen;
   $('notes-title').textContent = terms.length && hit.length ? `ノート (${hit.length}件ヒット)` : `ノート (${NOTES.length})`;
   $('notes-toggle').setAttribute('aria-expanded', String(show));
   $('notes-drawer').hidden = !show;
   if (!show) { $('notes-body').innerHTML = ''; return; }
   const list = [...hit].sort((a, b) => (b.t || 0) - (a.t || 0));
-  $('notes-body').innerHTML = list.length ? list.map(n =>
-    `<div class="note" data-id="${esc(n.id)}"><textarea aria-label="ノート" placeholder="1行目がタイトルのかわり">${esc(n.text)}</textarea>` +
-    `<div class="row"><span class="st">${n.t ? new Date(n.t).toLocaleDateString('ja-JP') : ''}</span><button type="button" data-note-del="${esc(n.id)}">消す</button></div></div>`).join('')
+  $('notes-body').innerHTML = list.length ? list.map(n => {
+    const hasCode = Boolean((n.code || '').trim()) || noteCodeOpen.has(n.id);
+    const isPrev = notePreview.has(n.id);
+    const lang = n.lang || 'python';
+    const codeHtml = hasCode
+      ? `<div class="note-code-box">` +
+          `<div class="note-code-head">` +
+            `<select class="note-lang" aria-label="コード言語">` +
+              ['python', 'cpp', 'bash', 'text'].map(l => `<option value="${l}"${l === lang ? ' selected' : ''}>${l}</option>`).join('') +
+            `</select>` +
+            `<button type="button" data-note-paste-sel="${esc(n.id)}" title="右で選択中の cplib 関数コードを貼り付け">表示中の関数を貼る</button>` +
+            `<button type="button" data-note-prev="${esc(n.id)}" style="margin-left:auto">${isPrev ? '編集' : 'プレビュー'}</button>` +
+            `<button type="button" data-note-copy-code="${esc(n.id)}">コピー</button>` +
+            `<button type="button" data-note-rm-code="${esc(n.id)}" title="コード欄を閉じる">✕</button>` +
+          `</div>` +
+          (isPrev
+            ? `<pre class="note-code-pre"><code>${lang === 'python' ? pyhl(n.code || '') : esc(n.code || '')}</code></pre>`
+            : `<textarea class="note-code-ta" spellcheck="false" autocomplete="off" aria-label="コードブロック" placeholder="# Python コードやスニペットをここに書く（Tab でインデント）">${esc(n.code || '')}</textarea>`) +
+        `</div>`
+      : '';
+    return `<div class="note" data-id="${esc(n.id)}">` +
+      `<textarea class="note-text" aria-label="ノート" placeholder="1行目がタイトルのかわり。メモや気づきを書く">${esc(n.text)}</textarea>` +
+      codeHtml +
+      `<div class="row">` +
+        `<span class="st">${n.t ? new Date(n.t).toLocaleDateString('ja-JP') : ''}</span>` +
+        (!hasCode ? `<button type="button" data-note-add-code="${esc(n.id)}">＋ コード</button>` : '') +
+        `<button type="button" class="obs-btn" data-note-obsidian="${esc(n.id)}" title="YAMLフロントマター＋Markdownコードブロック形式でコピー">Obsidian コピー</button>` +
+        `<button type="button" data-note-del="${esc(n.id)}">消す</button>` +
+      `</div></div>`;
+  }).join('')
     : '<p style="margin:0;font-size:13px;color:var(--mute)">まだノートはありません。「＋ 新しいノート」から書けます。</p>';
 }
 
@@ -865,6 +964,7 @@ function renderDetail() {
       `<button class="btn pri" type="button" id="copy">コードをコピー</button>` +
       `<a class="btn sec" href="${practiceUrl}">道場で試す →</a>` +
       `<div class="bar-links">` +
+        `<button class="text-link" type="button" id="copyobs" title="関数説明・メモ・コードを Obsidian Markdown 形式でコピー">Obsidianコピー</button>` +
         `<a class="text-link" href="${noviUrl}" target="_blank" rel="noopener">NoviSteps (${esc(noviLabel)}) ↗</a>` +
         (x.memo ? '' : `<button class="text-link" type="button" id="copycmd">showコマンド</button>`) +
       `</div>` +
@@ -934,25 +1034,37 @@ $('notes-toggle').addEventListener('click', () => {
 });
 $('note-new').addEventListener('click', () => {
   if (state.q.trim()) setQuery('');
-  const n = {id: newId(), text: '', t: Date.now()};
+  const n = {id: newId(), text: '', code: '', lang: 'python', t: Date.now()};
   NOTES.push(n); notesOpen = true; renderNotes();
-  const ta = document.querySelector(`.note[data-id="${n.id}"] textarea`); if (ta) ta.focus();
+  const ta = document.querySelector(`.note[data-id="${n.id}"] .note-text`); if (ta) ta.focus();
 });
 
 let noteTimer;
 document.addEventListener('input', e => {
   const box = e.target.closest && e.target.closest('.note'); if (!box) return;
   const n = NOTES.find(x => x.id === box.dataset.id); if (!n) return;
-  n.text = e.target.value; n.t = Date.now();
-  const st = box.querySelector('.st'); st.textContent = '保存中…';
+  if (e.target.classList.contains('note-code-ta')) n.code = e.target.value;
+  else if (e.target.classList.contains('note-text')) n.text = e.target.value;
+  else return;
+  n.t = Date.now();
+  const st = box.querySelector('.st'); if (st) st.textContent = '保存中…';
   clearTimeout(noteTimer);
-  noteTimer = setTimeout(() => { st.textContent = saveNotes() ? '保存済み' : '保存失敗'; }, 400);
+  noteTimer = setTimeout(() => { if (st) st.textContent = saveNotes() ? '保存済み' : '保存失敗'; }, 400);
+});
+document.addEventListener('change', e => {
+  if (!e.target.classList || !e.target.classList.contains('note-lang')) return;
+  const box = e.target.closest('.note'); if (!box) return;
+  const n = NOTES.find(x => x.id === box.dataset.id); if (!n) return;
+  n.lang = e.target.value; n.t = Date.now(); saveNotes();
+  if (notePreview.has(n.id)) renderNotes();
 });
 document.addEventListener('focusout', e => {
   const box = e.target.closest && e.target.closest('.note'); if (!box) return;
+  if (e.relatedTarget && box.contains(e.relatedTarget)) return;
   const n = NOTES.find(x => x.id === box.dataset.id);
-  if (n && !n.text.trim()) { NOTES = NOTES.filter(x => x !== n); saveNotes(); setTimeout(renderNotes, 0); }
-  else if (n) { clearTimeout(noteTimer); saveNotes(); }
+  if (n && !n.text.trim() && !(n.code || '').trim() && !noteCodeOpen.has(n.id)) {
+    NOTES = NOTES.filter(x => x !== n); saveNotes(); setTimeout(renderNotes, 0);
+  } else if (n) { clearTimeout(noteTimer); saveNotes(); }
 });
 
 let memoTimer;
@@ -972,7 +1084,7 @@ document.addEventListener('input', e => {
 });
 
 function exportMemo() {
-  const keep = NOTES.filter(x => x.text.trim());
+  const keep = NOTES.filter(x => x.text.trim() || (x.code || '').trim());
   if (!Object.keys(MEMO).length && !keep.length) { toast('メモはまだありません'); return; }
   const blob = new Blob([JSON.stringify({app: 'cplib-search', memo: MEMO, notes: keep}, null, 2)], {type: 'application/json'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
@@ -995,9 +1107,11 @@ function importMemo() {
       }
       let nadd = 0;
       for (const x of ns) {
-        if (!x || typeof x.text !== 'string' || !x.text.trim()) continue;
-        if (NOTES.some(y => y.text === x.text)) continue;
-        NOTES.push({id: NOTES.some(y => y.id === x.id) || typeof x.id !== 'string' ? newId() : x.id, text: x.text, t: Number(x.t) || Date.now()});
+        if (!x || typeof x.text !== 'string') continue;
+        const xCode = typeof x.code === 'string' ? x.code : '';
+        if (!x.text.trim() && !xCode.trim()) continue;
+        if (NOTES.some(y => y.text === x.text && (y.code || '') === xCode)) continue;
+        NOTES.push({id: NOTES.some(y => y.id === x.id) || typeof x.id !== 'string' ? newId() : x.id, text: x.text, code: xCode, lang: typeof x.lang === 'string' && x.lang ? x.lang : 'python', t: Number(x.t) || Date.now()});
         nadd++;
       }
       D.forEach(indexMemo); saveMemo(); saveNotes(); renderList(); renderDetail(); renderNotes();
@@ -1014,9 +1128,60 @@ document.addEventListener('click', e => {
   if (b.dataset.pick) { if (!state.list.some(x => x.n === b.dataset.pick)) { state.mod = null; setQuery(''); } select(b.dataset.pick, true); return; }
   if (b.dataset.n) { select(b.dataset.n, false); return; }
   if (b.id === 'copy') { copySel(); return; }
+  if (b.id === 'copyobs') {
+    const x = D.find(y => y.n === state.sel);
+    if (x) copyText(itemToObsidian(x), x.n + '（Obsidian形式）');
+    return;
+  }
+  if (b.dataset.noteAddCode) {
+    const id = b.dataset.noteAddCode;
+    noteCodeOpen.add(id); notePreview.delete(id); renderNotes();
+    const ta = document.querySelector(`.note[data-id="${id}"] .note-code-ta`); if (ta) ta.focus();
+    return;
+  }
+  if (b.dataset.noteRmCode) {
+    const n = NOTES.find(x => x.id === b.dataset.noteRmCode);
+    if (n && (!(n.code || '').trim() || confirm('このコードブロックを消しますか？'))) {
+      n.code = ''; noteCodeOpen.delete(n.id); notePreview.delete(n.id); saveNotes(); renderNotes();
+    }
+    return;
+  }
+  if (b.dataset.notePrev) {
+    const id = b.dataset.notePrev;
+    if (notePreview.has(id)) notePreview.delete(id); else notePreview.add(id);
+    renderNotes();
+    return;
+  }
+  if (b.dataset.noteCopyCode) {
+    const n = NOTES.find(x => x.id === b.dataset.noteCopyCode);
+    if (n) copyText(n.code || '', 'コード');
+    return;
+  }
+  if (b.dataset.notePasteSel) {
+    const n = NOTES.find(x => x.id === b.dataset.notePasteSel);
+    const x = D.find(y => y.n === state.sel);
+    if (n && x) {
+      n.code = codeFor(x).trimEnd();
+      n.lang = 'python';
+      if (!n.text.trim()) n.text = `${x.n} メモ\n`;
+      n.t = Date.now();
+      noteCodeOpen.add(n.id);
+      saveNotes(); renderNotes();
+      toast(`${x.n} のコードをノートに貼りました`);
+    }
+    return;
+  }
+  if (b.dataset.noteObsidian) {
+    const n = NOTES.find(x => x.id === b.dataset.noteObsidian);
+    if (n) copyText(noteToObsidian(n), 'Obsidian 用 Markdown ');
+    return;
+  }
   if (b.dataset.noteDel) {
     const n = NOTES.find(x => x.id === b.dataset.noteDel);
-    if (n && (!n.text.trim() || confirm('このノートを消しますか？'))) { NOTES = NOTES.filter(x => x !== n); saveNotes(); renderNotes(); toast('ノートを消しました'); }
+    if (n && ((!n.text.trim() && !(n.code || '').trim()) || confirm('このノートを消しますか？'))) {
+      NOTES = NOTES.filter(x => x !== n); noteCodeOpen.delete(n.id); notePreview.delete(n.id);
+      saveNotes(); renderNotes(); toast('ノートを消しました');
+    }
     return;
   }
   if (b.id === 'memo-export') { exportMemo(); return; }
@@ -1025,6 +1190,14 @@ document.addEventListener('click', e => {
 });
 
 document.addEventListener('keydown', e => {
+  if (e.key === 'Tab' && document.activeElement && document.activeElement.classList.contains('note-code-ta')) {
+    e.preventDefault();
+    const ta = document.activeElement, s = ta.selectionStart, end = ta.selectionEnd;
+    ta.value = ta.value.slice(0, s) + '    ' + ta.value.slice(end);
+    ta.selectionStart = ta.selectionEnd = s + 4;
+    ta.dispatchEvent(new Event('input', {bubbles: true}));
+    return;
+  }
   const inQ = document.activeElement === $('q');
   if (e.key === '/' && !inQ && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('q').focus(); $('q').select(); return; }
   if (e.key === 'Escape' && inQ) { setQuery(''); return; }
