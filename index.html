@@ -844,11 +844,6 @@ function codeFor(x) {
   return ($('withimp').checked && x.imp.length ? x.imp.join('\n') + '\n\n\n' : '') + x.src;
 }
 
-function fmtIsoDate(ts) {
-  const d = new Date(ts || Date.now());
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
-
 function noteToObsidian(n) {
   const raw = (n.text || '').trim();
   const lines = raw ? raw.split(/\r?\n/) : [];
@@ -857,16 +852,7 @@ function noteToObsidian(n) {
   const body = lines.slice(1).join('\n').trim();
   const code = (n.code || '').replace(/\s+$/, '');
   const lang = n.lang || 'python';
-  const out = [
-    '---',
-    'tags:',
-    '  - 競プロ',
-    '  - sylow-library',
-    `created: ${fmtIsoDate(n.t)}`,
-    '---',
-    '',
-    `# ${title}`
-  ];
+  const out = [`# ${title}`];
   if (body) out.push('', body);
   if (code) out.push('', '```' + lang, code, '```');
   return out.join('\n') + '\n';
@@ -875,14 +861,6 @@ function noteToObsidian(n) {
 function itemToObsidian(x) {
   const memo = memoOf(x).trim();
   const out = [
-    '---',
-    'tags:',
-    '  - 競プロ',
-    '  - sylow-library',
-    `  - ${x.m}`,
-    `created: ${fmtIsoDate(Date.now())}`,
-    '---',
-    '',
     `# ${x.n}`,
     '',
     x.d || '',
@@ -932,7 +910,7 @@ function renderNotes() {
       `<div class="row">` +
         `<span class="st">${n.t ? new Date(n.t).toLocaleDateString('ja-JP') : ''}</span>` +
         (!hasCode ? `<button type="button" data-note-add-code="${esc(n.id)}">＋ コード</button>` : '') +
-        `<button type="button" class="obs-btn" data-note-obsidian="${esc(n.id)}" title="YAMLフロントマター＋Markdownコードブロック形式でコピー">Obsidian コピー</button>` +
+        `<button type="button" class="obs-btn" data-note-obsidian="${esc(n.id)}" title="Obsidian 用の Markdown（見出し＋コードブロック）形式でコピー">Obsidian コピー</button>` +
         `<button type="button" data-note-del="${esc(n.id)}">消す</button>` +
       `</div></div>`;
   }).join('')
